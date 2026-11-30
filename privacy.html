@@ -3,25 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>R-Secure Privacy &amp; Data</title>
-<meta name="description" content="What R-Secure records, where it keeps it, and what leaves your network: your activity data never does. Secrets are never stored.">
-<link rel="canonical" href="https://raksyon.tech/privacy.html">
-<link rel="icon" href="/favicon.ico.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/assets/img/raksyon-logo.png">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="RAKSYON">
-<meta property="og:title" content="R-Secure Privacy &amp; Data">
-<meta property="og:description" content="What R-Secure records, where it keeps it, and what leaves your network: your activity data never does. Secrets are never stored.">
-<meta property="og:url" content="https://raksyon.tech/privacy.html">
-<meta property="og:image" content="https://raksyon.tech/assets/img/raksyon-logo.png">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="R-Secure Privacy &amp; Data">
-<meta name="twitter:description" content="What R-Secure records, where it keeps it, and what leaves your network: your activity data never does. Secrets are never stored.">
-<meta name="twitter:image" content="https://raksyon.tech/assets/img/raksyon-logo.png">
+<title>What R-Secure Records and What Leaves Your Network | RAKSYON</title>
+<meta name="description" content="What R-Secure records, where it keeps it, and the one thing it sends out. Activity data never leaves your network; secrets are never stored.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&family=Familjen+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="site.css">
 <style>
 .priv-hero .status{margin-top:34px;animation:rise .9s var(--ease) .6s both}
 .priv-hero .display{max-width:15ch}
@@ -55,10 +42,10 @@
 .tdiag .nd rect{fill:#0d1013;stroke:rgba(160,190,215,.28);transition:stroke .4s,fill .4s}
 .tdiag .nd.on rect{stroke:#f3f1ec;fill:#13171b}
 .tdiag .wire{fill:none;stroke:rgba(160,190,215,.35)}
-.tdiag .wire.live{stroke:#f2262e;stroke-dasharray:4 5;animation:dash 1s linear infinite}
+.tdiag .wire.live{stroke:#3ee0a1;stroke-dasharray:4 5;animation:dash 1s linear infinite}
 @keyframes dash{to{stroke-dashoffset:-18}}
 .tdiag .pkt{transition:transform 1s var(--ease)}
-.tdiag .pkt circle{fill:#f2262e}
+.tdiag .pkt circle{fill:#3ee0a1}
 .tdiag .pkt.secret circle{fill:var(--deny)}
 .tdiag .wall{stroke:var(--deny);stroke-width:2;opacity:0;transition:opacity .4s}
 .tdiag .wall.on{opacity:1}
@@ -164,15 +151,34 @@
 }
 .tdesc{display:none;margin:16px 0 0;font-size:15.5px;color:var(--ink-2);min-height:4.5em}
 </style>
+<link rel="canonical" href="https://raksyon.tech/privacy.html">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RAKSYON">
+<meta property="og:title" content="What R-Secure Records and What Leaves Your Network | RAKSYON">
+<meta property="og:description" content="What R-Secure records, where it keeps it, and the one thing it sends out. Activity data never leaves your network; secrets are never stored.">
+<meta property="og:url" content="https://raksyon.tech/privacy.html">
+<meta property="og:image" content="https://raksyon.tech/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RAKSYON R-Secure: Let agents build. Secrets stay inside.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What R-Secure Records and What Leaves Your Network | RAKSYON">
+<meta name="twitter:description" content="What R-Secure records, where it keeps it, and the one thing it sends out. Activity data never leaves your network; secrets are never stored.">
+<meta name="twitter:image" content="https://raksyon.tech/assets/og.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://raksyon.tech/"}, {"@type": "ListItem", "position": 2, "name": "Privacy and data handling", "item": "https://raksyon.tech/privacy.html"}]}</script>
 </head>
 <body data-page="privacy">
-<div id="site-nav"></div>
+<nav class="nav" id="nav" aria-label="Primary"><div class="wrap"><a class="brand" href="index.html" aria-label="RAKSYON home"><img src="assets/raksyon-logo-web.png" alt="RAKSYON" width="732" height="88"></a><div class="links"><a href="r-secure.html">R-Secure</a><a href="use-cases.html">Use cases</a><a href="pricing.html">Pricing</a><a href="privacy.html" aria-current="page">Privacy</a><a href="faq.html">FAQ</a><a href="about.html">About</a></div><a class="btn btn-primary nav-cta" href="index.html#demo">Book a demo <span class="chip"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span><i></i><i></i></span></button></div></nav><div class="menu" id="menu" aria-hidden="true"><a href="r-secure.html">R-Secure</a><a href="use-cases.html">Use cases</a><a href="pricing.html">Pricing</a><a href="privacy.html" aria-current="page">Privacy</a><a href="faq.html">FAQ</a><a href="about.html">About</a><a href="careers.html">Careers</a><a href="contact.html">Contact</a><a class="btn btn-primary" href="index.html#demo">Book a demo <span class="chip"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
 
 <header class="page-hero short priv-hero" id="top">
   <div class="bg" aria-hidden="true"><div class="grid-bg"></div><div class="scanline"></div></div>
   <div class="wrap">
     <span class="label hero-label">Privacy &amp; data handling</span>
-    <h1 class="display"><span class="line"><span>What leaves your network?</span></span><span class="line"><span class="thin">NOTHING.</span></span></h1>
+    <h1 class="display"><span class="line"><span>What leaves your network?</span></span> <span class="line"><span class="thin">Your data: nothing.</span></span></h1>
     <p class="hero-sub">R-Secure runs on machines you own. This page sets out exactly what it records, where it keeps it, and the one small thing it sends out.</p>
     <ul class="status" aria-label="Data handling summary">
       <li><i class="ok pulse"></i><b>Self-hosted</b><span class="sep">·</span>On your machines</li>
@@ -197,7 +203,7 @@
             <li><button class="tstep" role="tab" type="button" aria-selected="false" aria-controls="tpanel" data-i="1" tabindex="-1"><span class="n">02</span><b>Scanned in memory</b><span class="d">The agent checks the contents against the secret rules, on the laptop. Two match: an environment file, and a Stripe live key inside it.</span><i class="bar"></i></button></li>
             <li><button class="tstep" role="tab" type="button" aria-selected="false" aria-controls="tpanel" data-i="2" tabindex="-1"><span class="n">03</span><b>The value is thrown away</b><span class="d">The key itself is discarded. The agent keeps only the rule names and an 8-character fingerprint, so a repeat of the same key can be recognised.</span><i class="bar"></i></button></li>
             <li><button class="tstep" role="tab" type="button" aria-selected="false" aria-controls="tpanel" data-i="3" tabindex="-1"><span class="n">04</span><b>One event goes to your server</b><span class="d">A one-line event goes to the R-Secure server you host, inside your network. It holds no file contents and no secret.</span><i class="bar"></i></button></li>
-            <li><button class="tstep" role="tab" type="button" aria-selected="false" aria-controls="tpanel" data-i="4" tabindex="-1"><span class="n">05</span><b>Stored on your server</b><span class="d">The event is saved in the SQLite log on your server and shown in the dashboard. It's deleted when your retention period ends, 90 days by default.</span><i class="bar"></i></button></li>
+            <li><button class="tstep" role="tab" type="button" aria-selected="false" aria-controls="tpanel" data-i="4" tabindex="-1"><span class="n">05</span><b>Stored on your server</b><span class="d">The event is saved in the Db log on your server and shown in the dashboard. It's deleted when your retention period ends, 90 days by default.</span><i class="bar"></i></button></li>
           </ul>
           <p class="tdesc" id="tdesc">Claude Code reads ~/payments-api/.env on the developer's laptop. Its hook passes the event to the R-Secure agent on the same laptop.</p>
         </div>
@@ -328,7 +334,7 @@
         <div class="sectxt">
           <span class="label bare" style="display:flex">security.txt · RFC 9116</span>
           <div class="codewrap"><pre class="codeblock" id="sectxt"><span class="k">Contact:</span> mailto:security@raksyon.tech
-<span class="k">Expires:</span> 2027-05-04T00:00:00.000Z
+<span class="k">Expires:</span> 2027-11-28T00:00:00.000Z
 <span class="k">Preferred-Languages:</span> en
 <span class="k">Canonical:</span> https://raksyon.tech/.well-known/security.txt
 <span class="k">Policy:</span> https://raksyon.tech/privacy.html#disclosure</pre><a class="mini" href=".well-known/security.txt">Open file</a></div>
@@ -357,8 +363,8 @@
   </section>
 </main>
 
-<div id="site-footer"></div>
-<script src="assets/js/site.js"></script>
+<footer><div class="wrap"><div class="fgrid"><div><a class="brand" href="index.html" aria-label="RAKSYON home"><img src="assets/raksyon-logo-web.png" alt="RAKSYON" width="732" height="88"></a><p>R-Secure: self-hosted security for AI coding tools. Let agents build. Secrets stay inside.</p><div class="fvalues"><span>Vigilance</span><span>Precision</span><span>Resilience</span></div></div><div><h4>Product</h4><ul><li><a href="r-secure.html">R-Secure</a></li><li><a href="use-cases.html">Use cases</a></li><li><a href="pricing.html">Pricing</a></li><!-- Hidden for now: <li><a href="app.html">Example console</a></li> --></ul></div><div><h4>Resources</h4><ul><li><a href="faq.html">FAQ</a></li><!-- Hidden for now: <li><a href="compare.html">Compare</a></li><li><a href="compare-nexovern.html">R-Secure vs. Nexovern</a></li> --><li><a href="assets/raksyon-r-secure-overview.pdf">Product overview (PDF)</a></li></ul></div><div><h4>Company</h4><ul><li><a href="about.html">About</a></li><li><a href="careers.html">Careers</a></li><li><a href="contact.html">Contact</a></li></ul></div><div><h4>Security</h4><ul><li><a href="privacy.html" aria-current="page">Privacy &amp; data handling</a></li><li><a href="privacy.html#disclosure">Report a vulnerability</a></li><li><a href=".well-known/security.txt">security.txt</a></li></ul></div></div><div class="fbase"><span>© 2026 RAKSYON</span><a href="mailto:security@raksyon.tech">security@raksyon.tech</a></div></div></footer>
+<script src="site.js"></script>
 <script>
 (function(){
   var GH = window.GH || {}, reduce = !!GH.reduce;
@@ -378,7 +384,7 @@
     {title:'Step 04 · In transit', foot:'Inside your network the whole way', lap:'EVENT SENT', srv:'RECEIVING', p:[236,124], secret:false, on:'srv', live:true, wall:true,
      pay:'{ <span class="k">"tool"</span>: <span class="v">"claude-code"</span>, <span class="k">"machine"</span>: <span class="v">"priya-mbp"</span>,\n  <span class="k">"path"</span>: <span class="v">"~/payments-api/.env"</span>,\n  <span class="k">"rules"</span>: [<span class="v">"SEC-001"</span>, <span class="v">"SEC-008"</span>],\n  <span class="k">"fingerprint"</span>: <span class="v">"3f9a1c2e"</span> }\n<span class="m"># no contents, no secret value</span>'},
     {title:'Step 05 · Your server', foot:'Stored on your server, deleted after 90 days', lap:'HOOK READY', srv:'STORED', p:[276,124], secret:false, on:'srv', live:false, wall:true,
-     pay:'<span class="m"># SQLite log on your R-Secure server</span>\n<span class="k">10:42:07</span>  <span class="r">CRITICAL</span>  Claude Code read the file\n          ~/payments-api/.env\n          SEC-001 · SEC-008 · 3f9a1c2e\n<span class="k">retention</span> 90 days'}
+     pay:'<span class="m"># DB log on your R-Secure server</span>\n<span class="k">10:42:07</span>  <span class="r">CRITICAL</span>  Claude Code read the file\n          ~/payments-api/.env\n          SEC-001 · SEC-008 · 3f9a1c2e\n<span class="k">retention</span> 90 days'}
   ];
   var cur = 0, auto = !reduce, t = 0, timer = 0;
   function show(i, user){

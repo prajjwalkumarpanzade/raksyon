@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>R-Secure FAQ: Self-Hosted Security for AI Coding Tools | RAKSYON</title>
+<meta name="description" content="Answers about R-Secure: which AI coding tools it covers, what it blocks, what leaves your network, setup without MDM or VPN, and pricing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&family=Familjen+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+/* FAQ page. Shares site.css; everything below is specific to this page. */
+.faq-hero .display{max-width:14ch}
+.find{margin-top:36px;display:flex;align-items:center;gap:10px;width:min(100%,560px);height:56px;padding:0 8px 0 20px;border-radius:999px;background:rgba(11,11,10,.8);box-shadow:inset 0 0 0 1px var(--line-2);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);animation:rise .9s var(--ease) .6s both;transition:box-shadow .25s}
+.find:focus-within{box-shadow:inset 0 0 0 1px var(--ink-3)}
+.find svg{flex:none;color:var(--ink-3)}
+.find input{flex:1;min-width:0;height:100%;background:transparent;border:0;outline:none;font:400 16px/1 var(--f-display);color:var(--ink)}
+.find input::placeholder{color:var(--ink-4)}
+.find kbd{font:500 11px/1 var(--f-mono);color:var(--ink-4);padding:7px 9px;border-radius:6px;box-shadow:inset 0 0 0 1px var(--line-2)}
+
+.faq-layout{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:start}
+.rail{position:sticky;top:110px;display:grid;gap:22px}
+.rail nav{display:grid;border-top:1px solid var(--line)}
+.rail nav a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);font:500 16px/1.2 var(--f-head);color:var(--ink-3);transition:color .2s}
+.rail nav a span{font:500 11px/1 var(--f-mono);color:var(--ink-4)}
+.rail nav a:hover,.rail nav a.on{color:var(--ink)}
+.rail nav a.on span{color:var(--live)}
+.rail .help{--fill:var(--panel);padding:22px 20px;box-shadow:inset 0 0 0 1px var(--line)}
+.rail .help p{margin:10px 0 16px;font-size:14.5px;color:var(--ink-2)}
+.rail .help .btn{height:40px;font-size:13.5px}
+
+.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.bar .chips{margin:0}
+.bar .meta{display:flex;align-items:center;gap:16px;font:400 12px/1 var(--f-mono);color:var(--ink-4)}
+.bar .meta button{background:none;border:0;padding:6px 0;font:inherit;color:var(--ink-2);cursor:pointer;border-bottom:1px solid var(--line-2)}
+.bar .meta button:hover{color:var(--ink)}
+
+.group{padding-top:44px;scroll-margin-top:100px}
+.group h2{font:500 clamp(26px,2.4vw,34px)/1.1 var(--f-head);letter-spacing:-.015em;display:flex;align-items:baseline;gap:14px}
+.group h2 .code{font-size:11px}
+.qa{border-bottom:1px solid var(--line);scroll-margin-top:100px}
+.group .qa:first-of-type{margin-top:18px;border-top:1px solid var(--line)}
+.qa summary{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) 30px;gap:20px;align-items:start;padding:22px 0;cursor:pointer;font:500 clamp(18px,1.5vw,21px)/1.35 var(--f-head);color:var(--ink-2);transition:color .2s}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary:hover,.qa[open] summary{color:var(--ink)}
+.qa summary .pm{position:relative;width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line-2);transition:background .25s,box-shadow .25s}
+.qa summary .pm::before,.qa summary .pm::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:1.5px;background:currentColor;transform:translate(-50%,-50%);transition:transform .35s var(--ease)}
+.qa summary .pm::after{transform:translate(-50%,-50%) rotate(90deg)}
+.qa[open] summary .pm{background:var(--ink);color:#0a0a0a;box-shadow:none}
+.qa[open] summary .pm::after{transform:translate(-50%,-50%) rotate(0)}
+.qa .a{padding:0 50px 26px 0;max-width:72ch;color:var(--ink-2);font-size:16.5px;line-height:1.65}
+.qa[open] .a{animation:open .45s var(--ease) both}
+@keyframes open{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.qa .a p{margin:0}
+.qa .a p+p,.qa .a ul+p,.qa .a p+ul{margin-top:12px}
+.qa .a ul{margin:0;padding-left:20px}
+.qa .a li{margin:4px 0}
+.qa .a b{color:var(--ink);font-weight:500}
+.qa .a code{font:400 14px/1 var(--f-mono);color:var(--ink);background:rgba(243,241,236,.06);padding:3px 6px;border-radius:4px}
+.qa .a a{color:var(--ink);border-bottom:1px solid var(--line-2)}
+.qa .a a:hover{border-color:var(--ink)}
+.qa .tools{margin-top:14px;display:flex;gap:16px;align-items:center}
+.qa .tools button{background:none;border:0;padding:0;font:500 11px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-4);cursor:pointer}
+.qa .tools button:hover{color:var(--ink)}
+mark{background:rgba(86,199,236,.22);color:var(--ink);border-radius:3px;padding:0 2px}
+.empty{padding:48px 0;color:var(--ink-3);font-size:16px}
+.empty a{color:var(--ink);border-bottom:1px solid var(--line-2)}
+
+.cmp-link{margin-top:clamp(56px,6vw,80px);--fill:var(--panel);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;padding:30px 30px;box-shadow:inset 0 0 0 1px var(--line)}
+.cmp-link + .cmp-link{margin-top:12px}
+.cmp-link h3{margin:12px 0 0;font:500 clamp(22px,2vw,28px)/1.15 var(--f-head)}
+.cmp-link p{margin:8px 0 0;color:var(--ink-2);font-size:15.5px;max-width:52ch}
+
+@media (max-width:1000px){
+  .faq-layout{grid-template-columns:minmax(0,1fr)}
+  .rail{position:static}
+  .rail nav{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+  .rail .help{display:none}
+}
+@media (max-width:560px){
+  .rail nav{grid-template-columns:minmax(0,1fr)}
+  .rail{display:none}
+  .qa .a{padding-right:0}
+  .cmp-link{grid-template-columns:minmax(0,1fr)}
+  .find kbd{display:none}
+}
+</style>
+<link rel="canonical" href="https://raksyon.tech/faq.html">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RAKSYON">
+<meta property="og:title" content="R-Secure FAQ: Self-Hosted Security for AI Coding Tools | RAKSYON">
+<meta property="og:description" content="Answers about R-Secure: which AI coding tools it covers, what it blocks, what leaves your network, setup without MDM or VPN, and pricing.">
+<meta property="og:url" content="https://raksyon.tech/faq.html">
+<meta property="og:image" content="https://raksyon.tech/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RAKSYON R-Secure: Let agents build. Secrets stay inside.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="R-Secure FAQ: Self-Hosted Security for AI Coding Tools | RAKSYON">
+<meta name="twitter:description" content="Answers about R-Secure: which AI coding tools it covers, what it blocks, what leaves your network, setup without MDM or VPN, and pricing.">
+<meta name="twitter:image" content="https://raksyon.tech/assets/og.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://raksyon.tech/"}, {"@type": "ListItem", "position": 2, "name": "FAQ", "item": "https://raksyon.tech/faq.html"}]}</script>
+<script type="application/ld+json" id="faq-ld">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is R-Secure?","acceptedAnswer":{"@type":"Answer","text":"R-Secure is self-hosted security for AI coding tools. It records every file, secret and command your developers’ AI agents touch, stops critical reads before they happen, and keeps every record on a server you run.It does four things today: capture through native hooks, a kernel watcher on Linux, detect & block with 61 built-in rules, and an audit log with a dashboard."}},{"@type":"Question","name":"Is R-Secure a proxy or an AI gateway?","acceptedAnswer":{"@type":"Answer","text":"No. R-Secure doesn’t sit between your AI tools and their model providers, and it doesn’t reroute traffic. A small agent hooks into each AI tool on the developer’s machine and reports events to a server you host."}},{"@type":"Question","name":"Which AI coding tools does it work with?","acceptedAnswer":{"@type":"Answer","text":"Claude Code, Cursor and Google Antigravity are covered through native hooks. Other AI tools get partial coverage through the Linux kernel watcher, which sees file access no matter which program made it."}},{"@type":"Question","name":"What exactly does R-Secure record?","acceptedAnswer":{"@type":"Answer","text":"Every file read, edit and search, every shell command and every MCP tool call, each with its session and project. Prompt logging is optional and can stay off.File contents and secret values are not recorded. See how secrets are handled."}},{"@type":"Question","name":"What does it detect?","acceptedAnswer":{"@type":"Answer","text":"Every event is checked against 61 built-in rules covering:Secrets in files such as .envCloud credentialsPrivate keysDestructive commandsPrivilege escalation, and more"}},{"@type":"Question","name":"Does it block anything, or only log?","acceptedAnswer":{"@type":"Answer","text":"Both. For critical rules, the hook stops the read or the command before it happens, so the AI tool never sees the file. Everything else is recorded and flagged for your team."}},{"@type":"Question","name":"What is the kernel watcher?","acceptedAnswer":{"@type":"Answer","text":"Hooks only see what the AI tool reports. On Linux, a bpftrace-based watcher also sees what it doesn’t: scripts and subprocesses the agent starts, and files touched outside the hook path.These events are marked indirect and lead the daily report. The kernel watcher is Linux only."}},{"@type":"Question","name":"Can we change the rules?","acceptedAnswer":{"@type":"Answer","text":"Today the rules live in a config file on your R-Secure server. Editing rules in the dashboard is on the roadmap and isn’t available yet."}},{"@type":"Question","name":"Does any of our data leave our network?","acceptedAnswer":{"@type":"Answer","text":"No. Code, prompts and activity go from the developer’s machine to your R-Secure server, inside your network. Nothing is sent to RAKSYON.The one outbound call is a license check. It sends the number of agents, the number of events and the server version, never file names, commands, prompts or code. Full data handling details."}},{"@type":"Question","name":"Does R-Secure store secret values?","acceptedAnswer":{"@type":"Answer","text":"No. Files are scanned in memory on the developer’s machine and the contents are thrown away. When a key or password turns up, only the rule name and an 8-character fingerprint are kept, so your team can see which secret was exposed without the secret being stored."}},{"@type":"Question","name":"Are prompts stored?","acceptedAnswer":{"@type":"Answer","text":"Only if you turn prompt logging on. It’s optional, and when it’s on, prompts are stored on your own server like every other record."}},{"@type":"Question","name":"Where are records kept, and for how long?","acceptedAnswer":{"@type":"Answer","text":"In a log db on your R-Secure server. Records are deleted after 90 days."}},{"@type":"Question","name":"What do we need to run it?","acceptedAnswer":{"@type":"Answer","text":"Server: any machine in your network, running the R-Secure server with your license key.Developer machines: Linux (Ubuntu), macOS or Windows. The agent is a single file under 5 MB.Kernel watcher: Linux only."}},{"@type":"Question","name":"How does setup work?","acceptedAnswer":{"@type":"Answer","text":"Three steps, all on your infrastructure:Install the R-Secure server. The dashboard is ready immediately.Create a token for each developer machine. The developer runs the single-file agent, and it sets up the AI tool hooks itself.Watch activity arrive. Events appear in the dashboard within seconds.There’s no RAKSYON cloud to sign up for."}},{"@type":"Question","name":"Do we need MDM or a VPN?","acceptedAnswer":{"@type":"Answer","text":"No. R-Secure is built for teams with neither. No device management or endpoint suite is required, and traffic isn’t rerouted, so developers keep working exactly as before."}},{"@type":"Question","name":"Does it work when developers use personal AI subscriptions?","acceptedAnswer":{"@type":"Answer","text":"Yes. The hooks run on the developer’s machine, so it doesn’t matter whose account the AI tool is signed in to."}},{"@type":"Question","name":"What happens if the R-Secure server is down?","acceptedAnswer":{"@type":"Answer","text":"AI tools keep working normally. R-Secure never stands between a developer and their tools."}},{"@type":"Question","name":"How is R-Secure priced?","acceptedAnswer":{"@type":"Answer","text":"Per developer: one seat covers one developer. There are three plans, Trial, Starter and Enterprise, and every plan is self-hosted.Prices, seat limits and plan features are still being finalized. Talk to us for numbers."}},{"@type":"Question","name":"Can we try it first?","acceptedAnswer":{"@type":"Answer","text":"Yes. The Trial plan is for evaluating R-Secure with your own team, on your own machines. Start a trial."}},{"@type":"Question","name":"What’s on the roadmap?","acceptedAnswer":{"@type":"Answer","text":"These are planned and not available today:Warden: strip secrets and injected instructions before they reach the model.Sieve: check the packages an agent installs for malware and made-up names.Rules in the dashboard: edit rules in the console instead of a config file.More coding environments: native hooks for more AI coding tools."}},{"@type":"Question","name":"How do we report a security issue in R-Secure?","acceptedAnswer":{"@type":"Answer","text":"Follow our disclosure policy or email security@raksyon.tech. Our security.txt has the details."}}]}</script>
+</head>
+<body data-page="faq">
+<nav class="nav" id="nav" aria-label="Primary"><div class="wrap"><a class="brand" href="index.html" aria-label="RAKSYON home"><img src="assets/raksyon-logo-web.png" alt="RAKSYON" width="732" height="88"></a><div class="links"><a href="r-secure.html">R-Secure</a><a href="use-cases.html">Use cases</a><a href="pricing.html">Pricing</a><a href="privacy.html">Privacy</a><a href="faq.html" aria-current="page">FAQ</a><a href="about.html">About</a></div><a class="btn btn-primary nav-cta" href="index.html#demo">Book a demo <span class="chip"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span><i></i><i></i></span></button></div></nav><div class="menu" id="menu" aria-hidden="true"><a href="r-secure.html">R-Secure</a><a href="use-cases.html">Use cases</a><a href="pricing.html">Pricing</a><a href="privacy.html">Privacy</a><a href="faq.html" aria-current="page">FAQ</a><a href="about.html">About</a><a href="careers.html">Careers</a><a href="contact.html">Contact</a><a class="btn btn-primary" href="index.html#demo">Book a demo <span class="chip"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
+
+<header class="page-hero short faq-hero" id="top">
+  <div class="bg" aria-hidden="true"><div class="grid-bg"></div><div class="scanline"></div></div>
+  <div class="wrap">
+    <span class="label hero-label">FAQ · R-Secure</span>
+    <h1 class="display"><span class="line"><span>Questions teams ask</span></span> <span class="line"><span class="thin">before they deploy.</span></span></h1>
+    <p class="hero-sub">What R-Secure covers, what it records and blocks, what leaves your network, and how it’s priced. If your question isn’t here, ask us directly.</p>
+    <label class="find" for="q">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span class="vh">Search the FAQ</span>
+      <input id="q" type="search" placeholder="Search, e.g. “secrets”, “Cursor”, “MDM”" autocomplete="off">
+      <kbd aria-hidden="true">/</kbd>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="sec flush" aria-label="Frequently asked questions">
+    <div class="wrap faq-layout">
+      <aside class="rail" aria-label="FAQ topics">
+        <nav id="rail"><a href="#t-product" data-g="product">Product<span>4</span></a><a href="#t-detect" data-g="detect">Detection &amp; blocking<span>4</span></a><a href="#t-data" data-g="data">Data &amp; privacy<span>4</span></a><a href="#t-deploy" data-g="deploy">Deployment<span>5</span></a><a href="#t-pricing" data-g="pricing">Pricing &amp; plans<span>2</span></a><a href="#t-roadmap" data-g="roadmap">Roadmap &amp; security<span>2</span></a></nav>
+        <div class="help corners"><span class="code">Still unsure?</span><p>Talk to the RAKSYON team about your setup.</p><a class="btn btn-primary" href="contact.html">Contact us <span class="chip"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
+      </aside>
+
+      <div>
+        <div class="bar">
+          <div class="chips" role="group" aria-label="Filter by topic" id="chips"><button type="button" aria-pressed="true" data-g="all">All <span class="n">21</span></button><button type="button" aria-pressed="false" data-g="product">Product</button><button type="button" aria-pressed="false" data-g="detect">Detection &amp; blocking</button><button type="button" aria-pressed="false" data-g="data">Data &amp; privacy</button><button type="button" aria-pressed="false" data-g="deploy">Deployment</button><button type="button" aria-pressed="false" data-g="pricing">Pricing &amp; plans</button><button type="button" aria-pressed="false" data-g="roadmap">Roadmap &amp; security</button></div>
+          <div class="meta"><span id="count" aria-live="polite"></span><button type="button" id="toggleAll">Expand all</button></div>
+        </div>
+        <div id="list"><div class="group" id="t-product" data-g="product"><h2>Product <span class="code">4</span></h2><details class="qa" id="what-is-r-secure" data-g="product" open=""><summary><span class="qt">What is R-Secure?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><p>R-Secure is self-hosted security for AI coding tools. It records every file, secret and command your developers’ AI agents touch, stops critical reads before they happen, and keeps every record on a server you run.</p><p>It does four things today: <b>capture</b> through native hooks, a <b>kernel watcher</b> on Linux, <b>detect &amp; block</b> with 61 built-in rules, and an <b>audit log with a dashboard</b>.</p><div class="tools"><button type="button" data-link="what-is-r-secure">Copy link</button></div></div></details><details class="qa" id="proxy" data-g="product"><summary><span class="qt">Is R-Secure a proxy or an AI gateway?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><p>No. R-Secure doesn’t sit between your AI tools and their model providers, and it doesn’t reroute traffic. A small agent hooks into each AI tool on the developer’s machine and reports events to a server you host.</p><div class="tools"><button type="button" data-link="proxy">Copy link</button></div></div></details><details class="qa" id="which-tools" data-g="product"><summary><span class="qt">Which AI coding tools does it work with?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><p><b>Claude Code, Cursor and Google Antigravity</b> are covered through native hooks. Other AI tools get partial coverage through the Linux kernel watcher, which sees file access no matter which program made it.</p><div class="tools"><button type="button" data-link="which-tools">Copy link</button></div></div></details><details class="qa" id="what-it-records" data-g="product"><summary><span class="qt">What exactly does R-Secure record?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><p>Every file read, edit and search, every shell command and every MCP tool call, each with its session and project. Prompt logging is optional and can stay off.</p><p>File contents and secret values are not recorded. See <a href="#secret-values">how secrets are handled</a>.</p><div class="tools"><button type="button" data-link="what-it-records">Copy link</button></div></div></details></div><div class="group" id="t-detect" data-g="detect"><h2>Detection &amp; blocking <span class="code">4</span></h2><details class="qa" id="what-it-detects" data-g="detect"><summary><span class="qt">What does it detect?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><p>Every event is checked against 61 built-in rules covering:</p><ul><li>Secrets in files such as <code>.env</code></li><li>Cloud credentials</li><li>Private keys</li><li>Destructive commands</li><li>Privilege escalation, and more</li></ul><div class="tools"><button type="button" data-link="what-it-detects">Copy link</button></div></div></details><details class="qa" id="block-or-log" data-g="detect"><summary><span class="qt">Does it block anything, or only log?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><p>Both. For critical rules, the hook stops the read or the command <b>before it happens</b>, so the AI tool never sees the file. Everything else is recorded and flagged for your team.</p><div class="tools"><button type="button" data-link="block-or-log">Copy link</button></div></div></details><details class="qa" id="kernel-watcher" data-g="detect"><summary><span class="qt">What is the kernel watcher?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><p>Hooks only see what the AI tool reports. On Linux, a bpftrace-based watcher also sees what it doesn’t: scripts and subprocesses the agent starts, and files touched outside the hook path.</p><p>These events are marked <b>indirect</b> and lead the daily report. The kernel watcher is Linux only.</p><div class="tools"><button type="button" data-link="kernel-watcher">Copy link</button></div></div></details><details class="qa" id="edit-rules" data-g="detect"><summary><span class="qt">Can we change the rules?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><p>Today the rules live in a config file on your R-Secure server. Editing rules in the dashboard is on the roadmap and isn’t available yet.</p><div class="tools"><button type="button" data-link="edit-rules">Copy link</button></div></div></details></div><div class="group" id="t-data" data-g="data"><h2>Data &amp; privacy <span class="code">4</span></h2><details class="qa" id="data-leaves" data-g="data"><summary><span class="qt">Does any of our data leave our network?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><p>No. Code, prompts and activity go from the developer’s machine to your R-Secure server, inside your network. Nothing is sent to RAKSYON.</p><p>The one outbound call is a license check. It sends the number of agents, the number of events and the server version, never file names, commands, prompts or code. <a href="privacy.html">Full data handling details</a>.</p><div class="tools"><button type="button" data-link="data-leaves">Copy link</button></div></div></details><details class="qa" id="secret-values" data-g="data"><summary><span class="qt">Does R-Secure store secret values?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><p>No. Files are scanned in memory on the developer’s machine and the contents are thrown away. When a key or password turns up, only the rule name and an 8-character fingerprint are kept, so your team can see which secret was exposed without the secret being stored.</p><div class="tools"><button type="button" data-link="secret-values">Copy link</button></div></div></details><details class="qa" id="prompts" data-g="data"><summary><span class="qt">Are prompts stored?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><p>Only if you turn prompt logging on. It’s optional, and when it’s on, prompts are stored on your own server like every other record.</p><div class="tools"><button type="button" data-link="prompts">Copy link</button></div></div></details><details class="qa" id="retention" data-g="data"><summary><span class="qt">Where are records kept, and for how long?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><p>In a Db log on your R-Secure server. Records are deleted after 90 days.</p><div class="tools"><button type="button" data-link="retention">Copy link</button></div></div></details></div><div class="group" id="t-deploy" data-g="deploy"><h2>Deployment <span class="code">5</span></h2><details class="qa" id="requirements" data-g="deploy"><summary><span class="qt">What do we need to run it?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><ul><li><b>Server:</b> any machine in your network, running the R-Secure server with your license key.</li><li><b>Developer machines:</b> Linux (Ubuntu), macOS or Windows. The agent is a single file under 5 MB.</li><li><b>Kernel watcher:</b> Linux only.</li></ul><div class="tools"><button type="button" data-link="requirements">Copy link</button></div></div></details><details class="qa" id="setup" data-g="deploy"><summary><span class="qt">How does setup work?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><p>Three steps, all on your infrastructure:</p><ul><li>Install the R-Secure server. The dashboard is ready immediately.</li><li>Create a token for each developer machine. The developer runs the single-file agent, and it sets up the AI tool hooks itself.</li><li>Watch activity arrive. Events appear in the dashboard within seconds.</li></ul><p>There’s no RAKSYON cloud to sign up for.</p><div class="tools"><button type="button" data-link="setup">Copy link</button></div></div></details><details class="qa" id="mdm-vpn" data-g="deploy"><summary><span class="qt">Do we need MDM or a VPN?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><p>No. R-Secure is built for teams with neither. No device management or endpoint suite is required, and traffic isn’t rerouted, so developers keep working exactly as before.</p><div class="tools"><button type="button" data-link="mdm-vpn">Copy link</button></div></div></details><details class="qa" id="personal-subscriptions" data-g="deploy"><summary><span class="qt">Does it work when developers use personal AI subscriptions?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><p>Yes. The hooks run on the developer’s machine, so it doesn’t matter whose account the AI tool is signed in to.</p><div class="tools"><button type="button" data-link="personal-subscriptions">Copy link</button></div></div></details><details class="qa" id="server-down" data-g="deploy"><summary><span class="qt">What happens if the R-Secure server is down?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><p>AI tools keep working normally. R-Secure never stands between a developer and their tools.</p><div class="tools"><button type="button" data-link="server-down">Copy link</button></div></div></details></div><div class="group" id="t-pricing" data-g="pricing"><h2>Pricing &amp; plans <span class="code">2</span></h2><details class="qa" id="pricing" data-g="pricing"><summary><span class="qt">How is R-Secure priced?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><p>Per developer: one seat covers one developer. There are three plans, Trial, Starter and Enterprise, and every plan is self-hosted.</p><p>Prices, seat limits and plan features are still being finalized. <a href="contact.html">Talk to us</a> for numbers.</p><div class="tools"><button type="button" data-link="pricing">Copy link</button></div></div></details><details class="qa" id="trial" data-g="pricing"><summary><span class="qt">Can we try it first?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><p>Yes. The Trial plan is for evaluating R-Secure with your own team, on your own machines. <a href="contact.html">Start a trial</a>.</p><div class="tools"><button type="button" data-link="trial">Copy link</button></div></div></details></div><div class="group" id="t-roadmap" data-g="roadmap"><h2>Roadmap &amp; security <span class="code">2</span></h2><details class="qa" id="roadmap" data-g="roadmap"><summary><span class="qt">What’s on the roadmap?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><p>These are planned and <b>not available today</b>:</p><ul><li><b>Warden:</b> strip secrets and injected instructions before they reach the model.</li><li><b>Sieve:</b> check the packages an agent installs for malware and made-up names.</li><li><b>Rules in the dashboard:</b> edit rules in the console instead of a config file.</li><li><b>More coding environments:</b> native hooks for more AI coding tools.</li></ul><div class="tools"><button type="button" data-link="roadmap">Copy link</button></div></div></details><details class="qa" id="report-vulnerability" data-g="roadmap"><summary><span class="qt">How do we report a security issue in R-Secure?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><p>Follow our <a href="privacy.html#disclosure">disclosure policy</a> or email <a href="mailto:security@raksyon.tech">security@raksyon.tech</a>. Our <a href=".well-known/security.txt">security.txt</a> has the details.</p><div class="tools"><button type="button" data-link="report-vulnerability">Copy link</button></div></div></details></div></div>
+        <p class="empty" id="empty" hidden>No answers match that search. <a href="contact.html">Ask us directly</a> and we’ll reply.</p>
+
+        <a class="cmp-link corners hoverable" href="compare-sentience.html">
+          <div><span class="code">Comparing options?</span><h3>R-Secure vs. Sentience</h3><p>A side-by-side look at coverage, blocking, where records live and what it costs to find out.</p></div>
+          <span class="btn btn-ghost">See the comparison</span>
+        </a>
+        <!-- Hidden for now:
+        <a class="cmp-link corners hoverable" href="compare-nexovern.html">
+          <div><span class="code">Comparing options?</span><h3>R-Secure vs. Nexovern</h3><p>How each covers AI agents, what happens on a secret read, where records live and how to start.</p></div>
+          <span class="btn btn-ghost">See the comparison</span>
+        </a>
+        -->
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="band-h">
+    <div class="wrap inner">
+      <h2 id="band-h">Let agents build. <span>Secrets stay inside.</span></h2>
+      <div class="side">
+        <p>A 30-minute walkthrough of R-Secure on real agent activity, with the RAKSYON team.</p>
+        <div class="row">
+          <a class="btn btn-primary" href="index.html#demo">Book a demo <span class="chip"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          <a class="btn btn-ghost" href="privacy.html">What leaves your network</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><div class="fgrid"><div><a class="brand" href="index.html" aria-label="RAKSYON home"><img src="assets/raksyon-logo-web.png" alt="RAKSYON" width="732" height="88"></a><p>R-Secure: self-hosted security for AI coding tools. Let agents build. Secrets stay inside.</p><div class="fvalues"><span>Vigilance</span><span>Precision</span><span>Resilience</span></div></div><div><h4>Product</h4><ul><li><a href="r-secure.html">R-Secure</a></li><li><a href="use-cases.html">Use cases</a></li><li><a href="pricing.html">Pricing</a></li><!-- Hidden for now: <li><a href="app.html">Example console</a></li> --></ul></div><div><h4>Resources</h4><ul><li><a href="faq.html" aria-current="page">FAQ</a></li><!-- Hidden for now: <li><a href="compare.html">Compare</a></li><li><a href="compare-nexovern.html">R-Secure vs. Nexovern</a></li> --><li><a href="assets/raksyon-r-secure-overview.pdf">Product overview (PDF)</a></li></ul></div><div><h4>Company</h4><ul><li><a href="about.html">About</a></li><li><a href="careers.html">Careers</a></li><li><a href="contact.html">Contact</a></li></ul></div><div><h4>Security</h4><ul><li><a href="privacy.html">Privacy &amp; data handling</a></li><li><a href="privacy.html#disclosure">Report a vulnerability</a></li><li><a href=".well-known/security.txt">security.txt</a></li></ul></div></div><div class="fbase"><span>© 2026 RAKSYON</span><a href="mailto:security@raksyon.tech">security@raksyon.tech</a></div></div></footer>
+<script src="site.js"></script>
+<script>
+/* One source of truth for the questions: renders the page and the FAQPage structured data. */
+var FAQ = [
+  {g:'product', id:'what-is-r-secure', q:'What is R-Secure?',
+   a:'<p>R-Secure is self-hosted security for AI coding tools. It records every file, secret and command your developers’ AI agents touch, stops critical reads before they happen, and keeps every record on a server you run.</p><p>It does four things today: <b>capture</b> through native hooks, a <b>kernel watcher</b> on Linux, <b>detect &amp; block</b> with 61 built-in rules, and an <b>audit log with a dashboard</b>.</p>'},
+  {g:'product', id:'proxy', q:'Is R-Secure a proxy or an AI gateway?',
+   a:'<p>No. R-Secure doesn’t sit between your AI tools and their model providers, and it doesn’t reroute traffic. A small agent hooks into each AI tool on the developer’s machine and reports events to a server you host.</p>'},
+  {g:'product', id:'which-tools', q:'Which AI coding tools does it work with?',
+   a:'<p><b>Claude Code, Cursor and Google Antigravity</b> are covered through native hooks. Other AI tools get partial coverage through the Linux kernel watcher, which sees file access no matter which program made it.</p>'},
+  {g:'product', id:'what-it-records', q:'What exactly does R-Secure record?',
+   a:'<p>Every file read, edit and search, every shell command and every MCP tool call, each with its session and project. Prompt logging is optional and can stay off.</p><p>File contents and secret values are not recorded. See <a href="#secret-values">how secrets are handled</a>.</p>'},
+
+  {g:'detect', id:'what-it-detects', q:'What does it detect?',
+   a:'<p>Every event is checked against 61 built-in rules covering:</p><ul><li>Secrets in files such as <code>.env</code></li><li>Cloud credentials</li><li>Private keys</li><li>Destructive commands</li><li>Privilege escalation, and more</li></ul>'},
+  {g:'detect', id:'block-or-log', q:'Does it block anything, or only log?',
+   a:'<p>Both. For critical rules, the hook stops the read or the command <b>before it happens</b>, so the AI tool never sees the file. Everything else is recorded and flagged for your team.</p>'},
+  {g:'detect', id:'kernel-watcher', q:'What is the kernel watcher?',
+   a:'<p>Hooks only see what the AI tool reports. On Linux, a bpftrace-based watcher also sees what it doesn’t: scripts and subprocesses the agent starts, and files touched outside the hook path.</p><p>These events are marked <b>indirect</b> and lead the daily report. The kernel watcher is Linux only.</p>'},
+  {g:'detect', id:'edit-rules', q:'Can we change the rules?',
+   a:'<p>Today the rules live in a config file on your R-Secure server. Editing rules in the dashboard is on the roadmap and isn’t available yet.</p>'},
+
+  {g:'data', id:'data-leaves', q:'Does any of our data leave our network?',
+   a:'<p>No. Code, prompts and activity go from the developer’s machine to your R-Secure server, inside your network. Nothing is sent to RAKSYON.</p><p>The one outbound call is a license check. It sends the number of agents, the number of events and the server version, never file names, commands, prompts or code. <a href="privacy.html">Full data handling details</a>.</p>'},
+  {g:'data', id:'secret-values', q:'Does R-Secure store secret values?',
+   a:'<p>No. Files are scanned in memory on the developer’s machine and the contents are thrown away. When a key or password turns up, only the rule name and an 8-character fingerprint are kept, so your team can see which secret was exposed without the secret being stored.</p>'},
+  {g:'data', id:'prompts', q:'Are prompts stored?',
+   a:'<p>Only if you turn prompt logging on. It’s optional, and when it’s on, prompts are stored on your own server like every other record.</p>'},
+  {g:'data', id:'retention', q:'Where are records kept, and for how long?',
+   a:'<p>In a Db log on your R-Secure server. Records are deleted after 90 days.</p>'},
+
+  {g:'deploy', id:'requirements', q:'What do we need to run it?',
+   a:'<ul><li><b>Server:</b> any machine in your network, running the R-Secure server with your license key.</li><li><b>Developer machines:</b> Linux (Ubuntu), macOS or Windows. The agent is a single file under 5 MB.</li><li><b>Kernel watcher:</b> Linux only.</li></ul>'},
+  {g:'deploy', id:'setup', q:'How does setup work?',
+   a:'<p>Three steps, all on your infrastructure:</p><ul><li>Install the R-Secure server. The dashboard is ready immediately.</li><li>Create a token for each developer machine. The developer runs the single-file agent, and it sets up the AI tool hooks itself.</li><li>Watch activity arrive. Events appear in the dashboard within seconds.</li></ul><p>There’s no RAKSYON cloud to sign up for.</p>'},
+  {g:'deploy', id:'mdm-vpn', q:'Do we need MDM or a VPN?',
+   a:'<p>No. R-Secure is built for teams with neither. No device management or endpoint suite is required, and traffic isn’t rerouted, so developers keep working exactly as before.</p>'},
+  {g:'deploy', id:'personal-subscriptions', q:'Does it work when developers use personal AI subscriptions?',
+   a:'<p>Yes. The hooks run on the developer’s machine, so it doesn’t matter whose account the AI tool is signed in to.</p>'},
+  {g:'deploy', id:'server-down', q:'What happens if the R-Secure server is down?',
+   a:'<p>AI tools keep working normally. R-Secure never stands between a developer and their tools.</p>'},
+
+  {g:'pricing', id:'pricing', q:'How is R-Secure priced?',
+   a:'<p>Per developer: one seat covers one developer. There are three plans, Trial, Starter and Enterprise, and every plan is self-hosted.</p><p>Prices, seat limits and plan features are still being finalized. <a href="contact.html">Talk to us</a> for numbers.</p>'},
+  {g:'pricing', id:'trial', q:'Can we try it first?',
+   a:'<p>Yes. The Trial plan is for evaluating R-Secure with your own team, on your own machines. <a href="contact.html">Start a trial</a>.</p>'},
+
+  {g:'roadmap', id:'roadmap', q:'What’s on the roadmap?',
+   a:'<p>These are planned and <b>not available today</b>:</p><ul><li><b>Warden:</b> strip secrets and injected instructions before they reach the model.</li><li><b>Sieve:</b> check the packages an agent installs for malware and made-up names.</li><li><b>Rules in the dashboard:</b> edit rules in the console instead of a config file.</li><li><b>More coding environments:</b> native hooks for more AI coding tools.</li></ul>'},
+  {g:'roadmap', id:'report-vulnerability', q:'How do we report a security issue in R-Secure?',
+   a:'<p>Follow our <a href="privacy.html#disclosure">disclosure policy</a> or email <a href="mailto:security@raksyon.tech">security@raksyon.tech</a>. Our <a href=".well-known/security.txt">security.txt</a> has the details.</p>'}
+];
+var GROUPS = [['product','Product'],['detect','Detection & blocking'],['data','Data & privacy'],['deploy','Deployment'],['pricing','Pricing & plans'],['roadmap','Roadmap & security']];
+
+(function(){
+  var list = document.getElementById('list'), chips = document.getElementById('chips'), rail = document.getElementById('rail');
+  var input = document.getElementById('q'), count = document.getElementById('count'), empty = document.getElementById('empty'), toggleAll = document.getElementById('toggleAll');
+  var esc = function(s){ return s.replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+  var strip = function(h){ var d = document.createElement('div'); d.innerHTML = h; return d.textContent; };
+
+  /* structured data for search engines */
+  if (!document.getElementById('faq-ld')){ var ld = document.createElement('script'); ld.type = 'application/ld+json'; ld.id = 'faq-ld';
+  ld.textContent = JSON.stringify({'@context':'https://schema.org','@type':'FAQPage','mainEntity':FAQ.map(function(f){ return {'@type':'Question','name':f.q,'acceptedAnswer':{'@type':'Answer','text':strip(f.a)}}; })});
+  document.head.appendChild(ld); }
+
+  /* render (skipped when the build has already written it into the page) */
+  if (!list.children.length){
+  list.innerHTML = GROUPS.map(function(g){
+    var items = FAQ.filter(function(f){ return f.g === g[0]; });
+    return '<div class="group" id="t-' + g[0] + '" data-g="' + g[0] + '"><h2>' + esc(g[1]) + ' <span class="code">' + items.length + '</span></h2>' +
+      items.map(function(f){ return '<details class="qa" id="' + f.id + '" data-g="' + f.g + '"><summary><span class="qt">' + esc(f.q) + '</span><span class="pm" aria-hidden="true"></span></summary><div class="a">' + f.a + '<div class="tools"><button type="button" data-link="' + f.id + '">Copy link</button></div></div></details>'; }).join('') + '</div>';
+  }).join('');
+  chips.innerHTML = '<button type="button" aria-pressed="true" data-g="all">All <span class="n">' + FAQ.length + '</span></button>' +
+    GROUPS.map(function(g){ return '<button type="button" aria-pressed="false" data-g="' + g[0] + '">' + esc(g[1]) + '</button>'; }).join('');
+  rail.innerHTML = GROUPS.map(function(g){ return '<a href="#t-' + g[0] + '" data-g="' + g[0] + '">' + esc(g[1]) + '<span>' + FAQ.filter(function(f){ return f.g === g[0]; }).length + '</span></a>'; }).join('');
+  }
+
+  var items = [].slice.call(list.querySelectorAll('.qa')), groups = [].slice.call(list.querySelectorAll('.group'));
+  var topic = 'all';
+
+  function highlight(el, term){
+    var t = el.querySelector('.qt'), raw = t.getAttribute('data-raw') || t.textContent;
+    t.setAttribute('data-raw', raw);
+    if (!term){ t.textContent = raw; return; }
+    var i = raw.toLowerCase().indexOf(term);
+    t.innerHTML = i < 0 ? esc(raw) : esc(raw.slice(0, i)) + '<mark>' + esc(raw.slice(i, i + term.length)) + '</mark>' + esc(raw.slice(i + term.length));
+  }
+  function apply(){
+    var term = input.value.trim().toLowerCase(), shown = 0;
+    items.forEach(function(el, k){
+      var f = FAQ[k], hay = (f.q + ' ' + strip(f.a)).toLowerCase();
+      var ok = (topic === 'all' || f.g === topic) && (!term || hay.indexOf(term) > -1);
+      el.hidden = !ok; if (ok) shown++;
+      highlight(el, term);
+      if (term && ok && hay.indexOf(term) > f.q.length) el.open = true;
+    });
+    groups.forEach(function(g){ g.hidden = !g.querySelector('.qa:not([hidden])'); });
+    empty.hidden = shown > 0;
+    count.textContent = shown + (shown === 1 ? ' answer' : ' answers');
+  }
+  chips.addEventListener('click', function(e){
+    var b = e.target.closest('button'); if (!b) return;
+    topic = b.getAttribute('data-g');
+    chips.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed', x === b); });
+    apply();
+  });
+  input.addEventListener('input', apply);
+  document.addEventListener('keydown', function(e){
+    if (e.key === '/' && document.activeElement !== input && !/input|textarea/i.test(document.activeElement.tagName)){ e.preventDefault(); input.focus(); }
+  });
+  toggleAll.addEventListener('click', function(){
+    var open = toggleAll.textContent === 'Expand all';
+    items.forEach(function(el){ if (!el.hidden) el.open = open; });
+    toggleAll.textContent = open ? 'Collapse all' : 'Expand all';
+  });
+  list.addEventListener('click', function(e){
+    var b = e.target.closest('[data-link]'); if (!b) return;
+    var url = location.href.split('#')[0] + '#' + b.getAttribute('data-link');
+    history.replaceState(null, '', '#' + b.getAttribute('data-link'));
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(function(){ window.GH && GH.toast('Link copied'); }, function(){});
+  });
+
+  /* deep links open their answer */
+  function openHash(){ var el = location.hash && document.getElementById(location.hash.slice(1)); if (el && el.tagName === 'DETAILS'){ el.open = true; el.scrollIntoView({block:'start'}); } }
+  window.addEventListener('hashchange', openHash); openHash();
+
+  /* rail highlights the topic in view */
+  if ('IntersectionObserver' in window){
+    var links = [].slice.call(rail.querySelectorAll('a'));
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) links.forEach(function(a){ a.classList.toggle('on', a.getAttribute('data-g') === e.target.getAttribute('data-g')); }); }); }, {rootMargin:'-30% 0px -60% 0px'});
+    groups.forEach(function(g){ io.observe(g); });
+  }
+  if (items[0] && !location.hash) items[0].open = true;
+  apply();
+})();
+</script>
+</body>
+</html>

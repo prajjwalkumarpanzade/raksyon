@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Compare R-Secure with Other Security Tools for AI Agents | RAKSYON</title>
+<meta name="description" content="How R-Secure compares with other ways to secure AI coding agents, and the questions to ask any vendor before you choose.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&family=Familjen+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+/* Compare hub. Shares site.css; everything below is specific to this page. */
+.cmp-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.cmp-card{--fill:var(--panel);display:flex;flex-direction:column;padding:32px 30px;box-shadow:inset 0 0 0 1px var(--line);min-width:0}
+.cmp-card .code{display:block}
+.cmp-card h2{margin:18px 0 0;font:500 clamp(28px,2.8vw,40px)/1.05 var(--f-head);letter-spacing:-.02em}
+.cmp-card h2 em{font-style:normal;font-weight:300;color:var(--ink-3)}
+.cmp-card p{margin:14px 0 0;font-size:16px;line-height:1.6;color:var(--ink-2);max-width:48ch}
+.cmp-card ul{list-style:none;margin:22px 0 0;padding:18px 0 0;border-top:1px solid var(--line);display:grid;gap:10px;font-size:14.5px;color:var(--ink-2)}
+.cmp-card li{display:grid;grid-template-columns:14px 1fr;gap:12px;line-height:1.45}
+.cmp-card li::before{content:"";width:6px;height:6px;margin-top:7px;background:var(--steel);transform:rotate(45deg)}
+.cmp-card .btn{margin-top:26px;align-self:flex-start}
+.cmp-card.ask{grid-column:1 / -1;--fill:transparent;box-shadow:inset 0 0 0 1px var(--line);border:1px dashed rgba(160,190,215,.3);border-radius:2px}
+.cmp-card.ask .btn{margin-top:auto}
+.cmp-card.ask p{margin-bottom:26px}
+.asks{margin:clamp(40px,5vw,56px) 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px;counter-reset:a}
+.asks li{counter-increment:a;padding:22px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px}
+.asks li::before{content:counter(a,decimal-leading-zero);font:500 12px/1.7 var(--f-mono);color:var(--steel)}
+.asks b{font:500 18px/1.3 var(--f-head);color:var(--ink)}
+.asks span{display:block;margin-top:6px;font-size:14.5px;line-height:1.5;color:var(--ink-3)}
+@media (max-width:899px){ .cmp-cards,.asks{grid-template-columns:minmax(0,1fr)} }
+@media (max-width:560px){ .cmp-card{padding:26px 22px} }
+</style>
+<link rel="canonical" href="https://raksyon.tech/compare.html">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RAKSYON">
+<meta property="og:title" content="Compare R-Secure with Other Security Tools for AI Agents | RAKSYON">
+<meta property="og:description" content="How R-Secure compares with other ways to secure AI coding agents, and the questions to ask any vendor before you choose.">
+<meta property="og:url" content="https://raksyon.tech/compare.html">
+<meta property="og:image" content="https://raksyon.tech/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RAKSYON R-Secure: Let agents build. Secrets stay inside.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Compare R-Secure with Other Security Tools for AI Agents | RAKSYON">
+<meta name="twitter:description" content="How R-Secure compares with other ways to secure AI coding agents, and the questions to ask any vendor before you choose.">
+<meta name="twitter:image" content="https://raksyon.tech/assets/og.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://raksyon.tech/"}, {"@type": "ListItem", "position": 2, "name": "Compare", "item": "https://raksyon.tech/compare.html"}]}</script>
+</head>
+<body data-page="compare">
+<nav class="nav" id="nav" aria-label="Primary"><div class="wrap"><a class="brand" href="index.html" aria-label="RAKSYON home"><img src="assets/raksyon-logo-web.png" alt="RAKSYON" width="732" height="88"></a><div class="links"><a href="r-secure.html">R-Secure</a><a href="use-cases.html">Use cases</a><a href="pricing.html">Pricing</a><a href="privacy.html">Privacy</a><a href="faq.html">FAQ</a><a href="about.html">About</a></div><a class="btn btn-primary nav-cta" href="index.html#demo">Book a demo <span class="chip"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span><i></i><i></i></span></button></div></nav><div class="menu" id="menu" aria-hidden="true"><a href="r-secure.html">R-Secure</a><a href="use-cases.html">Use cases</a><a href="pricing.html">Pricing</a><a href="privacy.html">Privacy</a><a href="faq.html">FAQ</a><a href="about.html">About</a><a href="careers.html">Careers</a><a href="contact.html">Contact</a><a class="btn btn-primary" href="index.html#demo">Book a demo <span class="chip"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
+
+<header class="page-hero short" id="top">
+  <div class="bg" aria-hidden="true"><div class="grid-bg"></div><div class="scanline"></div></div>
+  <div class="wrap">
+    <span class="label hero-label">Compare</span>
+    <h1 class="display"><span class="line"><span>Comparing options?</span></span> <span class="line"><span class="thin">Here’s how we stack up.</span></span></h1>
+    <p class="hero-sub">Side-by-side comparisons, taken from each vendor’s own website and dated, including where they’re stronger than us. Plus the questions to ask any vendor.</p>
+  </div>
+</header>
+
+<main>
+  <section class="sec flush" aria-label="Comparisons">
+    <div class="wrap cmp-cards">
+      <article class="cmp-card corners hoverable reveal">
+        <span class="code">Comparison · checked 28 Nov 2026</span>
+        <h2>R-Secure <em>vs.</em> Sentience</h2>
+        <p>Both watch what AI agents do. R-Secure stops critical secret reads on developer laptops; Sentience checks whether an agent stays inside its declared task.</p>
+        <ul><li>Coverage: Claude Code, Cursor, Antigravity vs. Claude Code, Codex, agent frameworks</li><li>Blocking: in the hook vs. in a paid layer</li><li>Start: a trial vs. a free open-source recorder</li></ul>
+        <a class="btn btn-primary" href="compare-sentience.html">Read the comparison <span class="chip"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      </article>
+      <article class="cmp-card corners hoverable reveal">
+        <span class="code">Comparison · Nexovern claims as of 6 Nov 2026</span>
+        <h2>R-Secure <em>vs.</em> Nexovern</h2>
+        <p>Both put an agent on developer machines. R-Secure stops critical secret reads inside AI coding tools and keeps every record on your own server; Nexovern finds AI agents, MCP servers, skills and plugins across endpoints and Kubernetes.</p>
+        <ul><li>Coverage: Claude Code, Cursor, Antigravity vs. agents, MCP servers, skills and plugins on endpoints and Kubernetes</li><li>Blocking: in the hook vs. policy at the point of action, depending on network controls</li><li>Start: a trial vs. a demo request, no published price</li></ul>
+        <a class="btn btn-primary" href="compare-nexovern.html">Read the comparison <span class="chip"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      </article>
+      <article class="cmp-card ask reveal">
+        <span class="code">Weighing another tool?</span>
+        <h2>Tell us which one.</h2>
+        <p>We add comparisons as buyers ask for them, written from each vendor’s public pages and corrected when they change.</p>
+        <a class="btn btn-ghost" href="contact.html">Ask for a comparison</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="ask-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="label">Before you decide</span>
+          <h2 class="title" id="ask-h">Questions to ask <em>any vendor. Including us.</em></h2>
+        </div>
+        <p class="lede">The answers that matter most for AI coding tools aren’t on a feature list.</p>
+      </div>
+      <ol class="asks">
+        <li class="reveal"><div><b>Does it see the tools we actually use?</b><span>Name them: Claude Code, Cursor, Antigravity, Codex. Ask how each is captured.</span></div></li>
+        <li class="reveal"><div><b>Can it stop a read before it happens?</b><span>And is that included in the plan you’re quoting, or a separate layer?</span></div></li>
+        <li class="reveal"><div><b>Is the secret value ever stored or sent?</b><span>Ask what exactly is written to the record when a key turns up.</span></div></li>
+        <li class="reveal"><div><b>What leaves our network?</b><span>Get the list of every outbound connection and what it carries.</span></div></li>
+        <li class="reveal"><div><b>Does it see what the agent starts?</b><span>Scripts and subprocesses read files the tool never reports.</span></div></li>
+        <li class="reveal"><div><b>What does the security team see?</b><span>One run on one laptop, or every developer in one place?</span></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="band-h">
+    <div class="wrap inner">
+      <h2 id="band-h">Let agents build. <span>Secrets stay inside.</span></h2>
+      <div class="side">
+        <p>See R-Secure answer those six questions on your own infrastructure.</p>
+        <div class="row">
+          <a class="btn btn-primary" href="index.html#demo">Book a demo <span class="chip"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          <a class="btn btn-ghost" href="faq.html">Read the FAQ</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><div class="fgrid"><div><a class="brand" href="index.html" aria-label="RAKSYON home"><img src="assets/raksyon-logo-web.png" alt="RAKSYON" width="732" height="88"></a><p>R-Secure: self-hosted security for AI coding tools. Let agents build. Secrets stay inside.</p><div class="fvalues"><span>Vigilance</span><span>Precision</span><span>Resilience</span></div></div><div><h4>Product</h4><ul><li><a href="r-secure.html">R-Secure</a></li><li><a href="use-cases.html">Use cases</a></li><li><a href="pricing.html">Pricing</a></li><!-- Hidden for now: <li><a href="app.html">Example console</a></li> --></ul></div><div><h4>Resources</h4><ul><li><a href="faq.html">FAQ</a></li><!-- Hidden for now: <li><a href="compare.html" aria-current="page">Compare</a></li><li><a href="compare-nexovern.html">R-Secure vs. Nexovern</a></li> --><li><a href="assets/raksyon-r-secure-overview.pdf">Product overview (PDF)</a></li></ul></div><div><h4>Company</h4><ul><li><a href="about.html">About</a></li><li><a href="careers.html">Careers</a></li><li><a href="contact.html">Contact</a></li></ul></div><div><h4>Security</h4><ul><li><a href="privacy.html">Privacy &amp; data handling</a></li><li><a href="privacy.html#disclosure">Report a vulnerability</a></li><li><a href=".well-known/security.txt">security.txt</a></li></ul></div></div><div class="fbase"><span>© 2026 RAKSYON</span><a href="mailto:security@raksyon.tech">security@raksyon.tech</a></div></div></footer>
+<script src="site.js"></script>
+</body>
+</html>
