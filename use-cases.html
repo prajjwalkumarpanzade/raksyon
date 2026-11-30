@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>R-Secure Use Cases: Securing AI Coding Tools on Developer Machines | RAKSYON</title>
+<meta name="description" content="Three situations R-Secure is built for: developers on personal AI subscriptions, repos next to production secrets, and audits that need evidence.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&family=Familjen+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+/* Use cases. Shares site.css; everything below is specific to this page. */
+.jump{margin-top:34px;display:flex;gap:10px;flex-wrap:wrap;animation:rise .9s var(--ease) .6s both}
+.jump a{display:inline-flex;align-items:center;gap:10px;height:40px;padding:0 16px;border-radius:7px;border:1px solid var(--steel-line);background:rgba(8,11,14,.62);font:400 13px/1 var(--f-mono);letter-spacing:.06em;color:rgba(200,214,226,.8);transition:border-color .2s,color .2s}
+.jump a:hover{border-color:rgba(160,190,215,.4);color:var(--ink)}
+.jump a span{color:var(--steel-2)}
+
+.case{scroll-margin-top:100px}
+.case + .case{border-top:1px solid var(--line)}
+.case-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,6vw,96px);align-items:start}
+.case-grid > *{min-width:0}
+.case .num{font:300 clamp(56px,6vw,88px)/1 var(--f-head);color:var(--ink-4);letter-spacing:-.03em}
+.case h2{margin:20px 0 0;font:500 clamp(30px,3.4vw,48px)/1.04 var(--f-head);letter-spacing:-.025em;text-wrap:balance}
+.case .who{margin:18px 0 0;font-size:17px;line-height:1.55;color:var(--ink-2);max-width:40ch}
+.case .ex{margin-top:28px;display:flex;gap:12px;align-items:flex-start;padding:13px 16px;border-radius:10px;background:rgba(243,241,236,.03);box-shadow:inset 0 0 0 1px var(--line);font:400 12.5px/1.55 var(--f-mono);color:var(--ink);max-width:100%}
+.case .ex small{display:block;color:var(--ink-3)}
+.case .ex code{font:inherit;overflow-wrap:anywhere}
+.tag{flex:none;display:inline-block;font:500 10.5px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;padding:5px 8px;border-radius:4px;white-space:nowrap}
+.tag.ok{color:var(--allow);background:rgba(143,207,159,.12)}
+.tag.hold{color:var(--hold);background:rgba(233,196,111,.12)}
+.tag.deny{color:var(--deny);background:rgba(255,122,99,.12)}
+.story{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.story li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:22px 0;border-bottom:1px solid var(--line)}
+.story .k{font:500 11px/1.8 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-4)}
+.story li.does .k{color:var(--live)}
+.story p{margin:0;font-size:16px;line-height:1.6;color:var(--ink-2)}
+.story li.does p,.story li.get p{color:var(--ink)}
+.story ul{margin:0;padding-left:18px;color:var(--ink);font-size:16px;line-height:1.6}
+.story ul li{display:list-item;padding:2px 0;border:0}
+.case .more{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-size:14.5px;color:var(--ink);border-bottom:1px solid var(--line-2);padding-bottom:3px}
+.case .more:hover{border-color:var(--ink)}
+.note{margin:14px 0 0;font:400 12.5px/1.6 var(--f-mono);color:var(--ink-4)}
+
+@media (max-width:899px){ .case-grid{grid-template-columns:minmax(0,1fr)} }
+@media (max-width:560px){ .story li{grid-template-columns:minmax(0,1fr);gap:6px} }
+</style>
+<link rel="canonical" href="https://raksyon.tech/use-cases.html">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RAKSYON">
+<meta property="og:title" content="R-Secure Use Cases: Securing AI Coding Tools on Developer Machines | RAKSYON">
+<meta property="og:description" content="Three situations R-Secure is built for: developers on personal AI subscriptions, repos next to production secrets, and audits that need evidence.">
+<meta property="og:url" content="https://raksyon.tech/use-cases.html">
+<meta property="og:image" content="https://raksyon.tech/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RAKSYON R-Secure: Let agents build. Secrets stay inside.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="R-Secure Use Cases: Securing AI Coding Tools on Developer Machines | RAKSYON">
+<meta name="twitter:description" content="Three situations R-Secure is built for: developers on personal AI subscriptions, repos next to production secrets, and audits that need evidence.">
+<meta name="twitter:image" content="https://raksyon.tech/assets/og.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://raksyon.tech/"}, {"@type": "ListItem", "position": 2, "name": "Use cases", "item": "https://raksyon.tech/use-cases.html"}]}</script>
+</head>
+<body data-page="use-cases">
+<nav class="nav" id="nav" aria-label="Primary"><div class="wrap"><a class="brand" href="index.html" aria-label="RAKSYON home"><img src="assets/raksyon-logo-web.png" alt="RAKSYON" width="732" height="88"></a><div class="links"><a href="r-secure.html">R-Secure</a><a href="use-cases.html" aria-current="page">Use cases</a><a href="pricing.html">Pricing</a><a href="privacy.html">Privacy</a><a href="faq.html">FAQ</a><a href="about.html">About</a></div><a class="btn btn-primary nav-cta" href="index.html#demo">Book a demo <span class="chip"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span><i></i><i></i></span></button></div></nav><div class="menu" id="menu" aria-hidden="true"><a href="r-secure.html">R-Secure</a><a href="use-cases.html" aria-current="page">Use cases</a><a href="pricing.html">Pricing</a><a href="privacy.html">Privacy</a><a href="faq.html">FAQ</a><a href="about.html">About</a><a href="careers.html">Careers</a><a href="contact.html">Contact</a><a class="btn btn-primary" href="index.html#demo">Book a demo <span class="chip"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
+
+<header class="page-hero short" id="top">
+  <div class="bg" aria-hidden="true"><div class="grid-bg"></div><div class="scanline"></div></div>
+  <div class="wrap">
+    <span class="label hero-label">Use cases</span>
+    <h1 class="display"><span class="line"><span>Three situations</span></span> <span class="line"><span class="thin">R-Secure is built for.</span></span></h1>
+    <p class="hero-sub">If one of these sounds like your team, R-Secure was made for you. Each one shows the situation, what goes wrong, and what R-Secure does about it.</p>
+    <nav class="jump" aria-label="Use cases on this page">
+      <a href="#subscriptions"><span>01</span>Personal AI subscriptions</a>
+      <a href="#secrets"><span>02</span>Secrets next to the code</a>
+      <a href="#evidence"><span>03</span>Evidence for audits</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="sec case" id="subscriptions" aria-labelledby="c1-h">
+    <div class="wrap case-grid">
+      <div>
+        <span class="num" aria-hidden="true">01</span>
+        <h2 id="c1-h">Developers bring their own AI subscriptions.</h2>
+        <p class="who">For teams where developers use their own Claude Code, Cursor or Antigravity accounts for company work, on laptops with no device management.</p>
+        <div class="ex"><span class="tag ok">Logged</span><span><code>Cursor edited src/billing/invoice.ts</code><small>personal account · hook · session s412</small></span></div>
+      </div>
+      <ol class="story">
+        <li><span class="k">The situation</span><p>Company code and credentials pass through AI tools your security team has no admin console for. There’s no MDM on the laptops and no VPN in front of the traffic.</p></li>
+        <li><span class="k">What goes wrong</span><p>Nobody can say what those tools read or ran last week. Asking developers to switch accounts or install an endpoint suite slows everyone down.</p></li>
+        <li class="does"><span class="k">What R-Secure does</span><ul><li>Hooks run on the developer’s machine, so whose account is signed in doesn’t matter</li><li>One single-file agent sets up the hooks itself; no MDM needed</li><li>Nothing is rerouted, so developers keep working as before</li></ul></li>
+        <li class="get"><span class="k">What you get</span><p>A record of every file, secret and command each AI tool touched, on a server you run.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec case" id="secrets" aria-labelledby="c2-h">
+    <div class="wrap case-grid">
+      <div>
+        <span class="num" aria-hidden="true">02</span>
+        <h2 id="c2-h">Your repos sit next to production secrets.</h2>
+        <p class="who">For teams whose developer machines hold <code style="font:400 15px var(--f-mono)">.env</code> files, cloud credentials and SSH keys, right where agents read and run code.</p>
+        <div class="ex"><span class="tag deny">Blocked</span><span><code>Claude Code tried to read ~/.ssh/id_ed25519</code><small>KEY-001 · critical · stopped before the read</small></span></div>
+      </div>
+      <ol class="story">
+        <li><span class="k">The situation</span><p>AI coding agents open files on their own to get a task done, and the scripts they start read files too.</p></li>
+        <li><span class="k">What goes wrong</span><p>An agent, or a script it starts, reads a key or a password. It may end up in a prompt, and nobody knows it happened.</p></li>
+        <li class="does"><span class="k">What R-Secure does</span><ul><li>61 built-in rules for secrets, cloud credentials and private keys</li><li>For critical rules, the hook stops the read before the AI tool sees the file</li><li>On Linux, the kernel watcher catches reads by scripts the agent starts</li><li>Secret values are scanned in memory and thrown away</li></ul></li>
+        <li class="get"><span class="k">What you get</span><p>Critical reads stopped, other secret reads flagged, and a fingerprint that tells you which secret was exposed, without the secret being stored.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec case" id="evidence" aria-labelledby="c3-h">
+    <div class="wrap case-grid">
+      <div>
+        <span class="num" aria-hidden="true">03</span>
+        <h2 id="c3-h">You need evidence for an audit or a customer review.</h2>
+        <p class="who">For teams that get asked, by an auditor or a customer’s security questionnaire, how they control AI coding tools.</p>
+        <div class="ex"><span class="tag ok">Recorded</span><span><code>Claude Code read ~/payments-api/.env</code><small>SEC-001 · fingerprint 3f9a1c2e · value not stored</small></span></div>
+      </div>
+      <ol class="story">
+        <li><span class="k">The situation</span><p>Someone asks what your AI tools can access, and what they actually did.</p></li>
+        <li><span class="k">What goes wrong</span><p>Without a log, the answer is a policy document and a guess.</p></li>
+        <li class="does"><span class="k">What R-Secure does</span><ul><li>Keeps every event in a log on your own server for 90 days</li><li>Shows activity in a plain-English dashboard</li><li>Writes a daily report in HTML and Markdown</li></ul></li>
+        <li class="get"><span class="k">What you get</span><p>Records you can hand over, kept inside your network.</p></li>
+      </ol>
+    </div>
+    <div class="wrap"><p class="note">R-Secure gives you records. It isn’t a certification, and it doesn’t make you compliant on its own.</p></div>
+  </section>
+
+  <section class="band" aria-labelledby="band-h">
+    <div class="wrap inner">
+      <h2 id="band-h">Sound like your team? <span>Let’s look at your setup.</span></h2>
+      <div class="side">
+        <p>A 30-minute walkthrough of R-Secure on real agent activity, with the RAKSYON team.</p>
+        <div class="row">
+          <a class="btn btn-primary" href="index.html#demo">Book a demo <span class="chip"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          <a class="btn btn-ghost" href="r-secure.html">What R-Secure does</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><div class="fgrid"><div><a class="brand" href="index.html" aria-label="RAKSYON home"><img src="assets/raksyon-logo-web.png" alt="RAKSYON" width="732" height="88"></a><p>R-Secure: self-hosted security for AI coding tools. Let agents build. Secrets stay inside.</p><div class="fvalues"><span>Vigilance</span><span>Precision</span><span>Resilience</span></div></div><div><h4>Product</h4><ul><li><a href="r-secure.html">R-Secure</a></li><li><a href="use-cases.html" aria-current="page">Use cases</a></li><li><a href="pricing.html">Pricing</a></li><!-- Hidden for now: <li><a href="app.html">Example console</a></li> --></ul></div><div><h4>Resources</h4><ul><li><a href="faq.html">FAQ</a></li><!-- Hidden for now: <li><a href="compare.html">Compare</a></li><li><a href="compare-nexovern.html">R-Secure vs. Nexovern</a></li> --><li><a href="assets/raksyon-r-secure-overview.pdf">Product overview (PDF)</a></li></ul></div><div><h4>Company</h4><ul><li><a href="about.html">About</a></li><li><a href="careers.html">Careers</a></li><li><a href="contact.html">Contact</a></li></ul></div><div><h4>Security</h4><ul><li><a href="privacy.html">Privacy &amp; data handling</a></li><li><a href="privacy.html#disclosure">Report a vulnerability</a></li><li><a href=".well-known/security.txt">security.txt</a></li></ul></div></div><div class="fbase"><span>© 2026 RAKSYON</span><a href="mailto:security@raksyon.tech">security@raksyon.tech</a></div></div></footer>
+<script src="site.js"></script>
+</body>
+</html>

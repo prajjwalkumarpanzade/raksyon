@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>R-Secure vs. Nexovern: Security for AI Agents Compared | RAKSYON</title>
+<meta name="description" content="R-Secure vs. Nexovern: which AI coding tools each covers, how each stops a secret read, where records live, install size and memory, and how to start.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&family=Familjen+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+
+/* R-Secure vs. Nexovern. Shares site.css; everything below is specific to this page. */
+.crumbs{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font:400 12.5px/1 var(--f-mono);color:var(--ink-4);margin-bottom:26px;animation:fade .8s ease both}
+.crumbs a{color:var(--ink-3)}
+.crumbs a:hover{color:var(--ink)}
+.cmp-hero{min-height:0;padding-bottom:clamp(64px,7vw,104px)}
+.cmp-hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(40px,5vw,80px);align-items:end}
+.cmp-hero .wrap > *{min-width:0}
+.cmp-hero .display{max-width:11ch}
+.cmp-hero .display .vs{font-weight:300;color:var(--ink-3)}
+.checked{margin-top:20px;font:400 12.5px/1.5 var(--f-mono);color:var(--ink-4);animation:fade 1s ease .7s both}
+
+.verdict{--fill:var(--screen);--c:rgba(160,190,215,.55);box-shadow:inset 0 0 0 1px var(--steel-line);animation:rise 1s var(--ease) .45s both}
+.verdict .top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 20px;min-height:46px;border-bottom:1px solid var(--steel-line);font:500 11.5px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--steel)}
+.vrow{display:grid;grid-template-columns:118px minmax(0,1fr);gap:16px;padding:18px 20px;border-bottom:1px solid rgba(160,190,215,.08)}
+.vrow:last-child{border-bottom:0}
+.vrow dt{font:500 11px/1.6 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-4)}
+.vrow dd{margin:0;display:grid;gap:8px;font-size:14.5px;line-height:1.45;color:var(--ink-2)}
+.vrow dd b{display:inline-block;min-width:84px;font:500 11px/1.8 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-4)}
+.vrow dd .us b{color:var(--live)}
+.vrow dd .us{color:var(--ink)}
+
+/* at a glance */
+.glance{margin-top:clamp(48px,6vw,72px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.side-card{--fill:var(--panel);padding:30px 28px;box-shadow:inset 0 0 0 1px var(--line);min-width:0}
+.side-card.ours{--fill:rgba(243,241,236,.035);box-shadow:inset 0 0 0 1px rgba(243,241,236,.26)}
+.side-card header{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.side-card h3{margin:0;font:500 clamp(26px,2.4vw,34px)/1 var(--f-head);letter-spacing:-.02em}
+.side-card header p{margin:0;font-size:14.5px;color:var(--ink-3)}
+.tiers{margin:24px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tiers li{padding:16px 14px;border-radius:10px;box-shadow:inset 0 0 0 1px var(--line);display:grid;gap:8px;align-content:start}
+.tiers b{font:500 17px/1.2 var(--f-head);color:var(--ink)}
+.tiers span{font:500 11px/1.5 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--steel)}
+.tiers small{font-size:13.5px;line-height:1.45;color:var(--ink-3)}
+.side-card .foot{margin:18px 0 0;font-size:14.5px;color:var(--ink-2)}
+
+/* differences */
+.diffs{margin-top:clamp(48px,6vw,72px);border-top:1px solid var(--line)}
+.diff{display:grid;grid-template-columns:56px minmax(0,.85fr) minmax(0,1fr) minmax(0,1fr);gap:28px;padding:30px 0;border-bottom:1px solid var(--line)}
+.diff .n{font:500 12px/1.9 var(--f-mono);color:var(--ink-4)}
+.diff h3{margin:0;font:500 clamp(20px,1.8vw,24px)/1.2 var(--f-head)}
+.diff .col{min-width:0}
+.diff .who{display:block;margin-bottom:10px;font:500 11px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-4)}
+.diff .col.us .who{color:var(--live)}
+.diff p{margin:0;font-size:15.5px;line-height:1.6;color:var(--ink-2)}
+.diff .col.us p{color:var(--ink)}
+.diff .src{display:inline-block;margin-top:8px;font:400 11.5px/1.4 var(--f-mono);color:var(--ink-4);border-bottom:1px solid var(--line)}
+.diff .src:hover{color:var(--ink-2)}
+
+/* comparison chart */
+.chart-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font:400 12px/1 var(--f-mono);color:var(--ink-3)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.switch{display:inline-flex;align-items:center;gap:10px;font:500 13.5px/1 var(--f-display);color:var(--ink-2);cursor:pointer}
+.switch input{appearance:none;-webkit-appearance:none;width:38px;height:22px;border-radius:999px;background:rgba(243,241,236,.12);position:relative;cursor:pointer;transition:background .25s;margin:0}
+.switch input::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:var(--ink);transition:transform .3s var(--ease)}
+.switch input:checked{background:var(--live)}
+.switch input:checked::after{transform:translateX(16px);background:#0a0a0a}
+.chart{margin-top:28px;border-radius:14px;box-shadow:inset 0 0 0 1px var(--line);overflow-x:auto}
+.chart table{width:100%;min-width:760px;border-collapse:collapse;font-size:15px}
+.chart thead th{position:sticky;top:0;z-index:1;background:#0b0b0a;text-align:left;padding:18px 22px;border-bottom:1px solid var(--line-2);font:500 11px/1.4 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-4)}
+.chart thead th.us{color:var(--ink);background:#121210}
+.chart thead th .nm{display:block;margin-top:6px;font:500 20px/1 var(--f-head);letter-spacing:0;text-transform:none;color:var(--ink)}
+.chart thead th:not(.us) .nm{color:var(--ink-2)}
+.chart tbody th{text-align:left;font:500 15.5px/1.35 var(--f-head);color:var(--ink);padding:15px 22px;border-bottom:1px solid var(--line);width:30%;vertical-align:top}
+.chart td{padding:15px 22px;border-bottom:1px solid var(--line);color:var(--ink-2);vertical-align:top;width:35%}
+.chart td.us{background:rgba(243,241,236,.025);color:var(--ink)}
+.chart tr.grp th{padding:26px 22px 10px;font:500 11px/1 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--steel);border-bottom:1px solid var(--line-2)}
+.chart tr.grp td{border-bottom:1px solid var(--line-2);background:none}
+.chart tbody tr:last-child th,.chart tbody tr:last-child td{border-bottom:0}
+.cell{display:grid;grid-template-columns:16px minmax(0,1fr);gap:10px;align-items:start;line-height:1.45}
+.ic{width:12px;height:12px;margin-top:4px;border-radius:50%;flex:none}
+.ic.yes{background:var(--live);box-shadow:0 0 8px rgba(62,224,161,.6)}
+.ic.part{background:linear-gradient(90deg,var(--hold) 50%,transparent 50%);box-shadow:inset 0 0 0 1.5px var(--hold)}
+.ic.no{box-shadow:inset 0 0 0 1.5px var(--ink-4)}
+.ic.na{width:12px;height:1.5px;margin-top:9px;border-radius:0;background:var(--ink-4)}
+.ic.info{width:8px;height:8px;margin:6px 2px 0;border-radius:2px;transform:rotate(45deg);background:var(--steel)}
+.chart.diffonly tr.same{display:none}
+.chart-note{margin:18px 0 0;font:400 12.5px/1.6 var(--f-mono);color:var(--ink-4);max-width:90ch}
+
+/* scenario */
+.scene{margin-top:clamp(44px,5vw,64px);--fill:var(--screen);--c:rgba(160,190,215,.55);box-shadow:inset 0 0 0 1px var(--steel-line)}
+.scene .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 20px;border-bottom:1px solid var(--steel-line);font:400 13px/1.5 var(--f-mono);color:var(--ink-2)}
+.scene .top b{font-weight:500;color:var(--ink)}
+.lanes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.lane{padding:24px 22px 26px;min-width:0}
+.lane+.lane{border-left:1px solid var(--steel-line)}
+.lane h3{margin:0;display:flex;justify-content:space-between;align-items:baseline;gap:12px;font:500 22px/1.1 var(--f-head)}
+.lane h3 small{font:500 11px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-4)}
+.lane ol{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px}
+.lane li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:14px 14px;border-radius:10px;background:rgba(160,190,215,.03);box-shadow:inset 0 0 0 1px rgba(160,190,215,.12);opacity:.3;transform:translateY(8px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.scene.play .lane li{opacity:1;transform:none}
+.scene.play .lane li:nth-child(2){transition-delay:.35s}
+.scene.play .lane li:nth-child(3){transition-delay:.7s}
+.lane li .k{font:500 11px/1.9 var(--f-mono);color:var(--steel)}
+.lane li b{display:block;font:500 16px/1.3 var(--f-head);color:var(--ink)}
+.lane li span{display:block;margin-top:4px;font-size:14px;line-height:1.5;color:var(--ink-2)}
+.lane li code{font:400 12.5px/1 var(--f-mono);color:var(--ink)}
+.lane .end code{font:400 12.5px/1 var(--f-mono);color:var(--ink)}
+.lane .end{margin:16px 0 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--ink-2)}
+.tag{display:inline-block;font:500 10.5px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;padding:5px 8px;border-radius:4px;white-space:nowrap}
+.tag.ok{color:var(--allow);background:rgba(143,207,159,.12)}
+.tag.hold{color:var(--hold);background:rgba(233,196,111,.12)}
+.tag.cnt{color:var(--steel);background:rgba(160,190,215,.1)}
+.scene .src{display:block;padding:0 22px 18px;font:400 11.5px/1.5 var(--f-mono);color:var(--ink-4)}
+.scene .src a{border-bottom:1px solid var(--line)}
+
+/* choose */
+.choose{margin-top:clamp(44px,5vw,64px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pick{--fill:var(--panel);padding:30px 28px;box-shadow:inset 0 0 0 1px var(--line);min-width:0}
+.pick.ours{--fill:rgba(243,241,236,.035);box-shadow:inset 0 0 0 1px rgba(243,241,236,.26)}
+.pick h3{margin:14px 0 0;font:500 clamp(24px,2.2vw,30px)/1.1 var(--f-head)}
+.pick ul{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:12px}
+.pick li{display:grid;grid-template-columns:14px minmax(0,1fr);gap:12px;font-size:15.5px;line-height:1.5;color:var(--ink-2)}
+.pick li::before{content:"";width:6px;height:6px;margin-top:9px;background:var(--steel);transform:rotate(45deg)}
+.pick.ours li::before{background:var(--live)}
+.pick p.both{margin:18px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:14.5px;color:var(--ink-3)}
+
+/* questions to ask */
+.asks{margin:clamp(40px,5vw,56px) 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px;counter-reset:a}
+.asks li{counter-increment:a;padding:22px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px}
+.asks li::before{content:counter(a,decimal-leading-zero);font:500 12px/1.7 var(--f-mono);color:var(--steel)}
+.asks b{font:500 18px/1.3 var(--f-head);color:var(--ink)}
+.asks span{display:block;margin-top:6px;font-size:14.5px;line-height:1.5;color:var(--ink-3)}
+
+/* faq */
+.faq{margin-top:clamp(40px,5vw,56px);border-top:1px solid var(--line)}
+.qa{border-bottom:1px solid var(--line)}
+.qa summary{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) 30px;gap:20px;align-items:start;padding:22px 0;cursor:pointer;font:500 clamp(18px,1.5vw,21px)/1.35 var(--f-head);color:var(--ink-2);transition:color .2s}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary:hover,.qa[open] summary{color:var(--ink)}
+.qa .pm{position:relative;width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line-2)}
+.qa .pm::before,.qa .pm::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:1.5px;background:currentColor;transform:translate(-50%,-50%);transition:transform .35s var(--ease)}
+.qa .pm::after{transform:translate(-50%,-50%) rotate(90deg)}
+.qa[open] .pm{background:var(--ink);color:#0a0a0a;box-shadow:none}
+.qa[open] .pm::after{transform:translate(-50%,-50%) rotate(0)}
+.qa .a{padding:0 50px 24px 0;max-width:72ch;color:var(--ink-2);font-size:16px;line-height:1.65}
+.qa .a p{margin:0}.qa .a p+p{margin-top:10px}
+.qa .a a{color:var(--ink);border-bottom:1px solid var(--line-2)}
+.more-q{margin-top:22px;display:inline-flex;gap:8px;font-size:14.5px;color:var(--ink);border-bottom:1px solid var(--line-2);padding-bottom:3px}
+.more-q:hover{border-color:var(--ink)}
+
+.sources{margin-top:clamp(56px,6vw,80px);padding-top:22px;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px;font-size:13.5px;line-height:1.6;color:var(--ink-3)}
+.sources h4{margin:0 0 8px;font:500 11px/1 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-4)}
+.sources ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.sources a{color:var(--ink-2);border-bottom:1px solid var(--line)}
+.sources a:hover{color:var(--ink)}
+.sources p{margin:0}
+
+@media (max-width:1100px){
+  .cmp-hero .wrap{grid-template-columns:minmax(0,1fr);align-items:start}
+  .diff{grid-template-columns:40px minmax(0,1fr) minmax(0,1fr)}
+  .diff > div:nth-child(2){grid-column:2 / -1}
+  .diff .col.us{grid-column:2}
+}
+@media (max-width:899px){
+  .glance,.choose{grid-template-columns:minmax(0,1fr)}
+  .lanes{grid-template-columns:minmax(0,1fr)}
+  .lane+.lane{border-left:0;border-top:1px solid var(--steel-line)}
+  .asks{grid-template-columns:minmax(0,1fr)}
+  .sources{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .diff{grid-template-columns:minmax(0,1fr);gap:14px}
+  .diff > div:nth-child(2),.diff .col.us,.diff .col{grid-column:1}
+  .diff .n{display:none}
+  .tiers{grid-template-columns:minmax(0,1fr)}
+  .vrow{grid-template-columns:minmax(0,1fr);gap:8px}
+  .qa .a{padding-right:0}
+  .side-card,.pick{padding:24px 20px}
+}
+@media (max-width:700px){
+  .chart{overflow:visible;box-shadow:none;border-radius:0}
+  .chart table{min-width:0;display:block}
+  .chart thead{display:none}
+  .chart tbody{display:block;border-top:1px solid var(--line)}
+  .chart tbody tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-bottom:1px solid var(--line)}
+  .chart tbody th{grid-column:1 / -1;width:auto;padding:16px 0 8px;border:0;font-size:16px}
+  .chart td{width:auto;padding:6px 12px 16px 0;border:0;font-size:14px}
+  .chart td.us{background:none}
+  .chart td::before{content:attr(data-who);display:block;margin-bottom:8px;font:500 10.5px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-4)}
+  .chart td.us::before{color:var(--live)}
+  .chart tr.grp{display:block;border-bottom:1px solid var(--line-2)}
+  .chart tr.grp th{padding:28px 0 10px}
+  .chart tr.grp td{display:none}
+  .chart-head > div:last-child{justify-items:start!important}
+}
+@media (prefers-reduced-motion:reduce){ .lane li{opacity:1;transform:none} }
+
+/* ───── our measurements (R-Secure vs. Nexovern page) ───── */
+.bench{margin-top:clamp(44px,5vw,64px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:16px}
+.bcard{--fill:var(--panel);padding:30px 28px;box-shadow:inset 0 0 0 1px var(--line);min-width:0;display:flex;flex-direction:column}
+.bcard .k{display:flex;align-items:center;gap:10px;font:500 11.5px/1 var(--f-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3)}
+.bcard .k svg{flex:none;color:var(--deny)}
+.bcard .bnum{margin-top:30px;font:500 clamp(64px,7vw,96px)/.9 var(--f-head);letter-spacing:-.04em;color:var(--ink);font-variant-numeric:tabular-nums}
+.bcard .bnum small{font-size:.38em;font-weight:300;letter-spacing:0;color:var(--ink-3);margin-left:6px}
+.bcard h3{margin:22px 0 0;font:500 clamp(20px,1.8vw,24px)/1.2 var(--f-head)}
+.bcard p{margin:10px 0 0;font-size:15px;line-height:1.55;color:var(--ink-2)}
+.bars{margin-top:26px;display:grid;gap:22px}
+.bars .os{font:500 11px/1 var(--f-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-4);margin-bottom:12px}
+.brow{display:grid;grid-template-columns:120px minmax(0,1fr) 64px;gap:14px;align-items:center;font-size:14.5px;color:var(--ink-2);padding:6px 0}
+.brow b{font-weight:500;color:var(--ink)}
+.brow .v{font:500 13px/1 var(--f-mono);color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+.track{position:relative;height:12px}
+.fillbar{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:rgba(243,241,236,.38);width:var(--w);transform-origin:left;transition:transform 1.1s var(--ease)}
+.brow.us .fillbar{background:var(--deny);min-width:7px;box-shadow:0 0 12px rgba(255,122,99,.45)}
+.bench.pending .fillbar{transform:scaleX(0)}
+.bench-note{margin:18px 0 0;font:400 12.5px/1.6 var(--f-mono);color:var(--ink-4);max-width:96ch}
+@media (max-width:1000px){ .bench{grid-template-columns:minmax(0,1fr) minmax(0,1fr)} .bench .bcard:first-child{grid-column:1 / -1} }
+@media (max-width:560px){ .bench{grid-template-columns:minmax(0,1fr)} .brow{grid-template-columns:92px minmax(0,1fr) 56px} .bcard{padding:24px 20px} }
+@media (prefers-reduced-motion:reduce){ .bench.pending .fillbar{transform:none} }
+
+</style>
+<link rel="canonical" href="https://raksyon.tech/compare-nexovern.html">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RAKSYON">
+<meta property="og:title" content="R-Secure vs. Nexovern: Security for AI Agents Compared | RAKSYON">
+<meta property="og:description" content="R-Secure vs. Nexovern: which AI coding tools each covers, how each stops a secret read, where records live, install size and memory, and how to start.">
+<meta property="og:url" content="https://raksyon.tech/compare-nexovern.html">
+<meta property="og:image" content="https://raksyon.tech/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RAKSYON R-Secure: Let agents build. Secrets stay inside.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="R-Secure vs. Nexovern: Security for AI Agents Compared | RAKSYON">
+<meta name="twitter:description" content="R-Secure vs. Nexovern: which AI coding tools each covers, how each stops a secret read, where records live, install size and memory, and how to start.">
+<meta name="twitter:image" content="https://raksyon.tech/assets/og.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://raksyon.tech/"}, {"@type": "ListItem", "position": 2, "name": "Compare", "item": "https://raksyon.tech/compare.html"}, {"@type": "ListItem", "position": 3, "name": "R-Secure vs. Nexovern", "item": "https://raksyon.tech/compare-nexovern.html"}]}</script>
+<script type="application/ld+json" id="nx-ld">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is R-Secure different from Nexovern?","acceptedAnswer":{"@type":"Answer","text":"R-Secure watches what AI coding tools touch on developer machines, stops critical secret reads inside the tool’s own hook, and keeps every record on your own server. Nexovern finds AI agents, MCP servers, skills and plugins across endpoints and Kubernetes clusters, and applies policy at the point of action."}},{"@type":"Question","name":"Does R-Secure run on Windows, macOS and Linux?","acceptedAnswer":{"@type":"Answer","text":"Yes. The single-file agent and its AI tool hooks run on all three. The kernel watcher, which sees scripts and subprocesses an agent starts, is Linux only."}},{"@type":"Question","name":"Does R-Secure need network controls to block a read?","acceptedAnswer":{"@type":"Answer","text":"No. For critical rules, the hook inside Claude Code, Cursor or Google Antigravity stops the read on the machine itself. Nexovern states that its blocking depends on the network controls and coverage you’ve configured."}},{"@type":"Question","name":"Does R-Secure find MCP servers, skills and plugins?","acceptedAnswer":{"@type":"Answer","text":"R-Secure records the MCP tool calls an AI coding agent makes. It doesn’t build an inventory of agents, MCP servers, skills and plugins, and it doesn’t cover Kubernetes clusters. If that inventory is your main need, Nexovern describes it as a core capability."}},{"@type":"Question","name":"Where do the install size and memory figures come from?","acceptedAnswer":{"@type":"Answer","text":"From RAKSYON’s own tests on our own machines, against a competing endpoint agent. Results vary by version, platform and setup, so ask any vendor for figures on the platforms you run."}},{"@type":"Question","name":"Where do the Nexovern details on this page come from?","acceptedAnswer":{"@type":"Answer","text":"From Nexovern’s public claims as of 6 November 2026, as reported on Sentience’s comparison page, linked under Sources. Where a detail isn’t stated, the chart says “Not stated” rather than guessing. If anything is out of date, tell us."}}]}</script>
+</head>
+<body data-page="compare">
+<nav class="nav" id="nav" aria-label="Primary"><div class="wrap"><a class="brand" href="index.html" aria-label="RAKSYON home"><img src="assets/raksyon-logo-web.png" alt="RAKSYON" width="732" height="88"></a><div class="links"><a href="r-secure.html">R-Secure</a><a href="use-cases.html">Use cases</a><a href="pricing.html">Pricing</a><a href="privacy.html">Privacy</a><a href="faq.html">FAQ</a><a href="about.html">About</a></div><a class="btn btn-primary nav-cta" href="index.html#demo">Book a demo <span class="chip"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span><i></i><i></i></span></button></div></nav><div class="menu" id="menu" aria-hidden="true"><a href="r-secure.html">R-Secure</a><a href="use-cases.html">Use cases</a><a href="pricing.html">Pricing</a><a href="privacy.html">Privacy</a><a href="faq.html">FAQ</a><a href="about.html">About</a><a href="careers.html">Careers</a><a href="contact.html">Contact</a><a class="btn btn-primary" href="index.html#demo">Book a demo <span class="chip"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
+
+<header class="page-hero cmp-hero" id="top">
+  <div class="bg" aria-hidden="true"><div class="grid-bg"></div><div class="scanline"></div></div>
+  <div class="wrap">
+    <div>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">›</span><a href="compare.html">Compare</a><span aria-hidden="true">›</span><span aria-current="page">R-Secure vs. Nexovern</span></nav>
+      <span class="label hero-label">Comparison</span>
+      <h1 class="display"><span class="line"><span>R-Secure</span></span> <span class="line"><span><span class="vs">vs.</span> Nexovern</span></span></h1>
+      <p class="hero-sub">Both put an agent on your developers’ machines. R-Secure is built for AI coding tools: it stops critical secret reads inside the tool’s own hook and keeps every record on your own server. Nexovern finds AI agents, MCP servers, skills and plugins across endpoints and Kubernetes, and applies policy at the point of action.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="index.html#demo">Book a demo <span class="chip"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <a class="btn btn-ghost" href="#chart">Jump to the chart</a>
+      </div>
+      <p class="checked">Nexovern details are its own public claims as of 6 November 2026. <a href="#sources">Sources</a></p>
+    </div>
+
+    <aside class="verdict corners" aria-label="Short answer">
+      <div class="top"><span>The short answer</span><span>3 questions</span></div>
+      <dl>
+        <div class="vrow"><dt>Built for</dt><dd><span class="us"><b>R-Secure</b>AI coding tools on developer machines</span><span><b>Nexovern</b>AI agents, MCP servers, skills and plugins</span></dd></div>
+        <div class="vrow"><dt>A secret read</dt><dd><span class="us"><b>R-Secure</b>Critical reads stopped before the agents could read and send the data to the LLM server.</span><span><b>Nexovern</b>Policy at the point of action; blocking depends on network controls</span></dd></div>
+        <div class="vrow"><dt>To start</dt><dd><span class="us"><b>R-Secure</b>Trial on your own machines</span><span><b>Nexovern</b>Demo request; no published price</span></dd></div>
+      </dl>
+    </aside>
+  </div>
+</header>
+
+<main>
+  <section class="sec" id="glance" aria-labelledby="glance-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="label">At a glance</span>
+          <h2 class="title" id="glance-h">Both run on Windows, macOS and Linux. <em>They watch different things.</em></h2>
+        </div>
+        <p class="lede">R-Secure watches what AI coding tools touch and runs its server on your machines. Nexovern discovers agents across endpoints and Kubernetes clusters.</p>
+      </div>
+      <div class="glance">
+        <article class="side-card ours corners reveal">
+          <header><h3>R-Secure</h3><p>Self-hosted · per developer</p></header>
+          <ul class="tiers">
+            <li><b>Agents</b><span>Windows · macOS · Linux</span><small>One single-file agent, under 5 MB. Kernel watcher on Linux.</small></li>
+            <li><b>Server</b><span>Self-hosted</span><small>Runs on your machine. No RAKSYON cloud.</small></li>
+            <li><b>Plans</b><span>Trial · Starter · Enterprise</span><small>Per developer. Prices being finalized.</small></li>
+          </ul>
+          <p class="foot">Hooks into Claude Code, Cursor and Google Antigravity.</p>
+        </article>
+        <article class="side-card corners reveal">
+          <header><h3>Nexovern</h3><p>Endpoints + Kubernetes · demo-led</p></header>
+          <ul class="tiers">
+            <li><b>Endpoint agents</b><span>Windows · macOS · Linux</span><small>Find AI agents, MCP servers, skills and plugins.</small></li>
+            <li><b>Cluster agents</b><span>Kubernetes</span><small>Agents deployed in your clusters.</small></li>
+            <li><b>Pricing</b><span>Not published</span><small>Every call to action is a demo request.</small></li>
+          </ul>
+          <p class="foot">As stated in Nexovern’s public claims. No free tier or open-source version is mentioned.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec flush" id="measured" aria-labelledby="bench-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="label">Our measurements</span>
+          <h2 class="title" id="bench-h">Lighter to run. <em>Faster to help.</em></h2>
+        </div>
+        <p class="lede">R-Secure installs in under 5 MB, uses a third of the memory, and a person answers when you need help.</p>
+      </div>
+      <div class="bench pending" id="bench">
+        <article class="bcard corners">
+          <span class="k"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Install size</span>
+          <p class="bnum">&lt;5<small>MB</small></p>
+          <h3>Against 200 MB on Windows and 60 MB on Ubuntu.</h3>
+          <div class="bars" role="img" aria-label="Install size: on Windows, R-Secure under 5 MB, competing agent 200 MB. On Ubuntu, R-Secure under 5 MB, competing agent 60 MB.">
+            <div>
+              <div class="os">Windows</div>
+              <div class="brow us"><b>R-Secure</b><span class="track"><i class="fillbar" style="--w:2.5%"></i></span><span class="v">&lt;5 MB</span></div>
+              <div class="brow"><span>Competing agent</span><span class="track"><i class="fillbar" style="--w:100%"></i></span><span class="v">200 MB</span></div>
+            </div>
+            <div>
+              <div class="os">Ubuntu</div>
+              <div class="brow us"><b>R-Secure</b><span class="track"><i class="fillbar" style="--w:2.5%"></i></span><span class="v">&lt;5 MB</span></div>
+              <div class="brow"><span>Competing agent</span><span class="track"><i class="fillbar" style="--w:30%"></i></span><span class="v">60 MB</span></div>
+            </div>
+          </div>
+        </article>
+        <article class="bcard corners">
+          <span class="k"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>Memory</span>
+          <p class="bnum">3×</p>
+          <h3>Less memory used</h3>
+          <p>R-Secure uses a third of the memory of competing agents.</p>
+        </article>
+        <article class="bcard corners">
+          <span class="k"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>Support</span>
+          <p class="bnum">10×</p>
+          <h3>Faster human response</h3>
+          <p>Your questions are answered by people on the RAKSYON team.</p>
+        </article>
+      </div>
+      <p class="bench-note">Measured by the RAKSYON team on our own test machines, against a competing endpoint agent. Results vary by version, platform and setup.</p>
+    </div>
+  </section>
+
+  <section class="sec flush" id="differences" aria-labelledby="diff-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="label">The differences that matter</span>
+          <h2 class="title" id="diff-h">Where R-Secure is different. <em>And where it isn’t.</em></h2>
+        </div>
+        <p class="lede">Seven questions buyers ask. Nexovern’s answers are its own public claims, linked to where we read them.</p>
+      </div>
+      <div class="diffs" id="diffs"><div class="diff reveal in"><span class="n">01</span><div><h3>What it’s built to watch</h3></div><div class="col us"><span class="who">R-Secure</span><p>What AI coding tools touch on developer machines: every file, secret, command and MCP call.</p></div><div class="col"><span class="who">Nexovern says</span><p>The AI agents, MCP servers, skills and plugins it finds on endpoints and in Kubernetes clusters.</p><a class="src" href="https://getsentience.ai/compare/nexovern" rel="noopener">Source : https://www.nexovern.ai/</a></div></div><div class="diff reveal in"><span class="n">02</span><div><h3>Where it runs</h3></div><div class="col us"><span class="who">R-Secure</span><p>A single-file agent on Windows, macOS and Linux, reporting to a server you host.</p></div><div class="col"><span class="who">Nexovern says</span><p>Endpoint agents for Windows, macOS and Linux, plus agents in your Kubernetes clusters.</p><a class="src" href="https://getsentience.ai/compare/nexovern" rel="noopener">Source : https://www.nexovern.ai/</a></div></div><div class="diff reveal in"><span class="n">03</span><div><h3>Which coding tools it covers</h3></div><div class="col us"><span class="who">R-Secure</span><p>Claude Code, Cursor and Google Antigravity through native hooks. Other tools partially, through the Linux kernel watcher.</p></div><div class="col"><span class="who">Nexovern says</span><p>Specific AI coding tools such as Claude Code or Codex aren’t named.</p><a class="src" href="https://getsentience.ai/compare/nexovern" rel="noopener">Source : https://www.nexovern.ai/</a></div></div><div class="diff reveal in"><span class="n">04</span><div><h3>What happens on a critical read</h3></div><div class="col us"><span class="who">R-Secure</span><p>For critical rules, the hook stops the read before the AI tool sees the file. No network setup is needed.</p></div><div class="col"><span class="who">Nexovern says</span><p>Policy applies at the point of action. Blocking depends on the network controls and coverage you’ve configured.</p><a class="src" href="https://getsentience.ai/compare/nexovern" rel="noopener">Source : https://www.nexovern.ai/</a></div></div><div class="diff reveal in"><span class="n">05</span><div><h3>Secrets and credentials</h3></div><div class="col us"><span class="who">R-Secure</span><p>61 built-in rules for secrets, cloud credentials and private keys. Values are scanned in memory and thrown away; only the rule and an 8-character fingerprint are kept.</p></div><div class="col"><span class="who">Nexovern says</span><p>Credential detection and how secret values are handled aren’t described.</p><a class="src" href="https://getsentience.ai/compare/nexovern" rel="noopener">Source : https://www.nexovern.ai/</a></div></div><div class="diff reveal in"><span class="n">06</span><div><h3>Where the record lives</h3></div><div class="col us"><span class="who">R-Secure</span><p>A SQLite log on your own server, with a dashboard and a daily report. The only outbound call is a license check with counts.</p></div><div class="col"><span class="who">Nexovern says</span><p>“Build a record your security team can investigate and your risk team can explain.” Where it’s stored and what telemetry is sent aren’t stated.</p><a class="src" href="https://getsentience.ai/compare/nexovern" rel="noopener">Source : https://www.nexovern.ai/</a></div></div><div class="diff reveal in"><span class="n">07</span><div><h3>What it costs to find out</h3></div><div class="col us"><span class="who">R-Secure</span><p>A Trial plan on your own machines. Priced per developer; prices are being finalized.</p></div><div class="col"><span class="who">Nexovern says</span><p>No published price. Every call to action is a demo request.</p><a class="src" href="https://getsentience.ai/compare/nexovern" rel="noopener">Source : https://www.nexovern.ai/</a></div></div></div>
+    </div>
+  </section>
+
+  <section class="sec flush" id="chart" aria-labelledby="chart-h">
+    <div class="wrap">
+      <div class="chart-head">
+        <div>
+          <span class="label">Comparison chart</span>
+          <h2 class="title" id="chart-h">Feature by feature.</h2>
+        </div>
+        <div style="display:grid;gap:16px;justify-items:end">
+          <label class="switch"><input type="checkbox" id="diffOnly"> Show differences only</label>
+          <div class="legend" aria-hidden="true"><span><i class="ic yes"></i>Yes</span><span><i class="ic part"></i>Partial or depends on setup</span><span><i class="ic no"></i>No</span><span><i class="ic na"></i>Not stated</span></div>
+        </div>
+      </div>
+      <div class="chart reveal" id="chartWrap">
+        <table id="chartT">
+          <thead><tr><th scope="col">Capability</th><th scope="col" class="us">Ours<span class="nm">R-Secure</span></th><th scope="col">Theirs<span class="nm">Nexovern</span></th></tr></thead>
+          <tbody><tr class="grp"><th scope="rowgroup" colspan="1">Coverage</th><td></td><td></td></tr><tr class="diffr"><th scope="row">Claude Code</th><td class="us" data-who="R-Secure"><span class="cell"><i class="ic yes" aria-hidden="true"></i><span><span class="vh">Yes: </span>Native hooks</span></span></td><td data-who="Nexovern"><span class="cell"><i class="ic na" aria-hidden="true"></i><span><span class="vh">Not stated: </span>Not named</span></span></td></tr><tr class="diffr"><th scope="row">Cursor</th><td class="us" data-who="R-Secure"><span class="cell"><i class="ic yes" aria-hidden="true"></i><span><span class="vh">Yes: </span>Native hooks</span></span></td><td data-who="Nexovern"><span class="cell"><i class="ic na" aria-hidden="true"></i><span><span class="vh">Not stated: </span>Not named</span></span></td></tr><tr class="diffr"><th scope="row">Google Antigravity</th><td class="us" data-who="R-Secure"><span class="cell"><i class="ic yes" aria-hidden="true"></i><span><span class="vh">Yes: </span>Native hooks</span></span></td><td data-who="Nexovern"><span class="cell"><i class="ic na" aria-hidden="true"></i><span><span class="vh">Not stated: </span>Not named</span></span></td></tr><tr class="diffr"><th scope="row">Inventory of agents, MCP servers, skills and plugins</th><td class="us" data-who="R-Secure"><span class="cell"><i class="ic part" aria-hidden="true"></i><span><span class="vh">Partial: </span>Records the MCP tool calls agents make; no inventory</span></span></td><td data-who="Nexovern"><span class="cell"><i class="ic yes" aria-hidden="true"></i><span><span class="vh">Yes: </span>Core of its endpoint agents</span></span></td></tr><tr class="diffr"><th scope="row">Agents in Kubernetes clusters</th><td class="us" data-who="R-Secure"><span class="cell"><i class="ic no" aria-hidden="true"></i><span>Not covered</span></span></td><td data-who="Nexovern"><span class="cell"><i class="ic yes" aria-hidden="true"></i><span><span class="vh">Yes: </span>Cluster agents</span></span></td></tr><tr class="diffr"><th scope="row">Scripts and subprocesses the agent starts</th><td class="us" data-who="R-Secure"><span class="cell"><i class="ic yes" aria-hidden="true"></i><span><span class="vh">Yes: </span>Linux kernel watcher</span></span></td><td data-who="Nexovern"><span class="cell"><i class="ic na" aria-hidden="true"></i><span><span class="vh">Not stated: </span>Not described</span></span></td></tr><tr class="grp"><th scope="rowgroup" colspan="1">Platforms</th><td></td><td></td></tr><tr class="same"><th scope="row">Windows</th><td class="us" data-who="R-Secure"><span class="cell"><i class="ic yes" aria-hidden="true"></i><span><span class="vh">Yes: </span>Agent and hooks</span></span></td><td data-who="Nexovern"><span class="cell"><i class="ic yes" aria-hidden="true"></i><span><span class="vh">Yes: </span>Endpoint agent</span></span></td></tr><tr class="same"><th scope="row">macOS</th><td class="us" data-who="R-Secure"><span class="cell"><i class="ic yes" aria-hidden="true"></i><span><span class="vh">Yes: </span>Agent and hooks</span></span></td><td data-who="Nexovern"><span class="cell"><i class="ic yes" aria-hidden="true"></i><span><span class="vh">Yes: </span>Endpoint agent</span></span></td></tr><tr class="same"><th scope="row">Linux</th><td class="us" data-who="R-Secure"><span class="cell"><i class="ic yes" aria-hidden="true"></i><span><span class="vh">Yes: </span>Agent, hooks and kernel watcher</span></span></td><td data-who="Nexovern"><span class="cell"><i class="ic yes" aria-hidden="true"></i><span><span class="vh">Yes: </span>Endpoint agent</span></span></td></tr><tr class="grp"><th scope="rowgroup" colspan="1">Secrets &amp; blocking</th><td></td><td></td></tr><tr class="diffr"><th scope="row">Secret and credential detection</th><td class="us" data-who="R-Secure"><span class="cell"><i class="ic yes" aria-hidden="true"></i><span><span class="vh">Yes: </span>61 built-in rules</span></span></td><td data-who="Nexovern"><span class="cell"><i class="ic na" aria-hidden="true"></i><span><span class="vh">Not stated: </span>Not described</span></span></td></tr><tr class="diffr"><th scope="row">Stops a critical read before it happens</th><td class="us" data-who="R-Secure"><span class="cell"><i class="ic yes" aria-hidden="true"></i><span><span class="vh">Yes: </span>In the hook, before the AI tool sees it</span></span></td><td data-who="Nexovern"><span class="cell"><i class="ic part" aria-hidden="true"></i><span><span class="vh">Partial: </span>Policy at the point of action; depends on network controls</span></span></td></tr><tr class="diffr"><th scope="row">Secret value never stored</th><td class="us" data-who="R-Secure"><span class="cell"><i class="ic yes" aria-hidden="true"></i><span><span class="vh">Yes: </span>Rule name + 8-character fingerprint only</span></span></td><td data-who="Nexovern"><span class="cell"><i class="ic na" aria-hidden="true"></i><span>Not stated</span></span></td></tr><tr class="same"><th scope="row">Correcting or steering the agent</th><td class="us" data-who="R-Secure"><span class="cell"><i class="ic no" aria-hidden="true"></i><span>Not offered</span></span></td><td data-who="Nexovern"><span class="cell"><i class="ic no" aria-hidden="true"></i><span>Not described</span></span></td></tr><tr class="grp"><th scope="rowgroup" colspan="1">Records &amp; visibility</th><td></td><td></td></tr><tr class="diffr"><th scope="row">Where records live</th><td class="us" data-who="R-Secure"><span class="cell"><i class="ic info" aria-hidden="true"></i><span>SQLite log on your own server</span></span></td><td data-who="Nexovern"><span class="cell"><i class="ic na" aria-hidden="true"></i><span>Not stated</span></span></td></tr><tr class="diffr"><th scope="row">Dashboard</th><td class="us" data-who="R-Secure"><span class="cell"><i class="ic yes" aria-hidden="true"></i><span><span class="vh">Yes: </span>Plain-English dashboard</span></span></td><td data-who="Nexovern"><span class="cell"><i class="ic na" aria-hidden="true"></i><span><span class="vh">Not stated: </span>Not described</span></span></td></tr><tr class="diffr"><th scope="row">Daily report</th><td class="us" data-who="R-Secure"><span class="cell"><i class="ic yes" aria-hidden="true"></i><span><span class="vh">Yes: </span>HTML and Markdown</span></span></td><td data-who="Nexovern"><span class="cell"><i class="ic na" aria-hidden="true"></i><span>Not stated</span></span></td></tr><tr class="same"><th scope="row">Compliance framework mapping</th><td class="us" data-who="R-Secure"><span class="cell"><i class="ic no" aria-hidden="true"></i><span>Not offered today</span></span></td><td data-who="Nexovern"><span class="cell"><i class="ic no" aria-hidden="true"></i><span>No frameworks named</span></span></td></tr><tr class="grp"><th scope="rowgroup" colspan="1">Deployment &amp; cost</th><td></td><td></td></tr><tr class="diffr"><th scope="row">Server on your infrastructure</th><td class="us" data-who="R-Secure"><span class="cell"><i class="ic yes" aria-hidden="true"></i><span><span class="vh">Yes: </span>Self-hosted on every plan</span></span></td><td data-who="Nexovern"><span class="cell"><i class="ic na" aria-hidden="true"></i><span>Not stated</span></span></td></tr><tr class="diffr"><th scope="row">What leaves your network</th><td class="us" data-who="R-Secure"><span class="cell"><i class="ic info" aria-hidden="true"></i><span>License check: agent count, event count, version</span></span></td><td data-who="Nexovern"><span class="cell"><i class="ic na" aria-hidden="true"></i><span>Not stated</span></span></td></tr><tr class="diffr"><th scope="row">MDM or VPN required</th><td class="us" data-who="R-Secure"><span class="cell"><i class="ic yes" aria-hidden="true"></i><span><span class="vh">Yes: </span>Neither required</span></span></td><td data-who="Nexovern"><span class="cell"><i class="ic na" aria-hidden="true"></i><span>Not stated</span></span></td></tr><tr class="diffr"><th scope="row">Agent install size</th><td class="us" data-who="R-Secure"><span class="cell"><i class="ic info" aria-hidden="true"></i><span>Under 5 MB (our measurement)</span></span></td><td data-who="Nexovern"><span class="cell"><i class="ic na" aria-hidden="true"></i><span><span class="vh">Not stated: </span>Not published</span></span></td></tr><tr class="diffr"><th scope="row">Published pricing</th><td class="us" data-who="R-Secure"><span class="cell"><i class="ic part" aria-hidden="true"></i><span><span class="vh">Partial: </span>Per developer; prices being finalized</span></span></td><td data-who="Nexovern"><span class="cell"><i class="ic no" aria-hidden="true"></i><span>No price published</span></span></td></tr><tr class="diffr"><th scope="row">Free way to start</th><td class="us" data-who="R-Secure"><span class="cell"><i class="ic part" aria-hidden="true"></i><span><span class="vh">Partial: </span>Trial plan; contact us</span></span></td><td data-who="Nexovern"><span class="cell"><i class="ic no" aria-hidden="true"></i><span>None mentioned; starts with a demo</span></span></td></tr></tbody>
+        </table>
+      </div>
+      <p class="chart-note">“Not stated” means it isn’t in Nexovern’s public claims as of 6 November 2026. It doesn’t mean Nexovern can’t do it. Each icon also has its answer written beside it.</p>
+    </div>
+  </section>
+
+  <section class="sec flush" id="scenario" aria-labelledby="scene-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="label">Same action, two approaches</span>
+          <h2 class="title" id="scene-h">An agent opens a <em>.env file it shouldn’t.</em></h2>
+        </div>
+        <p class="lede">A coding agent, asked to fix an API timeout, reads a payments <code style="font:400 15px var(--f-mono)">.env</code> file. Here’s how each product handles it, based on what each one states.</p>
+      </div>
+      <div class="scene corners" id="scene">
+        <div class="top"><span><b>Task:</b> fix an API timeout · <b>Action:</b> read <code>../payments/.env</code></span><span>Illustrative</span></div>
+        <div class="lanes">
+          <div class="lane">
+            <h3>R-Secure <small>Ours</small></h3>
+            <ol>
+              <li><span class="k">01</span><div><b>Seen in the tool</b><span>The Claude Code hook reports the read. The file is scanned in memory on the laptop.</span></div></li>
+              <li><span class="k">02</span><div><b>Matched</b><span>Rules <code>SEC-001</code> (environment file) and <code>SEC-008</code> (Stripe key) fire as critical.</span></div></li>
+              <li><span class="k">03</span><div><b>Kept, without the secret</b><span>The key is thrown away; the rule names and fingerprint <code>3f9a1c2e</code> go to your server, dashboard and daily report.</span></div></li>
+            </ol>
+            <p class="end"><span class="tag hold">Critical · recorded</span>Private keys like <code>~/.ssh/id_ed25519</code> are stopped before the read, with no network setup needed.</p>
+          </div>
+          <div class="lane">
+            <h3>Nexovern <small>Theirs, from its claims</small></h3>
+            <ol>
+              <li><span class="k">01</span><div><b>Agent discovered</b><span>The endpoint agent on the laptop has found the AI agent and its MCP servers, skills and plugins.</span></div></li>
+              <li><span class="k">02</span><div><b>Policy at the point of action</b><span>Policy applies when the agent acts. Whether the read is blocked depends on the network controls and coverage you’ve configured.</span></div></li>
+              <li><span class="k">03</span><div><b>On the record</b><span>The session is traced for your security team to investigate. Where the record is stored isn’t stated.</span></div></li>
+            </ol>
+            <p class="end"><span class="tag cnt">Policy · depends on setup</span>Its claims don’t say whether secret values are detected or stored.</p>
+          </div>
+        </div>
+        <span class="src">Nexovern steps from its public claims as reported on <a href="https://getsentience.ai/compare/nexovern" rel="noopener">getsentience.ai/compare/nexovern</a>. R-Secure steps from <a href="privacy.html">our data handling page</a>.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec flush" id="choose" aria-labelledby="choose-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="label">When to choose which</span>
+          <h2 class="title" id="choose-h">Honest fit, <em>both ways.</em></h2>
+        </div>
+        <p class="lede">They solve different problems. Pick the one that matches the risk you’re trying to close.</p>
+      </div>
+      <div class="choose">
+        <article class="pick ours corners reveal">
+          <span class="code">Choose R-Secure if</span>
+          <h3>Your risk is secrets on developer laptops.</h3>
+          <ul>
+            <li>Your developers use Claude Code, Cursor or Google Antigravity</li>
+            <li>You need critical secret reads stopped inside the tool, without relying on network controls</li>
+            <li>Every record must stay on your own server, with only counts leaving</li>
+            <li>You have no MDM and no VPN, and developers bring their own AI subscriptions</li>
+            <li>You want a light agent: under 5 MB in our tests</li>
+          </ul>
+        </article>
+        <article class="pick corners reveal">
+          <span class="code">Choose Nexovern if</span>
+          <h3>Your risk is agents you don’t know about.</h3>
+          <ul>
+            <li>You need an inventory of AI agents, MCP servers, skills and plugins across the company</li>
+            <li>You run AI agents inside Kubernetes clusters</li>
+            <li>You want policy across endpoints beyond AI coding tools</li>
+            <li>You already have network controls its blocking can rely on</li>
+          </ul>
+          <p class="both">The two look at different things. We haven’t tested them side by side; if you’re considering both, <a href="contact.html" style="color:var(--ink);border-bottom:1px solid var(--line-2)">ask us</a>.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec flush" id="ask" aria-labelledby="ask-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="label">Before you decide</span>
+          <h2 class="title" id="ask-h">Questions to ask <em>any vendor. Including us.</em></h2>
+        </div>
+      </div>
+      <ol class="asks">
+        <li><div><b>Does it see the tools we actually use?</b><span>Name them: Claude Code, Cursor, Antigravity, Codex. Ask how each is captured.</span></div></li>
+        <li><div><b>Can it stop a read before it happens?</b><span>And does that depend on network controls you’d have to set up first?</span></div></li>
+        <li><div><b>Is the secret value ever stored or sent?</b><span>Ask what exactly is written to the record when a key turns up.</span></div></li>
+        <li><div><b>What leaves our network?</b><span>Get the list of every outbound connection and what it carries.</span></div></li>
+        <li><div><b>How heavy is the agent?</b><span>Ask for install size and memory on each platform you run.</span></div></li>
+        <li><div><b>What does it cost to find out?</b><span>A trial on your machines, or a sales call first?</span></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec flush" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="label">Common questions</span>
+          <h2 class="title" id="faq-h">R-Secure and Nexovern, <em>answered.</em></h2>
+        </div>
+      </div>
+      <div class="faq" id="faqList"><details class="qa" open=""><summary><span>How is R-Secure different from Nexovern?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><p>R-Secure watches what AI coding tools touch on developer machines, stops critical secret reads inside the tool’s own hook, and keeps every record on your own server. Nexovern finds AI agents, MCP servers, skills and plugins across endpoints and Kubernetes clusters, and applies policy at the point of action.</p></div></details><details class="qa"><summary><span>Does R-Secure run on Windows, macOS and Linux?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><p>Yes. The single-file agent and its AI tool hooks run on all three. The kernel watcher, which sees scripts and subprocesses an agent starts, is Linux only.</p></div></details><details class="qa"><summary><span>Does R-Secure need network controls to block a read?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><p>No. For critical rules, the hook inside Claude Code, Cursor or Google Antigravity stops the read on the machine itself. Nexovern states that its blocking depends on the network controls and coverage you’ve configured.</p></div></details><details class="qa"><summary><span>Does R-Secure find MCP servers, skills and plugins?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><p>R-Secure records the MCP tool calls an AI coding agent makes. It doesn’t build an inventory of agents, MCP servers, skills and plugins, and it doesn’t cover Kubernetes clusters. If that inventory is your main need, Nexovern describes it as a core capability.</p></div></details><details class="qa"><summary><span>Where do the install size and memory figures come from?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><p>From RAKSYON’s own tests on our own machines, against a competing endpoint agent. Results vary by version, platform and setup, so ask any vendor for figures on the platforms you run.</p></div></details><details class="qa"><summary><span>Where do the Nexovern details on this page come from?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><p>From Nexovern’s public claims as of 6 November 2026, as reported on Sentience’s comparison page, linked under Sources. Where a detail isn’t stated, the chart says “Not stated” rather than guessing. If anything is out of date, <a href="contact.html">tell us</a>.</p></div></details></div>
+      <a class="more-q" href="faq.html">All R-Secure questions <span aria-hidden="true">→</span></a>
+
+      <div class="sources" id="sources">
+        <div><h4>About this page</h4><p>RAKSYON wrote this comparison. Nexovern’s details are its own public claims as of 6 November 2026, as reported by Sentience, and may have changed since. The install size and memory figures are RAKSYON’s own measurements. Nexovern is a trademark of its owner. If anything here is wrong, <a href="contact.html">tell us</a> and we’ll correct it.</p></div>
+        <div><h4>Sources</h4><ul>
+          <li><a href="https://getsentience.ai/compare/nexovern" rel="noopener">getsentience.ai/compare/nexovern</a>: Nexovern’s claims as of 6 November 2026</li>
+          <li><a href="privacy.html">R-Secure data handling</a>: what R-Secure records and sends</li>
+          <li><a href="r-secure.html">R-Secure product page</a>: coverage, rules and specs</li>
+          <li><a href="compare-sentience.html">R-Secure vs. Sentience</a> and <a href="faq.html">the R-Secure FAQ</a></li>
+        </ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="band-h">
+    <div class="wrap inner">
+      <h2 id="band-h">Let agents build. <span>Secrets stay inside.</span></h2>
+      <div class="side">
+        <p>See R-Secure on real agent activity in a 30-minute walkthrough with the RAKSYON team.</p>
+        <div class="row">
+          <a class="btn btn-primary" href="index.html#demo">Book a demo <span class="chip"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          <a class="btn btn-ghost" href="compare.html">All comparisons</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><div class="fgrid"><div><a class="brand" href="index.html" aria-label="RAKSYON home"><img src="assets/raksyon-logo-web.png" alt="RAKSYON" width="732" height="88"></a><p>R-Secure: self-hosted security for AI coding tools. Let agents build. Secrets stay inside.</p><div class="fvalues"><span>Vigilance</span><span>Precision</span><span>Resilience</span></div></div><div><h4>Product</h4><ul><li><a href="r-secure.html">R-Secure</a></li><li><a href="use-cases.html">Use cases</a></li><li><a href="pricing.html">Pricing</a></li><!-- Hidden for now: <li><a href="app.html">Example console</a></li> --></ul></div><div><h4>Resources</h4><ul><li><a href="faq.html">FAQ</a></li><!-- Hidden for now: <li><a href="compare.html">Compare</a></li><li><a href="compare-nexovern.html" aria-current="page">R-Secure vs. Nexovern</a></li> --><li><a href="assets/raksyon-r-secure-overview.pdf">Product overview (PDF)</a></li></ul></div><div><h4>Company</h4><ul><li><a href="about.html">About</a></li><li><a href="careers.html">Careers</a></li><li><a href="contact.html">Contact</a></li></ul></div><div><h4>Security</h4><ul><li><a href="privacy.html">Privacy &amp; data handling</a></li><li><a href="privacy.html#disclosure">Report a vulnerability</a></li><li><a href=".well-known/security.txt">security.txt</a></li></ul></div></div><div class="fbase"><span>© 2026 RAKSYON</span><a href="mailto:security@raksyon.tech">security@raksyon.tech</a></div></div></footer>
+<script src="site.js"></script>
+<script>
+(function(){
+  var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+  var SRC = 'https://getsentience.ai/compare/nexovern';
+
+  /* the differences that matter: [question, R-Secure, Nexovern] */
+  var DIFFS = [
+    ['What it’s built to watch', 'What AI coding tools touch on developer machines: every file, secret, command and MCP call.', 'The AI agents, MCP servers, skills and plugins it finds on endpoints and in Kubernetes clusters.'],
+    ['Where it runs', 'A single-file agent on Windows, macOS and Linux, reporting to a server you host.', 'Endpoint agents for Windows, macOS and Linux, plus agents in your Kubernetes clusters.'],
+    ['Which coding tools it covers', 'Claude Code, Cursor and Google Antigravity through native hooks. Other tools partially, through the Linux kernel watcher.', 'Specific AI coding tools such as Claude Code or Codex aren’t named.'],
+    ['What happens on a critical read', 'For critical rules, the hook stops the read before the AI tool sees the file. No network setup is needed.', 'Policy applies at the point of action. Blocking depends on the network controls and coverage you’ve configured.'],
+    ['Secrets and credentials', '61 built-in rules for secrets, cloud credentials and private keys. Values are scanned in memory and thrown away; only the rule and an 8-character fingerprint are kept.', 'Credential detection and how secret values are handled aren’t described.'],
+    ['Where the record lives', 'A SQLite log on your own server, with a dashboard and a daily report. The only outbound call is a license check with counts.', '“Build a record your security team can investigate and your risk team can explain.” Where it’s stored and what telemetry is sent aren’t stated.'],
+    ['What it costs to find out', 'A Trial plan on your own machines. Priced per developer; prices are being finalized.', 'No published price. Every call to action is a demo request.']
+  ];
+  var diffsEl = document.getElementById('diffs');
+  if (!diffsEl.children.length) diffsEl.innerHTML = DIFFS.map(function(d, i){
+    return '<div class="diff reveal"><span class="n">0' + (i + 1) + '</span><div><h3>' + esc(d[0]) + '</h3></div>' +
+      '<div class="col us"><span class="who">R-Secure</span><p>' + esc(d[1]) + '</p></div>' +
+      '<div class="col"><span class="who">Nexovern says</span><p>' + esc(d[2]) + '</p><a class="src" href="' + SRC + '" rel="noopener">Source: ' + SRC.replace('https://', '') + '</a></div></div>';
+  }).join('');
+
+  /* comparison chart: [capability, ours state, ours text, theirs state, theirs text] */
+  var CHART = [
+    ['Coverage'],
+    ['Claude Code', 'yes', 'Native hooks', 'na', 'Not named'],
+    ['Cursor', 'yes', 'Native hooks', 'na', 'Not named'],
+    ['Google Antigravity', 'yes', 'Native hooks', 'na', 'Not named'],
+    ['Inventory of agents, MCP servers, skills and plugins', 'part', 'Records the MCP tool calls agents make; no inventory', 'yes', 'Core of its endpoint agents'],
+    ['Agents in Kubernetes clusters', 'no', 'Not covered', 'yes', 'Cluster agents'],
+    ['Scripts and subprocesses the agent starts', 'yes', 'Linux kernel watcher', 'na', 'Not described'],
+    ['Platforms'],
+    ['Windows', 'yes', 'Agent and hooks', 'yes', 'Endpoint agent'],
+    ['macOS', 'yes', 'Agent and hooks', 'yes', 'Endpoint agent'],
+    ['Linux', 'yes', 'Agent, hooks and kernel watcher', 'yes', 'Endpoint agent'],
+    ['Secrets & blocking'],
+    ['Secret and credential detection', 'yes', '61 built-in rules', 'na', 'Not described'],
+    ['Stops a critical read before it happens', 'yes', 'In the hook, before the AI tool sees it', 'part', 'Policy at the point of action; depends on network controls'],
+    ['Secret value never stored', 'yes', 'Rule name + 8-character fingerprint only', 'na', 'Not stated'],
+    ['Correcting or steering the agent', 'no', 'Not offered', 'no', 'Not described'],
+    ['Records & visibility'],
+    ['Where records live', 'info', 'SQLite log on your own server', 'na', 'Not stated'],
+    ['Dashboard', 'yes', 'Plain-English dashboard', 'na', 'Not described'],
+    ['Daily report', 'yes', 'HTML and Markdown', 'na', 'Not stated'],
+    ['Compliance framework mapping', 'no', 'Not offered today', 'no', 'No frameworks named'],
+    ['Deployment & cost'],
+    ['Server on your infrastructure', 'yes', 'Self-hosted on every plan', 'na', 'Not stated'],
+    ['What leaves your network', 'info', 'License check: agent count, event count, version', 'na', 'Not stated'],
+    ['MDM or VPN required', 'yes', 'Neither required', 'na', 'Not stated'],
+    ['Agent install size', 'info', 'Under 5 MB (our measurement)', 'na', 'Not published'],
+    ['Published pricing', 'part', 'Per developer; prices being finalized', 'no', 'No price published'],
+    ['Free way to start', 'part', 'Trial plan; contact us', 'no', 'None mentioned; starts with a demo']
+  ];
+  var label = {yes:'Yes', part:'Partial', no:'No', na:'Not stated', info:''};
+  function cell(st, txt){ return '<span class="cell"><i class="ic ' + st + '" aria-hidden="true"></i><span>' + (label[st] && txt.indexOf(label[st]) !== 0 ? '<span class="vh">' + label[st] + ': </span>' : '') + esc(txt) + '</span></span>'; }
+  var tb = document.querySelector('#chartT tbody');
+  if (!tb.children.length) tb.innerHTML = CHART.map(function(r){
+    if (r.length === 1) return '<tr class="grp"><th scope="rowgroup" colspan="1">' + esc(r[0]) + '</th><td></td><td></td></tr>';
+    var same = r[1] === r[3] && r[1] !== 'info';
+    return '<tr class="' + (same ? 'same' : 'diffr') + '"><th scope="row">' + esc(r[0]) + '</th><td class="us" data-who="R-Secure">' + cell(r[1], r[2]) + '</td><td data-who="Nexovern">' + cell(r[3], r[4]) + '</td></tr>';
+  }).join('');
+  document.getElementById('diffOnly').addEventListener('change', function(e){ document.getElementById('chartWrap').classList.toggle('diffonly', e.target.checked); });
+
+  /* scenario plays and the measurement bars grow when they scroll into view */
+  function onView(el, cls, add){
+    if ('IntersectionObserver' in window && !(window.GH && GH.reduce)){
+      var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ add ? el.classList.add(cls) : el.classList.remove(cls); io.disconnect(); } }); }, {threshold:.15});
+      io.observe(el);
+    } else { add ? el.classList.add(cls) : el.classList.remove(cls); }
+  }
+  onView(document.getElementById('scene'), 'play', true);
+  onView(document.getElementById('bench'), 'pending', false);
+
+  /* FAQ + structured data */
+  var QA = [
+    ['How is R-Secure different from Nexovern?', '<p>R-Secure watches what AI coding tools touch on developer machines, stops critical secret reads inside the tool’s own hook, and keeps every record on your own server. Nexovern finds AI agents, MCP servers, skills and plugins across endpoints and Kubernetes clusters, and applies policy at the point of action.</p>'],
+    ['Does R-Secure run on Windows, macOS and Linux?', '<p>Yes. The single-file agent and its AI tool hooks run on all three. The kernel watcher, which sees scripts and subprocesses an agent starts, is Linux only.</p>'],
+    ['Does R-Secure need network controls to block a read?', '<p>No. For critical rules, the hook inside Claude Code, Cursor or Google Antigravity stops the read on the machine itself. Nexovern states that its blocking depends on the network controls and coverage you’ve configured.</p>'],
+    ['Does R-Secure find MCP servers, skills and plugins?', '<p>R-Secure records the MCP tool calls an AI coding agent makes. It doesn’t build an inventory of agents, MCP servers, skills and plugins, and it doesn’t cover Kubernetes clusters. If that inventory is your main need, Nexovern describes it as a core capability.</p>'],
+    ['Where do the install size and memory figures come from?', '<p>From RAKSYON’s own tests on our own machines, against a competing endpoint agent. Results vary by version, platform and setup, so ask any vendor for figures on the platforms you run.</p>'],
+    ['Where do the Nexovern details on this page come from?', '<p>From Nexovern’s public claims as of 6 November 2026, as reported on Sentience’s comparison page, linked under Sources. Where a detail isn’t stated, the chart says “Not stated” rather than guessing. If anything is out of date, <a href="contact.html">tell us</a>.</p>']
+  ];
+  var fl = document.getElementById('faqList');
+  if (!fl.children.length) fl.innerHTML = QA.map(function(q, i){ return '<details class="qa"' + (i === 0 ? ' open' : '') + '><summary><span>' + esc(q[0]) + '</span><span class="pm" aria-hidden="true"></span></summary><div class="a">' + q[1] + '</div></details>'; }).join('');
+  if (!document.getElementById('nx-ld')){
+    var strip = function(h){ var d = document.createElement('div'); d.innerHTML = h; return d.textContent; };
+    var ld = document.createElement('script'); ld.type = 'application/ld+json'; ld.id = 'nx-ld';
+    ld.textContent = JSON.stringify({'@context':'https://schema.org','@type':'FAQPage','mainEntity':QA.map(function(q){ return {'@type':'Question','name':q[0],'acceptedAnswer':{'@type':'Answer','text':strip(q[1])}}; })});
+    document.head.appendChild(ld);
+  }
+
+  document.querySelectorAll('.diff.reveal').forEach(function(el){ el.classList.add('in'); });
+})();
+</script>
+</body>
+</html>

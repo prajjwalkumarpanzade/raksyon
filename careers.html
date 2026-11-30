@@ -3,25 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>RAKSYON Careers</title>
-<meta name="description" content="Open roles at RAKSYON, the team building R-Secure: self-hosted security for AI coding tools.">
-<link rel="canonical" href="https://raksyon.tech/careers.html">
-<link rel="icon" href="/favicon.ico.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/assets/img/raksyon-logo.png">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="RAKSYON">
-<meta property="og:title" content="RAKSYON Careers">
-<meta property="og:description" content="Open roles at RAKSYON, the team building R-Secure: self-hosted security for AI coding tools.">
-<meta property="og:url" content="https://raksyon.tech/careers.html">
-<meta property="og:image" content="https://raksyon.tech/assets/img/raksyon-logo.png">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="RAKSYON Careers">
-<meta name="twitter:description" content="Open roles at RAKSYON, the team building R-Secure: self-hosted security for AI coding tools.">
-<meta name="twitter:image" content="https://raksyon.tech/assets/img/raksyon-logo.png">
+<title>Careers at RAKSYON: Build Security for AI Coding Tools</title>
+<meta name="description" content="RAKSYON, the team building R-Secure, isn’t hiring right now. Mail your résumé to careers@raksyon.tech and we’ll reach out when a role opens.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&family=Familjen+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="site.css">
 <style>
 /* hero */
 .careers-hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:40px}
@@ -40,49 +27,12 @@
 .principle .def{margin:0;font-size:15px;color:var(--ink-3);font-style:normal}
 .principle p{margin:auto 0 0;font-size:16.5px;line-height:1.55;color:var(--ink-2);max-width:34ch}
 
-/* roles */
-.roles-top{margin-top:48px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
-.roles-meta{font:400 12.5px/1 var(--f-mono);color:var(--ink-4);letter-spacing:.06em}
-.role-list{margin-top:28px;border-top:1px solid var(--line)}
-.role{border-bottom:1px solid var(--line)}
-.role.leaving{animation:out .22s var(--ease) both}
-.role.entering{animation:rise .55s var(--ease) both;animation-delay:calc(var(--i, 0) * 55ms)}
-@keyframes out{to{opacity:0;transform:translateY(-6px)}}
-.role-head{width:100%;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr) minmax(0,1fr) 40px;gap:20px;align-items:center;padding:24px 0;background:none;border:0;text-align:left;cursor:pointer;color:var(--ink)}
-.role-h{margin:0;font:inherit}
-.role-head .rt{font:500 clamp(20px,1.8vw,26px)/1.15 var(--f-head);letter-spacing:-.01em;transition:transform .45s var(--ease)}
-.role-head:hover .rt{transform:translateX(6px)}
-.role-head .team,.role-head .loc{font-size:15px;color:var(--ink-3)}
-.role-head .team{font:500 11.5px/1.3 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--steel)}
-.plus{width:36px;height:36px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line-2);display:grid;place-items:center;justify-self:end;transition:transform .45s var(--ease),background .25s}
-.role-head:hover .plus{background:rgba(243,241,236,.06)}
-.role-head[aria-expanded="true"] .plus{transform:rotate(45deg);background:var(--ink);color:#0a0a0a}
-.role-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
-.role.open .role-body{grid-template-rows:1fr}
-.role-body > div{overflow:hidden}
-.role-inner{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,2fr);gap:20px 40px;padding:0 0 32px}
-.role-inner p{margin:0;font-size:16px;color:var(--ink-2);max-width:44ch}
-.role-inner ul{margin:0;padding:0;list-style:none;display:grid;gap:10px;font-size:15px;color:var(--ink-2)}
-.role-inner li{display:grid;grid-template-columns:18px 1fr;gap:10px}
-.role-inner li::before{content:"";width:8px;height:1px;background:var(--steel);margin-top:11px}
-.role-inner .apply{grid-column:2;display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px}
-.empty{padding:40px 0;color:var(--ink-3);font-size:15px}
-
-/* hiring steps */
-.steps{margin-top:56px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;position:relative}
-.steps::before{content:"";position:absolute;left:0;right:0;top:15px;height:1px;background:var(--line-2);transform-origin:left;transform:scaleX(.001);transition:transform 1.6s var(--ease)}
-.steps.in::before{transform:none}
-.step{position:relative;padding-top:48px}
-.step .n{position:absolute;top:0;left:0;width:31px;height:31px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 1px var(--ink-3);display:grid;place-items:center;font:500 12px/1 var(--f-mono);color:var(--ink)}
-.step h3{font:500 22px/1.15 var(--f-head);letter-spacing:-.01em}
-.step .dur{display:block;margin-top:10px;font:500 11px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--steel)}
-.step p{margin:14px 0 0;font-size:15px;color:var(--ink-2);max-width:30ch}
+.band .side p .mail{color:var(--ink);text-decoration:underline;text-decoration-color:var(--ink-4);text-underline-offset:3px;transition:text-decoration-color .2s}
+.band .side p .mail:hover{text-decoration-color:var(--ink)}
 
 @media (max-width:1023px){
   .principles{grid-template-columns:1fr}
   .principle{min-height:0}
-  .steps{grid-template-columns:1fr 1fr;gap:36px 24px}
-  .steps::before{display:none}
 }
 @media (max-width:899px){
   .careers-hero .wrap{grid-template-columns:1fr}
@@ -90,42 +40,50 @@
   .open-count .num{font-size:96px}
   .open-count .label{margin-top:0}
   .roster{display:none}
-  .role-head{grid-template-columns:minmax(0,1fr) 40px;gap:8px 16px}
-  .role-head .rt{grid-column:1}
-  .role-head .team,.role-head .loc{grid-column:1}
-  .role-head .plus{grid-column:2;grid-row:1 / span 3;align-self:center}
-  .role-inner{grid-template-columns:1fr}
-  .role-inner .apply{grid-column:1}
-}
-@media (max-width:560px){
-  .steps{grid-template-columns:1fr}
-  .roles-top .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:calc(-1 * var(--gut-r));padding-right:var(--gut-r)}
-  .roles-top .chips::-webkit-scrollbar{display:none}
 }
 </style>
+<link rel="canonical" href="https://raksyon.tech/careers.html">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RAKSYON">
+<meta property="og:title" content="Careers at RAKSYON: Build Security for AI Coding Tools">
+<meta property="og:description" content="RAKSYON, the team building R-Secure, isn’t hiring right now. Mail your résumé to careers@raksyon.tech and we’ll reach out when a role opens.">
+<meta property="og:url" content="https://raksyon.tech/careers.html">
+<meta property="og:image" content="https://raksyon.tech/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RAKSYON R-Secure: Let agents build. Secrets stay inside.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Careers at RAKSYON: Build Security for AI Coding Tools">
+<meta name="twitter:description" content="RAKSYON, the team building R-Secure, isn’t hiring right now. Mail your résumé to careers@raksyon.tech and we’ll reach out when a role opens.">
+<meta name="twitter:image" content="https://raksyon.tech/assets/og.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://raksyon.tech/"}, {"@type": "ListItem", "position": 2, "name": "Careers", "item": "https://raksyon.tech/careers.html"}]}</script>
 </head>
 <body data-page="careers">
-<div id="site-nav"></div>
+<nav class="nav" id="nav" aria-label="Primary"><div class="wrap"><a class="brand" href="index.html" aria-label="RAKSYON home"><img src="assets/raksyon-logo-web.png" alt="RAKSYON" width="732" height="88"></a><div class="links"><a href="r-secure.html">R-Secure</a><a href="use-cases.html">Use cases</a><a href="pricing.html">Pricing</a><a href="privacy.html">Privacy</a><a href="faq.html">FAQ</a><a href="about.html">About</a></div><a class="btn btn-primary nav-cta" href="index.html#demo">Book a demo <span class="chip"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span><i></i><i></i></span></button></div></nav><div class="menu" id="menu" aria-hidden="true"><a href="r-secure.html">R-Secure</a><a href="use-cases.html">Use cases</a><a href="pricing.html">Pricing</a><a href="privacy.html">Privacy</a><a href="faq.html">FAQ</a><a href="about.html">About</a><a href="careers.html" aria-current="page">Careers</a><a href="contact.html">Contact</a><a class="btn btn-primary" href="index.html#demo">Book a demo <span class="chip"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
 
 <header class="page-hero careers-hero" id="top">
   <div class="bg" aria-hidden="true"><div class="grid-bg"></div><div class="scanline"></div></div>
-  <div class="roster" aria-hidden="true"><span>Watch roster · <b>Open</b></span><span>Local <span data-clock="local">--:--:--</span></span></div>
+  <div class="roster" aria-hidden="true"><span>Hiring · Paused</span><span>Local <span data-clock="local">--:--:--</span></span></div>
   <div class="wrap">
     <div>
       <span class="label hero-label">Careers</span>
-      <h1 class="display"><span class="line"><span>Join the watch.</span></span><span class="line"><span class="thin">Build what keeps agents safe.</span></span></h1>
-      <p class="hero-sub">We build the security layer that lets AI agents work without fear. If you care about precision and stay calm under pressure, there's a seat on the watch for you.</p>
+      <h1 class="display"><span class="line"><span>Join the watch.</span></span> <span class="line"><span class="thin">Build what keeps agents safe.</span></span></h1>
+      <p class="hero-sub">We’re not hiring right now. If you care about precision and stay calm under pressure, mail us your résumé anyway. We read every one and will reach out when a seat opens on the watch.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#roles">See open roles <span class="chip"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-        <a class="btn btn-ghost" href="#hiring">How we hire</a>
+        <a class="btn btn-primary" href="mailto:careers@raksyon.tech?subject=Resume">Mail us your résumé <span class="chip"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <a class="btn btn-ghost" href="#work">How we work</a>
       </div>
     </div>
-    <div class="open-count"><span class="num" data-count="7" data-pad="00">07</span><span class="label">Open roles</span></div>
+    <div class="open-count"><span class="num" data-count="0" data-pad="00">00</span><span class="label">Open roles</span></div>
   </div>
 </header>
 
 <main>
-  <section class="sec" aria-labelledby="work-h">
+  <section class="sec" id="work" aria-labelledby="work-h">
     <div class="wrap">
       <div class="sec-head">
         <div><span class="label">How we work</span><h2 class="title" id="work-h">Our values are <em>the job description.</em></h2></div>
@@ -154,104 +112,13 @@
     </div>
   </section>
 
-  <section class="sec flush" id="roles" aria-labelledby="roles-h">
-    <div class="wrap">
-      <span class="label">Open roles</span>
-      <h2 class="title" id="roles-h">Find your post.</h2>
-      <div class="roles-top">
-        <div class="chips" role="group" aria-label="Filter roles by team" id="filters">
-          <button type="button" aria-pressed="true" data-team="all">All <span class="n">0</span></button>
-          <button type="button" aria-pressed="false" data-team="eng">Engineering <span class="n">0</span></button>
-          <button type="button" aria-pressed="false" data-team="research">Security research <span class="n">0</span></button>
-          <button type="button" aria-pressed="false" data-team="design">Design <span class="n">0</span></button>
-          <button type="button" aria-pressed="false" data-team="gtm">Go-to-market <span class="n">0</span></button>
-        </div>
-        <span class="roles-meta" id="rolesMeta" aria-live="polite">Showing 7 of 7</span>
-      </div>
-
-      <div class="role-list" id="roleList">
-        <!-- <article class="role" data-team="eng">
-          <h3 class="role-h"><button class="role-head" type="button" aria-expanded="false"><span class="rt">Senior Engineer, Agent &amp; Hooks</span><span class="team">Engineering · Capture</span><span class="loc">Remote, Asia or Europe</span><span class="plus" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5"/></svg></span></button></h3>
-          <div class="role-body"><div><div class="role-inner">
-            <p>Own the single-file agent and the hooks that record what AI tools do on Linux, macOS and Windows.</p>
-            <ul><li>Keep the hooks fast: write one line and exit</li><li>Support new releases of Claude Code, Cursor and Antigravity as they ship</li><li>Make the agent hard to switch off quietly</li></ul>
-            <div class="apply"><a class="btn btn-primary" href="contact.html">Apply for this role <span class="chip"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
-          </div></div></div>
-        </article> -->
-        <!-- <article class="role" data-team="eng">
-          <h3 class="role-h"><button class="role-head" type="button" aria-expanded="false"><span class="rt">Linux Kernel Engineer, eBPF</span><span class="team">Engineering · Kernel watcher</span><span class="loc">Remote</span><span class="plus" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5"/></svg></span></button></h3>
-          <div class="role-body"><div><div class="role-inner">
-            <p>Grow the bpftrace watcher that sees what hooks miss: subprocesses, scripts and files outside the hook path.</p>
-            <ul><li>Catch more indirect access without slowing machines down</li><li>Keep the watcher running as a protected system component</li><li>Research what similar visibility could look like on macOS and Windows</li></ul>
-            <div class="apply"><a class="btn btn-primary" href="contact.html">Apply for this role <span class="chip"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
-          </div></div></div>
-        </article> -->
-        <!-- <article class="role" data-team="research">
-          <h3 class="role-h"><button class="role-head" type="button" aria-expanded="false"><span class="rt">Security Researcher, Detection Rules</span><span class="team">Security research · Rules</span><span class="loc">Remote</span><span class="plus" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5"/></svg></span></button></h3>
-          <div class="role-body"><div><div class="role-inner">
-            <p>Write and test the rules that spot secrets, credentials and risky commands in what AI tools touch.</p>
-            <ul><li>Grow and tune the 61 built-in rules</li><li>Cut false positives without missing real leaks</li><li>Track new secret formats as providers change them</li></ul>
-            <div class="apply"><a class="btn btn-primary" href="contact.html">Apply for this role <span class="chip"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
-          </div></div></div>
-        </article> -->
-        <!-- <article class="role" data-team="research">
-          <h3 class="role-h"><button class="role-head" type="button" aria-expanded="false"><span class="rt">Security Researcher, Future Development</span><span class="team">Security research · Roadmap</span><span class="loc">Remote, Asia</span><span class="plus" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5"/></svg></span></button></h3>
-          <div class="role-body"><div><div class="role-inner">
-            <p>Research the protections on our roadmap, starting with stripping secrets before they reach a model.</p>
-            <ul><li>Prototype secret stripping and package checks</li><li>Test them against real AI tool sessions</li><li>Decide, with evidence, what is ready to ship</li></ul>
-            <div class="apply"><a class="btn btn-primary" href="contact.html">Apply for this role <span class="chip"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
-          </div></div></div>
-        </article> -->
-        <!-- <article class="role" data-team="design">
-          <h3 class="role-h"><button class="role-head" type="button" aria-expanded="false"><span class="rt">Product Designer, Security UX</span><span class="team">Design</span><span class="loc">Remote</span><span class="plus" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5"/></svg></span></button></h3>
-          <div class="role-body"><div><div class="role-inner">
-            <p>Design a dashboard a security lead can read in one glance, and a feed anyone can follow.</p>
-            <ul><li>Own the plain-English activity feed and alert review</li><li>Shape the daily report teams file as evidence</li><li>Test with real security and platform teams every sprint</li></ul>
-            <div class="apply"><a class="btn btn-primary" href="contact.html">Apply for this role <span class="chip"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
-          </div></div></div>
-        </article> -->
-        <!-- <article class="role" data-team="gtm">
-          <h3 class="role-h"><button class="role-head" type="button" aria-expanded="false"><span class="rt">Founding Solutions Engineer</span><span class="team">Go-to-market</span><span class="loc">Remote</span><span class="plus" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5"/></svg></span></button></h3>
-          <div class="role-body"><div><div class="role-inner">
-            <p>Run the demo on a customer's own network, then stay with them until every developer machine is covered.</p>
-            <ul><li>Lead technical evaluations with security and platform teams</li><li>Help customers set up the self-hosted server</li><li>Bring field feedback straight into the roadmap</li></ul>
-            <div class="apply"><a class="btn btn-primary" href="contact.html">Apply for this role <span class="chip"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
-          </div></div></div>
-        </article> -->
-        <!-- <article class="role" data-team="gtm">
-          <h3 class="role-h"><button class="role-head" type="button" aria-expanded="false"><span class="rt">Developer Advocate</span><span class="team">Go-to-market</span><span class="loc">Remote</span><span class="plus" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5"/></svg></span></button></h3>
-          <div class="role-body"><div><div class="role-inner">
-            <p>Teach developers to build fearlessly with AI tools without leaking secrets.</p>
-            <ul><li>Write guides on keeping secrets inside the network</li><li>Share sample detection rules for common stacks</li><li>Turn real incidents into lessons, with permission</li></ul>
-            <div class="apply"><a class="btn btn-primary" href="contact.html">Apply for this role <span class="chip"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
-          </div></div></div>
-        </article> -->
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="hiring" aria-labelledby="hire-h">
-    <div class="wrap">
-      <div class="sec-head">
-        <div><span class="label">How we hire</span><h2 class="title" id="hire-h">Four steps. <em>No surprises.</em></h2></div>
-        <p class="lede">The same process for every role, so you always know what comes next and how long it takes.</p>
-      </div>
-      <div class="steps" id="steps">
-        <div class="step"><span class="n">1</span><h3>Intro call</h3><span class="dur">30 minutes</span><p>A conversation about your work, the role and what the watch looks like day to day.</p></div>
-        <div class="step"><span class="n">2</span><h3>Work sample</h3><span class="dur">About 3 hours</span><p>A realistic task from the team you'd join, done on your own time. No trick questions.</p></div>
-        <div class="step"><span class="n">3</span><h3>Team loop</h3><span class="dur">Half a day</span><p>Walk us through your sample, then meet the people you'd work with every week.</p></div>
-        <div class="step"><span class="n">4</span><h3>Decision</h3><span class="dur">Within a week</span><p>A clear yes or no with reasons, and an offer you can compare line by line.</p></div>
-      </div>
-    </div>
-  </section>
-
   <section class="band" aria-labelledby="band-h">
     <div class="wrap inner">
-      <h2 id="band-h">Don't see your post? <span>Write to us anyway.</span></h2>
+      <h2 id="band-h">No open roles right now. <span>Mail us your résumé.</span></h2>
       <div class="side">
-        <p>Tell us what you'd build and how it would keep secrets inside the network. Reach us through the contact page.</p>
+        <p>Send your résumé to <a class="mail" href="mailto:careers@raksyon.tech?subject=Resume">careers@raksyon.tech</a> with a line on what you’d build and how it would keep secrets inside the network. We keep every one on file and will get in touch when a role opens.</p>
         <div class="row">
-          <a class="btn btn-primary" href="contact.html">Contact us <span class="chip"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          <a class="btn btn-primary" href="mailto:careers@raksyon.tech?subject=Resume">Mail us your résumé <span class="chip"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
           <a class="btn btn-ghost" href="about.html">Read our vision</a>
         </div>
       </div>
@@ -259,47 +126,7 @@
   </section>
 </main>
 
-<div id="site-footer"></div>
-<script src="assets/js/site.js"></script>
-<script>
-(function(){
-  var GH = window.GH, reduce = GH.reduce;
-  var list = document.getElementById('roleList'), roles = [].slice.call(list.querySelectorAll('.role')), meta = document.getElementById('rolesMeta');
-  var filterBtns = [].slice.call(document.querySelectorAll('#filters button'));
-  var empty = document.createElement('p'); empty.className = 'empty'; empty.textContent = 'No open roles on this team right now. Reach us through the contact page.'; empty.hidden = true; list.appendChild(empty);
-
-  /* filter with exit then staggered entry */
-  function filter(team){
-    filterBtns.forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.team === team); });
-    var show = roles.filter(function(r){ return team === 'all' || r.dataset.team === team; });
-    var visible = roles.filter(function(r){ return !r.hidden; });
-    visible.forEach(function(r){ r.classList.remove('entering'); if (!reduce) r.classList.add('leaving'); });
-    setTimeout(function(){
-      roles.forEach(function(r){ r.classList.remove('leaving', 'entering'); r.hidden = show.indexOf(r) < 0; });
-      show.forEach(function(r, i){ r.style.setProperty('--i', i); void r.offsetWidth; if (!reduce) r.classList.add('entering'); });
-      empty.hidden = show.length > 0;
-      meta.textContent = 'Showing ' + show.length + ' of ' + roles.length;
-    }, reduce ? 0 : 200);
-  }
-  filterBtns.forEach(function(b){ b.addEventListener('click', function(){ filter(b.dataset.team); }); });
-
-  /* accordion */
-  roles.forEach(function(r){
-    var head = r.querySelector('.role-head');
-    head.addEventListener('click', function(){
-      var open = head.getAttribute('aria-expanded') === 'true';
-      roles.forEach(function(o){ o.querySelector('.role-head').setAttribute('aria-expanded', 'false'); o.classList.remove('open'); });
-      head.setAttribute('aria-expanded', open ? 'false' : 'true'); r.classList.toggle('open', !open);
-    });
-  });
-
-  /* timeline line draws in */
-  var steps = document.getElementById('steps');
-  if ('IntersectionObserver' in window && !reduce){
-    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ steps.classList.add('in'); io.disconnect(); } }); }, {threshold: .3});
-    io.observe(steps);
-  } else steps.classList.add('in');
-})();
-</script>
+<footer><div class="wrap"><div class="fgrid"><div><a class="brand" href="index.html" aria-label="RAKSYON home"><img src="assets/raksyon-logo-web.png" alt="RAKSYON" width="732" height="88"></a><p>R-Secure: self-hosted security for AI coding tools. Let agents build. Secrets stay inside.</p><div class="fvalues"><span>Vigilance</span><span>Precision</span><span>Resilience</span></div></div><div><h4>Product</h4><ul><li><a href="r-secure.html">R-Secure</a></li><li><a href="use-cases.html">Use cases</a></li><li><a href="pricing.html">Pricing</a></li><!-- Hidden for now: <li><a href="app.html">Example console</a></li> --></ul></div><div><h4>Resources</h4><ul><li><a href="faq.html">FAQ</a></li><!-- Hidden for now: <li><a href="compare.html">Compare</a></li><li><a href="compare-nexovern.html">R-Secure vs. Nexovern</a></li> --><li><a href="assets/raksyon-r-secure-overview.pdf">Product overview (PDF)</a></li></ul></div><div><h4>Company</h4><ul><li><a href="about.html">About</a></li><li><a href="careers.html" aria-current="page">Careers</a></li><li><a href="contact.html">Contact</a></li></ul></div><div><h4>Security</h4><ul><li><a href="privacy.html">Privacy &amp; data handling</a></li><li><a href="privacy.html#disclosure">Report a vulnerability</a></li><li><a href=".well-known/security.txt">security.txt</a></li></ul></div></div><div class="fbase"><span>© 2026 RAKSYON</span><a href="mailto:security@raksyon.tech">security@raksyon.tech</a></div></div></footer>
+<script src="site.js"></script>
 </body>
 </html>

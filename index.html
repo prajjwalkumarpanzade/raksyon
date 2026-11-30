@@ -3,23 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>R-Secure | Self-Hosted Security for AI Coding Tools | RAKSYON</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="See every file, secret and command your developers' AI coding tools touch. Self-hosted: secrets are never stored and activity data never leaves your network.">
-<link rel="canonical" href="https://raksyon.tech/">
-<link rel="icon" href="/favicon.ico.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/assets/img/raksyon-logo.png">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="RAKSYON">
-<meta property="og:title" content="R-Secure | Self-Hosted Security for AI Coding Tools | RAKSYON">
-<meta property="og:description" content="See every file, secret and command your developers' AI coding tools touch. Self-hosted: secrets are never stored and activity data never leaves your network.">
-<meta property="og:url" content="https://raksyon.tech/">
-<meta property="og:image" content="https://raksyon.tech/assets/img/raksyon-logo.png">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="R-Secure | Self-Hosted Security for AI Coding Tools | RAKSYON">
-<meta name="twitter:description" content="See every file, secret and command your developers' AI coding tools touch. Self-hosted: secrets are never stored and activity data never leaves your network.">
-<meta name="twitter:image" content="https://raksyon.tech/assets/img/raksyon-logo.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://raksyon.tech/#org","name":"RAKSYON","url":"https://raksyon.tech/","logo":"https://raksyon.tech/assets/img/raksyon-logo.png","contactPoint":[{"@type":"ContactPoint","contactType":"sales","email":"sales@raksyon.tech"},{"@type":"ContactPoint","contactType":"security","email":"security@raksyon.tech"}]},{"@type":"WebSite","@id":"https://raksyon.tech/#site","url":"https://raksyon.tech/","name":"RAKSYON R-Secure","publisher":{"@id":"https://raksyon.tech/#org"},"inLanguage":"en"},{"@type":"SoftwareApplication","name":"R-Secure","applicationCategory":"SecurityApplication","operatingSystem":"Windows, Linux","description":"Self-hosted visibility into every file, secret and command developers' AI coding tools touch. Activity data never leaves your network.","publisher":{"@id":"https://raksyon.tech/#org"},"url":"https://raksyon.tech/"}]}</script>
+<title>R-Secure by RAKSYON: Self-Hosted Security for AI Coding Tools</title>
+<meta name="description" content="R-Secure records every file, secret and command Claude Code, Cursor and Antigravity touch, stops critical reads, and keeps the records on your servers.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&family=Familjen+Grotesk:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -37,8 +22,7 @@
   --deny:#ff7a63;          /* semantic: blocked */
   --hold:#e9c46f;          /* semantic: quarantined */
   --allow:#8fcf9f;         /* semantic: allowed */
-  --live:#f2262e;          /* brand accent: the logo's red */
-  --live-deep:#d6161d;     /* the logo diamond's red: fill behind white text (5.3:1) */
+  --live:#3ee0a1;          /* status chips: healthy */
   --signal:#56c7ec;        /* status chips: metrics */
   --f-head:"Chakra Petch","Familjen Grotesk",ui-sans-serif,sans-serif;
   --f-display:"Familjen Grotesk","Helvetica Neue",Arial,sans-serif;
@@ -88,8 +72,7 @@ a{color:inherit;text-decoration:none}
 .nav{position:absolute;top:0;left:0;right:0;z-index:20;padding-top:calc(22px + env(safe-area-inset-top, 0px));animation:drop .8s var(--ease) .1s both}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .brand{display:flex;align-items:center;gap:10px;font:600 19px/1 var(--f-head);letter-spacing:-.01em}
-/* The logo PNG (2172x724) has empty space above and below the letters; a 2172:270 box with object-fit:cover crops it off at the image's own proportions. */
-.brand img{display:block;width:177px;height:22px;object-fit:cover;object-position:50% 50%;flex:none}
+.brand img{display:block;height:22px;width:auto;flex:none}
 .brand sup{font:500 9px/1 var(--f-mono);letter-spacing:0;color:var(--ink-3);margin-left:1px;vertical-align:9px}
 .links{display:flex;gap:2px;padding:5px;border-radius:999px;background:rgba(14,14,13,.55);box-shadow:inset 0 0 0 1px rgba(243,241,236,.1);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2)}
 .links a{font-size:14px;color:var(--ink-2);padding:9px 16px;border-radius:999px;transition:color .2s,background .2s}
@@ -133,16 +116,6 @@ h1.split span span{display:block;white-space:nowrap}
 
 /* ───── sections ───── */
 section{position:relative}
-.faq-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px);align-items:start}
-.faq-list{border-bottom:1px solid var(--line)}
-.faq-list details{border-top:1px solid var(--line)}
-.faq-list summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:24px;padding:24px 0;font:500 19px/1.35 var(--f-head);letter-spacing:-.01em}
-.faq-list summary::-webkit-details-marker{display:none}
-.faq-list summary::after{content:"+";flex:none;color:var(--ink-2);font:400 24px/1 var(--f-head);transition:transform .3s var(--ease)}
-.faq-list details[open] summary::after{transform:rotate(45deg)}
-.faq-list summary:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
-.faq-list p{margin:0 0 26px;max-width:42rem;color:var(--ink-2);line-height:1.6}
-@media (max-width:900px){.faq-grid{grid-template-columns:1fr}}
 .sec{padding-block:clamp(96px,12vw,168px)}
 h2{font:500 clamp(32px,4vw,60px)/1.04 var(--f-head);letter-spacing:-.025em;margin:22px 0 0;text-wrap:balance}
 h2 em{font-style:normal;font-weight:300;color:var(--ink-3)}
@@ -189,38 +162,6 @@ h2 em{font-style:normal;font-weight:300;color:var(--ink-3)}
 .more{display:inline-flex;align-items:center;gap:8px;margin-top:20px;font-size:14px;color:var(--ink);border-bottom:1px solid var(--line-2);padding-bottom:3px;transition:border-color .25s}
 .more:hover{border-color:var(--ink)}
 
-/* install */
-.install .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,5vw,80px);align-items:start}
-.install .copy p{font-size:17px;color:var(--ink-2);max-width:40ch;margin:22px 0 0}
-.cmd{margin-top:30px;display:flex;align-items:center;gap:10px;height:54px;padding:0 6px 0 20px;border-radius:999px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line-2);max-width:100%;width:fit-content}
-.cmd code{font:500 14.5px/1 var(--f-mono);color:var(--ink);white-space:nowrap}
-.cmd code::before{content:"$ ";color:var(--ink-4)}
-.cmd button{height:42px;padding:0 16px;border-radius:999px;border:0;background:rgba(243,241,236,.08);color:var(--ink);font:500 13px/1 var(--f-display);cursor:pointer;transition:background .2s}
-.cmd button:hover{background:rgba(243,241,236,.16)}
-.specs{margin:40px 0 0;display:grid;gap:0;border-top:1px solid var(--line)}
-.specs div{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
-.specs dt{font:500 11.5px/1.7 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-4)}
-.specs dd{margin:0;font-size:15.5px;color:var(--ink)}
-.term{border-radius:16px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;min-width:0}
-.term-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);font:400 12px/1 var(--f-mono);color:var(--ink-3)}
-.term-bar .live{display:inline-flex;align-items:center;gap:8px;color:var(--ink-2)}
-.term-bar .live::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--allow);box-shadow:0 0 0 3px rgba(143,207,159,.18)}
-.term-body{overflow-x:auto;padding:18px 0 20px}
-.log{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto auto;column-gap:18px;row-gap:0;font:400 12.5px/1 var(--f-mono);min-width:720px;padding:0 18px}
-.log > *{padding:9px 0;white-space:nowrap}
-.log .t{color:var(--ink-4)}
-.log .wfull{grid-column:2 / -1}
-.log .k{color:var(--ink-3)}
-.log .w{color:var(--ink);overflow:hidden;text-overflow:ellipsis}
-.log .p{color:var(--ink-4);text-align:right}
-.log .d{grid-column:3 / -1;padding-top:0;color:var(--ink-3);white-space:normal}
-.log .d::before{content:"└ ";color:var(--ink-4)}
-.log .s{font-weight:500;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
-.s.deny{color:var(--deny)}.s.hold{color:var(--hold)}.s.ok{color:var(--allow)}.s.sig{color:var(--ink)}
-.caret{display:inline-block;width:7px;height:14px;background:var(--ink-2);vertical-align:-2px;margin-left:6px;animation:blink 1.1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-
-
 /* status chips */
 .status{display:flex;flex-wrap:wrap;gap:10px;max-width:600px;margin:0 0 26px;padding:0;list-style:none;animation:rise .9s var(--ease) .62s both}
 .status li{display:inline-flex;align-items:center;gap:10px;height:40px;padding:0 16px 0 14px;border-radius:7px;
@@ -231,32 +172,7 @@ h2 em{font-style:normal;font-weight:300;color:var(--ink-3)}
 .status i{width:7px;height:7px;border-radius:50%;flex:none;background:var(--signal);box-shadow:0 0 10px var(--signal)}
 .status i.ok{background:var(--live);box-shadow:0 0 10px var(--live)}
 .status i.pulse{animation:pulse 2.4s ease-in-out infinite}
-@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(242,38,46,.55),0 0 10px var(--live)}60%{box-shadow:0 0 0 6px rgba(242,38,46,0),0 0 10px var(--live)}}
-
-/* pricing */
-.pricing .head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
-.billing{display:inline-flex;padding:4px;border-radius:999px;border:1px solid var(--line-2);background:var(--panel)}
-.billing button{height:36px;padding:0 16px;border-radius:999px;border:0;background:transparent;color:var(--ink-3);font:500 13.5px/1 var(--f-display);cursor:pointer;transition:background .25s,color .25s}
-.billing button[aria-pressed="true"]{background:rgba(243,241,236,.1);color:var(--ink)}
-.billing button span{font:500 10.5px/1 var(--f-mono);letter-spacing:.08em;color:var(--live);margin-left:6px}
-.plans{margin-top:clamp(48px,5vw,72px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
-.plan{display:flex;flex-direction:column;padding:32px 30px 30px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(to bottom,rgba(243,241,236,.025),rgba(243,241,236,0) 40%)}
-.plan.featured{border-color:rgba(243,241,236,.3);background:linear-gradient(to bottom,rgba(243,241,236,.06),rgba(243,241,236,.01) 50%)}
-.plan-top{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:26px}
-.plan h3{margin:0;font:500 22px/1 var(--f-head);letter-spacing:-.01em}
-.tag{font:500 10.5px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:#0a0a0a;background:var(--ink);padding:6px 9px;border-radius:5px}
-.plan .for{margin:12px 0 0;font-size:15px;color:var(--ink-3);min-height:48px}
-.price{margin-top:26px;display:flex;align-items:baseline;gap:10px;min-height:64px}
-.price strong{font:300 clamp(48px,4.4vw,64px)/1 var(--f-head);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.price span{font-size:14px;color:var(--ink-3);line-height:1.35}
-.plan .btn{margin-top:26px;justify-content:center;width:100%}
-.plan .btn-primary{padding-left:22px}
-.feats{list-style:none;margin:28px 0 0;padding:24px 0 0;border-top:1px solid var(--line);display:grid;gap:12px;font-size:14.5px;color:var(--ink-2)}
-.feats li{display:grid;grid-template-columns:16px 1fr;gap:12px;align-items:start;line-height:1.45}
-.feats svg{margin-top:3px}
-.feats .inc{color:var(--ink);font-weight:500}
-.pricing-foot{margin-top:28px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font:400 12.5px/1.6 var(--f-mono);color:var(--ink-4)}
-
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(62,224,161,.55),0 0 10px var(--live)}60%{box-shadow:0 0 0 6px rgba(62,224,161,0),0 0 10px var(--live)}}
 
 /* hooks-into footnote */
 .works small{display:block;margin-top:12px;font:400 12px/1.4 var(--f-mono);color:var(--ink-4)}
@@ -273,7 +189,7 @@ h2 em{font-style:normal;font-weight:300;color:var(--ink-3)}
 .em-node.out rect{stroke-dasharray:3 4}
 .em-wire{fill:none;stroke:rgba(160,190,215,.4)}
 .em-wire.dim{stroke:rgba(160,190,215,.3)}
-.em-p{fill:#f2262e}
+.em-p{fill:#3ee0a1}
 .em-x{fill:var(--deny)}
 .edge-map .em-red{fill:var(--deny)}
 .edge-grid{margin-top:16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
@@ -286,52 +202,6 @@ h2 em{font-style:normal;font-weight:300;color:var(--ink-3)}
 .edge-note{margin:24px 0 0;font-size:15px;color:var(--ink-3);max-width:70ch}
 .edge-note a{color:var(--ink);border-bottom:1px solid var(--line-2);padding-bottom:2px}
 .edge-note a:hover{border-color:var(--ink)}
-
-/* roadmap: what's coming, as cards with a red "Coming soon" pill */
-.roadmap{margin-top:56px;position:relative;overflow:hidden;border:1px solid var(--line-2);border-radius:16px;padding:clamp(24px,3vw,36px);
-  background:radial-gradient(110% 90% at 0% 0%,rgba(242,38,46,.09),rgba(242,38,46,0) 55%),var(--panel)}
-.roadmap::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(242,38,46,.75),transparent)}
-.road-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 40px;flex-wrap:wrap}
-.road-claim{margin:18px 0 0;font:700 clamp(26px,2.8vw,40px)/1.08 var(--f-head);letter-spacing:-.02em;color:var(--ink);max-width:22ch;text-wrap:balance}
-.road-claim strong{font-weight:700}
-.road-claim em{font-style:normal;color:var(--live);white-space:nowrap}
-.road-note{margin:0;font-size:14.5px;color:var(--ink-3);max-width:34ch}
-.road-cards{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.road-card{display:flex;flex-direction:column;gap:12px;padding:24px 22px 26px;border-radius:14px;border:1px solid var(--line);
-  background:linear-gradient(to bottom,rgba(243,241,236,.045),rgba(243,241,236,.01));transition:border-color .3s var(--ease),transform .3s var(--ease),background .3s}
-.road-card:hover{border-color:rgba(242,38,46,.45);transform:translateY(-3px);background:linear-gradient(to bottom,rgba(242,38,46,.07),rgba(243,241,236,.01))}
-.rc-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
-.rc-icon{width:48px;height:48px;flex:none;border-radius:12px;display:grid;place-items:center;color:var(--live);background:rgba(242,38,46,.1);box-shadow:inset 0 0 0 1px rgba(242,38,46,.3)}
-.rc-icon svg{width:24px;height:24px}
-/* a status pill styled as a button; not clickable, because there is nothing to open yet */
-.soon{display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 12px;border-radius:999px;background:var(--live-deep);color:#fff;
-  font:500 10.5px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;box-shadow:0 6px 18px -6px rgba(242,38,46,.75),inset 0 0 0 1px rgba(255,255,255,.14)}
-.soon i{width:6px;height:6px;border-radius:50%;background:#fff;animation:soon 2s ease-in-out infinite}
-@keyframes soon{50%{opacity:.35}}
-.road-card h3{margin:0;font:500 22px/1.15 var(--f-head);letter-spacing:-.01em;color:var(--ink)}
-.road-card p{margin:0;font-size:15px;line-height:1.5;color:var(--ink-2)}
-
-/* compare: emphasis form, R-Secure in the accent and competitors in neutral gray, every bar labelled with its value */
-.compare .head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:end}
-.compare .head p{margin:0;font-size:17px;color:var(--ink-2);max-width:38ch;justify-self:end}
-.cmp-grid{margin-top:clamp(44px,5vw,64px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:16px}
-.cmp-card{display:flex;flex-direction:column;padding:28px 26px 30px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(to bottom,rgba(243,241,236,.035),rgba(243,241,236,0) 60%)}
-.cmp-k{display:flex;align-items:center;gap:10px;font:500 11.5px/1 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
-.cmp-k svg{width:18px;height:18px;flex:none;color:var(--live)}
-.cmp-big{margin-top:26px;font:600 clamp(56px,6vw,88px)/.9 var(--f-head);letter-spacing:-.04em;color:var(--ink);font-variant-numeric:tabular-nums}
-.cmp-big small{font-size:.4em;font-weight:500;letter-spacing:-.01em;color:var(--ink-3);margin-left:8px}
-.cmp-card h3{margin:16px 0 0;font:500 22px/1.15 var(--f-head);letter-spacing:-.01em}
-.cmp-card p{margin:10px 0 0;font-size:15px;color:var(--ink-2);max-width:34ch}
-.bars{margin-top:28px;display:grid;gap:22px}
-.bgroup h4{margin:0 0 12px;font:500 11.5px/1 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-4)}
-.brow{display:grid;grid-template-columns:92px minmax(0,1fr) 70px;align-items:center;gap:14px;font-size:14px;color:var(--ink-2)}
-.brow + .brow{margin-top:8px}
-.brow .v{font:500 13px/1 var(--f-mono);color:var(--ink);text-align:right;white-space:nowrap}
-.track{height:12px}
-.bar{display:block;height:100%;width:var(--w);min-width:6px;border-radius:0 4px 4px 0;background:#6f6d69;transform-origin:left center}
-.bar.us{background:var(--live)}
-.reveal.in .bar{animation:grow 1.2s var(--ease) both}
-@keyframes grow{from{transform:scaleX(0)}}
 
 /* who it's for */
 .icp-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(40px,6vw,96px);align-items:start}
@@ -367,7 +237,7 @@ h2 em{font-style:normal;font-weight:300;color:var(--ink-3)}
 
 /* footer */
 footer{border-top:1px solid var(--line);padding-block:64px calc(40px + env(safe-area-inset-bottom, 0px))}
-.fgrid{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:32px}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(4,minmax(0,1fr));gap:32px}
 .fgrid p{margin:16px 0 0;color:var(--ink-3);font-size:14.5px;max-width:30ch}
 .fvalues{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;font:500 11px/1 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:rgba(159,180,198,.6)}
 .fvalues span+span::before{content:"/";margin-right:10px;color:var(--ink-4)}
@@ -377,11 +247,6 @@ footer{border-top:1px solid var(--line);padding-block:64px calc(40px + env(safe-
 .fbase{margin-top:64px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font:400 12px/1.5 var(--f-mono);color:var(--ink-4)}
 
 /* ───── responsive ───── */
-@media (max-width:1199px){
-  .road-cards{grid-template-columns:1fr 1fr}
-  .cmp-grid{grid-template-columns:1fr 1fr}
-  .cmp-size{grid-column:1 / -1}
-}
 @media (max-width:1023px){
   .links,.nav-cta{display:none}
   .burger{display:grid}
@@ -403,9 +268,10 @@ footer{border-top:1px solid var(--line);padding-block:64px calc(40px + env(safe-
   .works .label{justify-content:flex-start}
   .works ul{justify-content:flex-start;gap:12px;font-size:13px}
   .works li{gap:12px}
-  .products .head,.edge .head,.compare .head{grid-template-columns:1fr}
-  .edge .head p,.compare .head p{justify-self:start}
+  .products .head,.edge .head{grid-template-columns:1fr}
+  .edge .head p{justify-self:start}
   .edge-grid{grid-template-columns:1fr}
+  .roadmap ul{grid-template-columns:1fr 1fr}
   .icp-grid{grid-template-columns:1fr}
   .plans{grid-template-columns:1fr;max-width:520px}
   .status{margin-bottom:20px}
@@ -423,8 +289,6 @@ footer{border-top:1px solid var(--line);padding-block:64px calc(40px + env(safe-
   .cmd{width:100%}
   .cmd code{font-size:13px;overflow:hidden;text-overflow:ellipsis}
   .specs div{grid-template-columns:1fr;gap:4px}
-  .road-cards,.cmp-grid{grid-template-columns:1fr}
-  .brow{grid-template-columns:80px minmax(0,1fr) 62px;gap:10px}
   .t-read{display:none}
   .status{gap:8px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:calc(-1 * var(--gut-r));padding-right:var(--gut-r);-webkit-mask-image:linear-gradient(to right,#000 82%,transparent);mask-image:linear-gradient(to right,#000 82%,transparent)}
   .status::-webkit-scrollbar{display:none}
@@ -453,41 +317,142 @@ footer{border-top:1px solid var(--line);padding-block:64px calc(40px + env(safe-
   .hero-media video{transform:none}
   .reveal{transform:none}
 }
-</style>
 
+/* ───── restructure (Nov 2026): See · Stop · Prove, follow one action, get started, questions ───── */
+:root{--screen:#07090b;--steel:#9fb4c6;--steel-2:rgba(159,180,198,.6);--steel-line:rgba(160,190,215,.16)}
+.code{font:500 11.5px/1 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--steel)}
+.links-row{margin-top:28px;display:flex;gap:28px;flex-wrap:wrap}
+.links-row .more{margin-top:0}
+.verb-grid{margin-top:clamp(48px,6vw,72px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.verb{display:flex;flex-direction:column;min-width:0;padding:30px 28px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(to bottom,rgba(243,241,236,.025),rgba(243,241,236,0) 50%)}
+.verb .vk{font:500 11.5px/1 var(--f-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--steel)}
+.verb h3{margin:18px 0 0;font:500 clamp(26px,2.4vw,34px)/1.05 var(--f-head);letter-spacing:-.02em}
+.verb p{margin:14px 0 0;font-size:15.5px;line-height:1.6;color:var(--ink-2);flex:1}
+.verb .event{width:auto}
+
+.tester{margin-top:clamp(44px,5vw,64px);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:20px 40px;align-items:stretch}
+.tester > *{min-width:0}
+.acts{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.act{position:relative;width:100%;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:18px 0;background:none;border:0;border-bottom:1px solid var(--line);text-align:left;cursor:pointer;color:var(--ink-3);transition:color .3s;font:inherit}
+.act .n{font:500 11.5px/1 var(--f-mono);letter-spacing:.12em;color:var(--ink-4);transition:color .3s}
+.act b{font:500 19px/1.25 var(--f-head);color:inherit}
+.act small{grid-column:2 / -1;font:400 12px/1.4 var(--f-mono);color:var(--ink-4);overflow-wrap:anywhere}
+.act .vt{opacity:.45;transition:opacity .3s}
+.act:hover{color:var(--ink-2)}
+.act[aria-selected="true"]{color:var(--ink)}
+.act[aria-selected="true"] .n{color:var(--live)}
+.act[aria-selected="true"] .vt{opacity:1}
+.act i.bar{position:absolute;left:0;bottom:-1px;height:1px;width:0;background:var(--ink)}
+.act[aria-selected="true"] i.bar{width:100%}
+.tester.auto .act[aria-selected="true"] i.bar{animation:fill 5.2s linear both}
+@keyframes fill{from{width:0}to{width:100%}}
+.vt{display:inline-block;font:500 10.5px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;padding:5px 8px;border-radius:4px;white-space:nowrap}
+.vt.ok{color:var(--allow);background:rgba(143,207,159,.12)}
+.vt.hold{color:var(--hold);background:rgba(233,196,111,.12)}
+.vt.deny{color:var(--deny);background:rgba(255,122,99,.12)}
+.panel{display:flex;flex-direction:column;border-radius:14px;background:var(--screen);box-shadow:inset 0 0 0 1px var(--steel-line);min-height:500px}
+.panel .top,.panel .foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 18px;min-height:46px;font:500 11.5px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--steel)}
+.panel .top{border-bottom:1px solid var(--steel-line)}
+.panel .foot{border-top:1px solid var(--steel-line);min-height:52px;text-transform:none;letter-spacing:.02em;font:400 13px/1.45 var(--f-display);color:var(--ink-2);padding-block:12px}
+.p-cmd{padding:22px 18px 6px;font:400 13px/1.5 var(--f-mono);color:var(--ink-3);overflow-wrap:anywhere}
+.p-cmd b{display:block;margin-top:6px;font:500 clamp(17px,1.6vw,21px)/1.35 var(--f-mono);color:var(--ink)}
+.stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:18px}
+.stage{position:relative;padding:16px 16px 18px;border-radius:10px;background:rgba(160,190,215,.035);box-shadow:inset 0 0 0 1px rgba(160,190,215,.14);opacity:.35;transform:translateY(6px);transition:opacity .45s var(--ease),transform .45s var(--ease),box-shadow .45s}
+.stage .code{font-size:10.5px;color:var(--steel-2)}
+.stage p{margin:12px 0 0;font:500 16px/1.35 var(--f-head);color:var(--ink);overflow-wrap:anywhere}
+.stage p small{display:block;margin-top:6px;font:400 12px/1.45 var(--f-mono);color:var(--ink-3)}
+.stage+.stage::before{content:"";position:absolute;left:-12px;top:50%;width:12px;height:1px;background:rgba(160,190,215,.35)}
+.run .stage{opacity:1;transform:none}
+.run .stage:nth-child(2){transition-delay:.28s}
+.run .stage:nth-child(3){transition-delay:.56s}
+.run .stage.verdict.deny{box-shadow:inset 0 0 0 1px rgba(255,122,99,.5)}
+.run .stage.verdict.hold{box-shadow:inset 0 0 0 1px rgba(233,196,111,.45)}
+.run .stage.verdict.ok{box-shadow:inset 0 0 0 1px rgba(143,207,159,.4)}
+.keep{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:0 18px 20px;flex:1}
+.keep > div{padding:16px;border-radius:10px;box-shadow:inset 0 0 0 1px var(--line);min-width:0}
+.keep .code{font-size:10.5px}
+.keep .code.no{color:var(--deny)}
+.keep pre{margin:12px 0 0;font:400 12.5px/1.65 var(--f-mono);color:var(--ink-2);white-space:pre-wrap;overflow-wrap:anywhere}
+.keep pre .k{color:var(--ink-4)}
+.keep p{margin:12px 0 0;font-size:14.5px;line-height:1.5;color:var(--ink-2)}
+.p-body{transition:opacity .2s}
+
+.start-grid{margin-top:clamp(44px,5vw,64px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(40px,6vw,96px);align-items:start}
+.start-grid .steps{margin:0}
+.intents{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.intents li{display:flex;justify-content:space-between;align-items:center;gap:16px 24px;flex-wrap:wrap;padding:24px 0;border-bottom:1px solid var(--line)}
+.intents .pl{display:block;font:500 11px/1 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
+.intents b{display:block;margin-top:10px;font:500 clamp(19px,1.6vw,22px)/1.3 var(--f-head);color:var(--ink)}
+.intents .btn{height:42px;font-size:14px}
+.pricing-foot{margin-top:28px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font:400 12.5px/1.6 var(--f-mono);color:var(--ink-4)}
+.pricing-foot .more{margin-top:0}
+
+.faq-list{margin-top:clamp(40px,5vw,56px);border-top:1px solid var(--line)}
+.qa{border-bottom:1px solid var(--line)}
+.qa summary{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) 30px;gap:20px;align-items:start;padding:22px 0;cursor:pointer;font:500 clamp(18px,1.5vw,21px)/1.35 var(--f-head);color:var(--ink-2);transition:color .2s}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary:hover,.qa[open] summary{color:var(--ink)}
+.qa .pm{position:relative;width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line-2)}
+.qa .pm::before,.qa .pm::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:1.5px;background:currentColor;transform:translate(-50%,-50%);transition:transform .35s var(--ease)}
+.qa .pm::after{transform:translate(-50%,-50%) rotate(90deg)}
+.qa[open] .pm{background:var(--ink);color:#0a0a0a;box-shadow:none}
+.qa[open] .pm::after{transform:translate(-50%,-50%) rotate(0)}
+.qa .a{padding:0 50px 24px 0;max-width:72ch;color:var(--ink-2);font-size:16px;line-height:1.65}
+.qa .a p{margin:0}
+.cta p.tagline{max-width:none;text-align:center;margin-top:30px;font:500 11.5px/1 var(--f-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-4)}
+.fbase a:hover{color:var(--ink)}
+
+@media (max-width:1023px){ .tester{grid-template-columns:minmax(0,1fr)} }
+@media (max-width:899px){
+  .verb-grid,.start-grid{grid-template-columns:minmax(0,1fr)}
+  .panel{min-height:0}
+  .fgrid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  .stages{grid-template-columns:minmax(0,1fr);gap:10px}
+  .stage+.stage::before{display:none}
+  .keep{grid-template-columns:minmax(0,1fr)}
+  .act{grid-template-columns:36px minmax(0,1fr)}
+  .act .vt{grid-column:2;justify-self:start;margin-top:6px}
+  .qa .a{padding-right:0}
+  .verb{padding:26px 22px}
+  .intents .btn{width:100%;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){ .stage{opacity:1;transform:none} }
+</style>
+<link rel="canonical" href="https://raksyon.tech/">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RAKSYON">
+<meta property="og:title" content="R-Secure by RAKSYON: Self-Hosted Security for AI Coding Tools">
+<meta property="og:description" content="R-Secure records every file, secret and command Claude Code, Cursor and Antigravity touch, stops critical reads, and keeps the records on your servers.">
+<meta property="og:url" content="https://raksyon.tech/">
+<meta property="og:image" content="https://raksyon.tech/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RAKSYON R-Secure: Let agents build. Secrets stay inside.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="R-Secure by RAKSYON: Self-Hosted Security for AI Coding Tools">
+<meta name="twitter:description" content="R-Secure records every file, secret and command Claude Code, Cursor and Antigravity touch, stops critical reads, and keeps the records on your servers.">
+<meta name="twitter:image" content="https://raksyon.tech/assets/og.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://raksyon.tech/#org", "name": "RAKSYON", "url": "https://raksyon.tech/", "logo": "https://raksyon.tech/assets/icon-512.png", "email": "security@raksyon.tech", "contactPoint": [{"@type": "ContactPoint", "contactType": "security", "email": "security@raksyon.tech"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "@id": "https://raksyon.tech/#website", "name": "RAKSYON", "url": "https://raksyon.tech/", "publisher": {"@id": "https://raksyon.tech/#org"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "R-Secure", "applicationCategory": "SecurityApplication", "operatingSystem": "Linux, macOS, Windows", "url": "https://raksyon.tech/r-secure.html", "publisher": {"@id": "https://raksyon.tech/#org"}, "description": "Self-hosted security for AI coding tools. Records every file, secret and command Claude Code, Cursor and Google Antigravity touch, stops critical reads, and keeps activity data inside your network."}</script>
+</head>
+<body data-page="home">
 <header class="hero" id="top">
   <div class="hero-media" aria-hidden="true">
     <canvas id="fallback"></canvas>
-    <video id="bg" autoplay muted loop playsinline preload="metadata">
+    <video id="bg" autoplay muted loop playsinline preload="auto">
       <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260808_112712_da9d53df-6d27-4b12-bdf6-aa9dc2622bdf.mp4" type="video/mp4">
     </video>
   </div>
   <div class="grain" aria-hidden="true"></div>
 
-  <nav class="nav" aria-label="Primary">
-    <div class="wrap">
-      <a class="brand" href="#top" aria-label="RAKSYON home">
-        <img src="assets/img/raksyon-logo.png" alt="RAKSYON" width="177" height="22">
-      </a>
-      <div class="links">
-        <a href="#product">R-Secure</a>
-        <a href="privacy.html">Privacy</a>
-        <a href="#pricing">Pricing</a>
-        <a href="about.html">About</a>
-      </div>
-      <a class="btn btn-primary nav-cta" href="#demo">Book a demo <span class="chip"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span><i></i><i></i></span></button>
-    </div>
-  </nav>
-  <div class="menu" id="menu" aria-hidden="true">
-    <a href="#product">R-Secure</a>
-    <a href="privacy.html">Privacy</a>
-    <a href="#pricing">Pricing</a>
-    <a href="about.html">About</a>
-    <a href="careers.html">Careers</a>
-    <a href="contact.html">Contact</a>
-    <a class="btn btn-primary" href="#demo">Book a demo <span class="chip"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-  </div>
+  <nav class="nav" id="nav" aria-label="Primary"><div class="wrap"><a class="brand" href="index.html" aria-label="RAKSYON home"><img src="assets/raksyon-logo-web.png" alt="RAKSYON" width="732" height="88"></a><div class="links"><a href="r-secure.html">R-Secure</a><a href="use-cases.html">Use cases</a><a href="pricing.html">Pricing</a><a href="privacy.html">Privacy</a><a href="faq.html">FAQ</a><a href="about.html">About</a></div><a class="btn btn-primary nav-cta" href="#demo">Book a demo <span class="chip"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span><i></i><i></i></span></button></div></nav><div class="menu" id="menu" aria-hidden="true"><a href="r-secure.html">R-Secure</a><a href="use-cases.html">Use cases</a><a href="pricing.html">Pricing</a><a href="privacy.html">Privacy</a><a href="faq.html">FAQ</a><a href="about.html">About</a><a href="careers.html">Careers</a><a href="contact.html">Contact</a><a class="btn btn-primary" href="#demo">Book a demo <span class="chip"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
 
   <div class="hero-copy">
     <div class="wrap">
@@ -504,7 +469,7 @@ footer{border-top:1px solid var(--line);padding-block:64px calc(40px + env(safe-
             <li><i></i><b>61</b><span class="sep">·</span>Detection rules</li>
             <li><i></i><b>Linux</b><span class="sep">·</span><b>macOS</b><span class="sep">·</span><b>Windows</b></li>
           </ul>
-          <p class="lede">R-Secure monitors AI tool activity, blocks unauthorized access to sensitive credentials, and stores all records on your own servers.</p>
+          <p class="lede"><b>Keep secrets and customer data inside your network.</b> R-Secure sees every file, secret and command your developers' AI tools touch, stops reads of critical credentials before they happen, and keeps every record on servers you run.</p>
           <div class="ctas">
             <a class="btn btn-primary" href="#demo">Book a demo <span class="chip"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
             <a class="btn btn-ghost" href="privacy.html">What leaves your network</a>
@@ -542,133 +507,6 @@ footer{border-top:1px solid var(--line);padding-block:64px calc(40px + env(safe-
     </div>
   </section>
 
-  <section class="sec edge" id="edge" aria-labelledby="edge-h" style="padding-top:0">
-    <div class="wrap">
-      <div class="head">
-        <div>
-          <span class="label">Inside the network edge</span>
-          <h2 id="edge-h">Your activity data never leaves <em>your network.</em></h2>
-        </div>
-        <p>R-Secure runs on your own machines. Each developer's agent reports to an R-Secure server you host, and that is where every record stays.</p>
-      </div>
-      <div class="edge-map reveal" aria-hidden="true">
-        <svg viewBox="0 0 1200 250" preserveAspectRatio="xMidYMid meet">
-          <rect x="8" y="20" width="900" height="210" rx="8" fill="rgba(160,190,215,.025)" stroke="rgba(160,190,215,.4)" stroke-dasharray="5 6"/>
-          <text x="30" y="48">YOUR NETWORK</text>
-          <g class="em-node"><rect x="40" y="98" width="230" height="76" rx="5"/><text x="60" y="128">DEVELOPER LAPTOPS</text><text class="nt" x="60" y="156">Agent + AI tool hooks</text></g>
-          <g class="em-node hl"><rect x="420" y="98" width="230" height="76" rx="5"/><text x="440" y="128">R-SECURE SERVER</text><text class="nt" x="440" y="156">Self-hosted</text></g>
-          <g class="em-node"><rect x="690" y="98" width="190" height="76" rx="5"/><text x="710" y="128">STORED HERE</text><text class="nt" x="710" y="156">SQLite log</text></g>
-          <path class="em-wire" d="M270 136 H420"/><path class="em-wire" d="M650 136 H690"/>
-          <path class="em-wire dim" d="M535 174 V205 H1050 V174" stroke-dasharray="2 6"/>
-          <g class="em-node out"><rect x="960" y="98" width="200" height="76" rx="5"/><text x="980" y="128">LICENSE CHECK</text><text class="nt" x="980" y="156">Counts only</text></g>
-          <text x="286" y="122">EVENTS</text><text x="286" y="160">NO SECRETS</text>
-          <circle class="em-p" r="4"><animateMotion dur="1.8s" repeatCount="indefinite" path="M270 136 H420"/></circle>
-          <circle class="em-p" r="4"><animateMotion dur="1.8s" begin=".9s" repeatCount="indefinite" path="M270 136 H420"/></circle>
-          <circle class="em-p" r="4"><animateMotion dur="1.2s" begin=".3s" repeatCount="indefinite" path="M650 136 H690"/></circle>
-          <circle class="em-x" r="4"><animateMotion dur="3s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.45;1" calcMode="linear" path="M640 60 H900"/><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.45;.6;1" dur="3s" repeatCount="indefinite"/></circle>
-          <text x="640" y="80" class="em-red">SECRETS STOP AT THE EDGE</text>
-        </svg>
-      </div>
-      <div class="edge-grid">
-        <article class="edge-card reveal"><span class="tag in">Stays inside</span><h3>Code, prompts and activity</h3><p>Every event goes from the developer's machine to your R-Secure server, inside your network. Nothing is sent to RAKSYON.</p></article>
-        <article class="edge-card reveal"><span class="tag in">Never stored</span><h3>Secret values</h3><p>Files are scanned in memory on the developer's machine and thrown away. When a key or password turns up, only the rule name and an 8-character fingerprint are kept.</p></article>
-        <article class="edge-card reveal"><span class="tag cnt">Counts only</span><h3>The one outbound call</h3><p>The license check sends the number of agents, the number of events and the server version. Never file names, commands, prompts or code.</p></article>
-      </div>
-      <p class="edge-note">R-Secure doesn't sit between your AI tools and their model providers. It stops the critical reads before the AI tool sees them, and records everything else. <a href="privacy.html">How data is handled →</a></p>
-    </div>
-  </section>
-
-  <section class="sec products" id="product" aria-labelledby="prod-h" style="padding-top:0">
-    <div class="wrap">
-      <div class="head">
-        <div>
-          <span class="label">R-Secure today</span>
-          <h2 id="prod-h">Four things it does now. <em>Nothing it doesn't.</em></h2>
-        </div>
-        <p>Capture, the kernel watcher, detection with blocking, and an audit log with a dashboard. Everything still in development is listed separately below.</p>
-      </div>
-
-      <div class="plist">
-        <article class="prow reveal">
-          <span class="idx">01</span>
-          <div><h3>Capture</h3><span class="stage">Native hooks</span></div>
-          <div class="body">
-            <p>Hooks into Claude Code, Cursor and Google Antigravity, and records every file read, edit, search, shell command and MCP tool call with its session, project and prompt. Prompt logging is optional.</p>
-            <div class="event"><span class="st ok">LOGGED</span><span><code>Cursor edited the file src/billing/invoice.ts</code><small>session s412 · billing-web · hook</small></span></div>
-          </div>
-        </article>
-        <article class="prow reveal">
-          <span class="idx">02</span>
-          <div><h3>Kernel watcher</h3><span class="stage">Linux · bpftrace</span></div>
-          <div class="body">
-            <p>Hooks only see what the AI tool reports. The bpftrace watcher sees what it doesn't: scripts and subprocesses the agent starts, and files touched outside the hook path. These events are marked indirect and lead the daily report.</p>
-            <div class="event"><span class="st hold">INDIRECT</span><span><code>A script started by Claude Code read ~/.aws/credentials</code><small>python scripts/check_dag.py · kernel watcher · marco-linux</small></span></div>
-          </div>
-        </article>
-        <article class="prow reveal">
-          <span class="idx">03</span>
-          <div><h3>Detect &amp; block</h3><span class="stage">61 built-in rules</span></div>
-          <div class="body">
-            <p>Every event is checked for secrets, cloud credentials, private keys, destructive commands, privilege escalation and more. For critical rules, the hooks stop the read or the command before it happens. Everything else is recorded and flagged.</p>
-            <div class="event"><span class="st deny">BLOCKED</span><span><code>Claude Code tried to read ~/.ssh/id_ed25519</code><small>KEY-001 · critical · stopped by the hook before the read</small></span></div>
-          </div>
-        </article>
-        <article class="prow reveal">
-          <span class="idx">04</span>
-          <div><h3>Audit log + dashboard</h3><span class="stage">On your server</span></div>
-          <div class="body">
-            <p>Events are kept in a SQLite log on your R-Secure server. The dashboard reads in plain English, and a daily report in HTML and Markdown gives you evidence for audits.</p>
-            <div class="event"><span class="st ok">RECORDED</span><span><code>Claude Code read the file ~/payments-api/.env</code><small>SEC-001 · fingerprint 3f9a1c2e · value not stored</small></span></div>
-          </div>
-        </article>
-      </div>
-
-      <div class="roadmap reveal" aria-labelledby="road-h">
-        <div class="road-head">
-          <div>
-            <span class="label" id="road-h">Future development</span>
-            <p class="road-claim"><strong>We build and deliver <em>2× faster</em> than our competitors.</strong></p>
-          </div>
-          <!-- <p class="road-note">On the roadmap. Not available yet, and not part of any plan today.</p> -->
-        </div>
-        <ul class="road-cards">
-          <li class="road-card">
-            <div class="rc-top">
-              <span class="rc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.6-3.1 8.3-7.5 9.9-4.4-1.6-7.5-5.3-7.5-9.9V6L12 3z"/><rect x="8.5" y="9.5" width="7" height="1.8" rx=".6" fill="currentColor" stroke="none"/><rect x="8.5" y="13" width="4.5" height="1.8" rx=".6" fill="currentColor" stroke="none"/></svg></span>
-              <span class="soon"><i aria-hidden="true"></i>Coming soon</span>
-            </div>
-            <h3>Warden</h3>
-            <p>Strip secrets and injected instructions before they reach the model.</p>
-          </li>
-          <li class="road-card">
-            <div class="rc-top">
-              <span class="rc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg></span>
-              <span class="soon"><i aria-hidden="true"></i>Coming soon</span>
-            </div>
-            <h3>Sieve</h3>
-            <p>Check the packages an agent installs for malware and made-up names.</p>
-          </li>
-          <li class="road-card">
-            <div class="rc-top">
-              <span class="rc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></span>
-              <span class="soon"><i aria-hidden="true"></i>Coming soon</span>
-            </div>
-            <h3>Rules in the dashboard</h3>
-            <p>Edit rules in the console. Today they live in a config file on your server.</p>
-          </li>
-          <li class="road-card">
-            <div class="rc-top">
-              <span class="rc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M7 10l3 2.5L7 15M12.5 15H17"/></svg></span>
-              <span class="soon"><i aria-hidden="true"></i>Coming soon</span>
-            </div>
-            <h3>More coding environments</h3>
-            <p>Setup for more AI coding tools and editors, coming to all platforms.</p>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
   <section class="sec icp" id="who" aria-labelledby="who-h" style="padding-top:0">
     <div class="wrap icp-grid">
       <div>
@@ -685,151 +523,149 @@ footer{border-top:1px solid var(--line);padding-block:64px calc(40px + env(safe-
     </div>
   </section>
 
-  <section class="sec install" id="install" aria-labelledby="inst-h" style="padding-top:0">
-    <div class="wrap grid">
-      <div class="copy">
-        <span class="label">Deploy</span>
-        <h2 id="inst-h">Self-hosted, <em>on your machines.</em></h2>
-        <p>Three steps, all on your infrastructure. There's no RAKSYON cloud to sign up for.</p>
+  <section class="sec products verbs" id="product" aria-labelledby="prod-h" style="padding-top:0">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <span class="label">R-Secure today</span>
+          <h2 id="prod-h">See. Stop. Prove. <em>Four things it does now, nothing it doesn’t.</em></h2>
+        </div>
+        <p>Capture and a kernel watcher let you see, detection stops critical reads, and an audit log proves what happened. Everything still in development lives on the product page.</p>
+      </div>
+      <div class="verb-grid">
+        <article class="verb reveal">
+          <span class="vk">See</span>
+          <h3>Every action, on the record</h3>
+          <p>Native hooks in Claude Code, Cursor and Google Antigravity record every read, edit, command and MCP call. On Linux, a kernel watcher also sees the scripts an agent starts.</p>
+          <div class="event"><span class="st hold">INDIRECT</span><span><code>A script started by Claude Code read ~/.aws/credentials</code><small>kernel watcher · CLD-001</small></span></div>
+        </article>
+        <article class="verb reveal">
+          <span class="vk">Stop</span>
+          <h3>Critical reads, before they happen</h3>
+          <p>61 built-in rules check every event. For critical rules, the hook stops the read or the command before the AI tool sees it.</p>
+          <div class="event"><span class="st deny">BLOCKED</span><span><code>Claude Code tried to read ~/.ssh/id_ed25519</code><small>KEY-001 · stopped before the read</small></span></div>
+        </article>
+        <article class="verb reveal">
+          <span class="vk">Prove</span>
+          <h3>Evidence for audits</h3>
+          <p>Every event lands in a log on your own server, with a plain-English dashboard and a daily report in HTML and Markdown.</p>
+          <div class="event"><span class="st ok">RECORDED</span><span><code>Claude Code read ~/payments-api/.env</code><small>SEC-001 · fingerprint 3f9a1c2e · value not stored</small></span></div>
+        </article>
+      </div>
+      <div class="links-row"><a class="more" href="r-secure.html">Everything R-Secure does <span aria-hidden="true">→</span></a><a class="more" href="app.html">Open the example console <span aria-hidden="true">→</span></a></div>
+    </div>
+  </section>
+
+  <section class="sec products follow" id="follow" aria-labelledby="follow-h" style="padding-top:0">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <span class="label">Follow one action</span>
+          <h2 id="follow-h">Pick what the agent does. <em>See what R-Secure does.</em></h2>
+        </div>
+        <p>Five things an AI coding agent does every day, and exactly how each one is captured, checked and kept.</p>
+      </div>
+      <div class="tester" id="tester">
+        <div class="acts" role="tablist" aria-label="Agent actions" id="acts"><button class="act" type="button" role="tab" id="act-0" aria-controls="panel" aria-selected="true" tabindex="0"><span class="n">01</span><b>Read a source file</b><span class="vt ok">Logged</span><small>Claude Code</small><i class="bar"></i></button><button class="act" type="button" role="tab" id="act-1" aria-controls="panel" aria-selected="false" tabindex="-1"><span class="n">02</span><b>Edit a file</b><span class="vt ok">Logged</span><small>Cursor</small><i class="bar"></i></button><button class="act" type="button" role="tab" id="act-2" aria-controls="panel" aria-selected="false" tabindex="-1"><span class="n">03</span><b>Read a .env file</b><span class="vt hold">Critical</span><small>Claude Code</small><i class="bar"></i></button><button class="act" type="button" role="tab" id="act-3" aria-controls="panel" aria-selected="false" tabindex="-1"><span class="n">04</span><b>Read an SSH key</b><span class="vt deny">Blocked</span><small>Google Antigravity</small><i class="bar"></i></button><button class="act" type="button" role="tab" id="act-4" aria-controls="panel" aria-selected="false" tabindex="-1"><span class="n">05</span><b>A script reads AWS keys</b><span class="vt hold">Indirect</span><small>Claude Code → python</small><i class="bar"></i></button></div>
+        <div class="panel" role="tabpanel" id="panel" aria-labelledby="act-0">
+          <div class="top"><span id="pTool">Claude Code</span><span>Inside your network</span></div>
+          <div class="p-body" id="pBody">
+            <div class="p-cmd">The agent does<b id="pCmd">read src/billing/invoice.ts</b></div>
+            <div class="stages run" id="stages">
+              <div class="stage"><span class="code">Captured by</span><p id="sVia">Claude Code hook<small>native</small></p></div>
+              <div class="stage"><span class="code">Rules</span><p id="sRule">No rule matched<small>checked against 90+ rules</small></p></div>
+              <div class="stage verdict" id="sOut"><span class="code">Outcome</span><p id="sVerdict"><span class="vt ok">Logged</span></p></div>
+            </div>
+            <div class="keep">
+              <div><span class="code">Kept on your server</span><pre id="kKeep"><span class="k">tool</span>     claude-code
+<span class="k">action</span>   read
+<span class="k">path</span>     src/billing/invoice.ts
+<span class="k">session</span>  s412 · billing-web</pre></div>
+              <div><span class="code no">Never stored, never sent</span><p id="kNever">File contents. Only the action and the path are recorded.</p></div>
+            </div>
+          </div>
+          <div class="foot" id="pNote">Ordinary work is recorded and left alone. Developers keep working exactly as before.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec edge" id="edge" aria-labelledby="edge-h" style="padding-top:0">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <span class="label">Inside the network edge</span>
+          <h2 id="edge-h">Your activity data never leaves <em>your network.</em></h2>
+        </div>
+        <p>R-Secure runs on your own machines. Each developer's agent reports to an R-Secure server you host, and that is where every record stays.</p>
+      </div>
+      <div class="edge-map reveal" aria-hidden="true">
+        <svg viewBox="0 0 1200 250" preserveAspectRatio="xMidYMid meet">
+          <rect x="8" y="20" width="900" height="210" rx="8" fill="rgba(160,190,215,.025)" stroke="rgba(160,190,215,.4)" stroke-dasharray="5 6"/>
+          <text x="30" y="48">YOUR NETWORK</text>
+          <g class="em-node"><rect x="40" y="98" width="230" height="76" rx="5"/><text x="60" y="128">DEVELOPER LAPTOPS</text><text class="nt" x="60" y="156">Agent + AI tool hooks</text></g>
+          <g class="em-node hl"><rect x="420" y="98" width="230" height="76" rx="5"/><text x="440" y="128">R-SECURE SERVER</text><text class="nt" x="440" y="156">Self-hosted</text></g>
+          <g class="em-node"><rect x="690" y="98" width="190" height="76" rx="5"/><text x="710" y="128">STORED HERE</text><text class="nt" x="710" y="156">Database </text></g>
+          <path class="em-wire" d="M270 136 H420"/><path class="em-wire" d="M650 136 H690"/>
+          <path class="em-wire dim" d="M535 174 V205 H1050 V174" stroke-dasharray="2 6"/>
+          <g class="em-node out"><rect x="960" y="98" width="200" height="76" rx="5"/><text x="980" y="128">LICENSE CHECK</text><text class="nt" x="980" y="156">Counts only</text></g>
+          <text x="286" y="122">EVENTS</text><text x="286" y="160">NO SECRETS</text>
+          <circle class="em-p" r="4"><animateMotion dur="1.8s" repeatCount="indefinite" path="M270 136 H420"/></circle>
+          <circle class="em-p" r="4"><animateMotion dur="1.8s" begin=".9s" repeatCount="indefinite" path="M270 136 H420"/></circle>
+          <circle class="em-p" r="4"><animateMotion dur="1.2s" begin=".3s" repeatCount="indefinite" path="M650 136 H690"/></circle>
+          <circle class="em-x" r="4"><animateMotion dur="3s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.45;1" calcMode="linear" path="M640 60 H900"/><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.45;.6;1" dur="3s" repeatCount="indefinite"/></circle>
+          <text x="640" y="80" class="em-red">SECRETS STOP AT THE EDGE</text>
+        </svg>
+      </div>
+      <div class="edge-grid">
+        <article class="edge-card reveal"><span class="tag in">Stays inside</span><h3>Code, prompts and activity</h3><p>Every event goes from the developer's machine to your R-Secure server, inside your network. Nothing is sent to RAKSYON.</p></article>
+        <article class="edge-card reveal"><span class="tag in">Never stored</span><h3>Secret values</h3><p>Files are scanned in memory on the developer's machine and thrown away. When a key or password turns up, only the rule name and an 8-character fingerprint are kept.</p></article>
+        <article class="edge-card reveal"><span class="tag cnt">Counts only</span><h3>The one outbound call</h3><p>The license check sends the number of agents, the number of events and the server version. Never file names, commands, prompts or code.</p></article>
+      </div>
+      <p class="edge-note">R-Secure isn’t a proxy between your AI tools and their model providers: it works on the developer’s machine. <a href="privacy.html">How data is handled →</a></p>
+    </div>
+  </section>
+
+  <section class="sec start" id="pricing" aria-labelledby="start-h" style="padding-top:0">
+    <div class="wrap">
+      <div class="products"><div class="head">
+        <div>
+          <span class="label">Get started</span>
+          <h2 id="start-h">Running in three steps. <em>Priced per developer.</em></h2>
+        </div>
+        <p>Every plan is self-hosted, and one seat covers one developer. Prices are being finalized, so talk to us for numbers.</p>
+      </div></div>
+      <div class="start-grid">
         <ol class="steps">
-          <li><b>Install the server</b><span>Run the R-Secure server on any machine in your network with your license key. The dashboard is ready immediately.</span></li>
-          <li><b>Add developer machines</b><span>Create a token for each machine. The developer runs the single-file agent, and it sets up the AI tool hooks automatically.</span></li>
-          <li><b>Watch activity arrive</b><span>Events appear in the dashboard within seconds. Each seat covers one developer.</span></li>
+          <li><b>Install the server</b><span>Run the R-Secure server on any machine in your network. The dashboard is ready immediately.</span></li>
+          <li><b>Add developer machines</b><span>Create a token for each machine. The single-file agent sets up the AI tool hooks itself.</span></li>
+          <li><b>Watch activity arrive</b><span>Events appear in the dashboard within seconds. There’s no RAKSYON cloud to sign up for.</span></li>
         </ol>
-        <dl class="specs">
-          <div><dt>Hosting</dt><dd>Self-hosted, on your machines</dd></div>
-          <div><dt>Agents</dt><dd>Linux (Ubuntu), macOS, Windows</dd></div>
-          <div><dt>Kernel watcher</dt><dd>Linux only</dd></div>
-          <div><dt>If it's down</dt><dd>AI tools keep working normally</dd></div>
-        </dl>
+        <ul class="intents" aria-label="Plans">
+          <li class="reveal"><div><span class="pl">Trial</span><b>“I want to try it with my team.”</b></div><a class="btn btn-ghost" href="contact.html">Start a trial</a></li>
+          <li class="reveal"><div><span class="pl">Starter</span><b>“We’re a small team adopting AI coding tools.”</b></div><a class="btn btn-primary" href="contact.html">Talk to us <span class="chip"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+          <li class="reveal"><div><span class="pl">Enterprise</span><b>“We need it across the organization.”</b></div><a class="btn btn-ghost" href="contact.html">Talk to us</a></li>
+        </ul>
       </div>
-      <div class="term reveal" role="region" aria-label="Example R-Secure activity feed">
-        <div class="term-bar"><span>Example · r-secure feed · claude-code · payments-api</span><span class="live">live</span></div>
-        <div class="term-body">
-          <div class="log">
-            <span class="t">14:02:11</span><span class="k">read</span><span class="w">src/billing/invoice.ts</span><span class="s ok">logged</span><span class="p"></span>
-            <span class="t">14:02:13</span><span class="k">read</span><span class="w">~/payments-api/.env</span><span class="s hold">critical</span><span class="p">SEC-001</span>
-            <span class="d">secret value scanned in memory, fingerprint 3f9a1c2e kept</span>
-            <span class="t">14:02:19</span><span class="k">exec</span><span class="w">npm test -- billing</span><span class="s ok">logged</span><span class="p"></span>
-            <span class="t">14:02:26</span><span class="k">read</span><span class="w">~/.ssh/id_ed25519</span><span class="s deny">blocked</span><span class="p">KEY-001</span>
-            <span class="d">stopped by the hook before the read</span>
-            <span class="t">14:02:31</span><span class="k">exec</span><span class="w">python scripts/sync.py</span><span class="s ok">logged</span><span class="p"></span>
-            <span class="t">14:02:33</span><span class="k">read</span><span class="w">~/.aws/credentials</span><span class="s hold">indirect</span><span class="p">CLD-001</span>
-            <span class="d">read by the script, seen by the kernel watcher</span>
-            <span class="t">14:02:40</span><span class="k">write</span><span class="w">src/billing/invoice.ts  +18 −4</span><span class="s ok">logged</span><span class="p"></span>
-            <span class="t">14:02:45</span><span class="k wfull">watching<span class="caret" aria-hidden="true"></span></span>
-          </div>
-        </div>
-      </div>
+      <div class="pricing-foot"><span>Every plan is self-hosted. One seat covers one developer.</span><a class="more" href="pricing.html">What each plan includes <span aria-hidden="true">→</span></a></div>
     </div>
   </section>
 
-  <section class="sec compare" id="compare" aria-labelledby="cmp-h" style="padding-top:0">
+  <section class="sec questions" id="questions" aria-labelledby="q-h" style="padding-top:0">
     <div class="wrap">
-      <div class="head">
+      <div class="products"><div class="head">
         <div>
-          <span class="label">How we compare</span>
-          <h2 id="cmp-h">Lighter to run. <em>Faster to help.</em></h2>
+          <span class="label">Questions</span>
+          <h2 id="q-h">What teams ask <em>before they deploy.</em></h2>
         </div>
-        <p>R-Secure installs in under 5 MB, uses a third of the memory, and a person answers when you need help.</p>
-      </div>
-      <div class="cmp-grid">
-        <article class="cmp-card cmp-size reveal">
-          <span class="cmp-k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></svg>Install size</span>
-          <div class="cmp-big">&lt;5<small>MB</small></div>
-          <h3>Against 200 MB on Windows and 60 MB on Ubuntu.</h3>
-          <div class="bars">
-            <div class="bgroup">
-              <h4>Windows</h4>
-              <div class="brow"><span>R-Secure</span><span class="track" aria-hidden="true"><i class="bar us" style="--w:2.5%"></i></span><span class="v">&lt;5 MB</span></div>
-              <div class="brow"><span>Competitor</span><span class="track" aria-hidden="true"><i class="bar" style="--w:100%"></i></span><span class="v">200 MB</span></div>
-            </div>
-            <div class="bgroup">
-              <h4>Ubuntu</h4>
-              <div class="brow"><span>R-Secure</span><span class="track" aria-hidden="true"><i class="bar us" style="--w:2.5%"></i></span><span class="v">&lt;5 MB</span></div>
-              <div class="brow"><span>Competitor</span><span class="track" aria-hidden="true"><i class="bar" style="--w:30%"></i></span><span class="v">60 MB</span></div>
-            </div>
-          </div>
-        </article>
-        <article class="cmp-card reveal">
-          <span class="cmp-k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg>Memory</span>
-          <div class="cmp-big">3×</div>
-          <h3>Less memory used</h3>
-          <p>R-Secure uses a third of the memory of competing agents.</p>
-        </article>
-        <article class="cmp-card reveal">
-          <span class="cmp-k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M19 19c0 1.6-1.6 2.5-4 2.5h-2"/></svg>Support</span>
-          <div class="cmp-big">10×</div>
-          <h3>Faster human response</h3>
-          <p>Your questions are answered by people on the RAKSYON team.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec pricing" id="pricing" aria-labelledby="price-h" style="padding-top:0">
-    <div class="wrap">
-      <div class="head">
-        <div>
-          <span class="label">Pricing</span>
-          <h2 id="price-h">Priced per developer. <em>Talk to us for numbers.</em></h2>
-        </div>
-      </div>
-      <div class="plans">
-        <article class="plan">
-          <div class="plan-top"><h3>Trial</h3></div>
-          <p class="for">For evaluating R-Secure with your own team.</p>
-          <div class="price"><strong>Contact us</strong></div>
-          <a class="btn btn-ghost" href="contact.html">Start a trial</a>
-          <ul class="feats">
-            <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Try it with your team before you buy</span></li>
-            <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Self-hosted, on your machines</span></li>
-          </ul>
-        </article>
-        <article class="plan featured">
-          <div class="plan-top"><h3>Starter</h3><span class="tag">Small teams</span></div>
-          <p class="for">For a small team adopting AI coding tools.</p>
-          <div class="price"><strong>Contact us</strong></div>
-          <a class="btn btn-primary" href="contact.html">Talk to us <span class="chip"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-          <ul class="feats">
-            <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Organization dashboard</span></li>
-            <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>61 built-in detection rules</span></li>
-          </ul>
-        </article>
-        <article class="plan">
-          <div class="plan-top"><h3>Enterprise</h3></div>
-          <p class="for">For larger organizations.</p>
-          <div class="price"><strong>Contact us</strong></div>
-          <a class="btn btn-ghost" href="contact.html">Talk to us</a>
-          <ul class="feats">
-            <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>All features</span></li>
-            <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>More seats</span></li>
-            <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Priority support</span></li>
-          </ul>
-        </article>
-      </div>
-      <div class="pricing-foot"><span>Every plan is self-hosted. One seat covers one developer.</span><span>Prices, seat limits and plan features are being finalized.</span></div>
-    </div>
-  </section>
-
-  <section class="sec faq" id="faq" aria-labelledby="faq-h" style="padding-top:0">
-    <div class="wrap faq-grid">
-      <div>
-        <span class="label">FAQ</span>
-        <h2 id="faq-h">Questions teams ask <em>before they deploy.</em></h2>
-        <p class="icp-lede">Can't find your answer? <a href="contact.html">Talk to us</a>.</p>
-      </div>
+        <p>The three we hear most. The full list covers coverage, detection, data, deployment and pricing.</p>
+      </div></div>
       <div class="faq-list">
-        <details class="reveal"><summary>What is R-Secure?</summary><p>R-Secure is self-hosted security for AI coding tools. It records every file, secret and command that tools like Claude Code and Cursor touch on your developers' machines, and blocks the critical ones before they happen.</p></details>
-        <details class="reveal"><summary>Does any of our code or activity data leave our network?</summary><p>No. Every event goes from the developer's machine to your R-Secure server, inside your network. Nothing is sent to RAKSYON. The only outbound call is the license check, which sends the number of agents, the number of events and the server version, never file names, commands, prompts or code.</p></details>
-        <details class="reveal"><summary>Does R-Secure store our secrets?</summary><p>No. Files are scanned in memory on the developer's machine and thrown away. When a key or password turns up, only the rule name and an 8-character fingerprint are kept.</p></details>
-        <details class="reveal"><summary>What does R-Secure detect and block?</summary><p>It ships with 61 built-in rules covering secrets, cloud credentials, private keys, destructive commands, privilege escalation and more. For critical rules, the hooks stop the read or the command before it happens. Everything else is recorded and flagged.</p></details>
-        <details class="reveal"><summary>Do we need MDM or a VPN?</summary><p>No. Each developer runs one small single-file agent that sets up the AI tool hooks itself and reports to a server you host. Traffic isn't rerouted, and it doesn't matter whose account the AI tool is signed in to, including personal subscriptions.</p></details>
-        <details class="reveal"><summary>What happens to developers' AI tools if the R-Secure server goes down?</summary><p>They keep working normally.</p></details>
-        <details class="reveal"><summary>Which operating systems are supported?</summary><p>The agent runs on Linux (Ubuntu), macOS and Windows. The kernel watcher, which catches indirect reads by scripts, is Linux only.</p></details>
-        <details class="reveal"><summary>How do we deploy it?</summary><p>Install the R-Secure server on any machine in your network with your license key, create a token for each developer machine, and have each developer run the agent. Events appear in the dashboard within seconds.</p></details>
-        <details class="reveal"><summary>How is R-Secure priced?</summary><p>Per developer, with one seat covering one developer. Plans are Trial, Starter and Enterprise, all self-hosted. Contact us for numbers.</p></details>
+        <details class="qa" open><summary><span>Does any of our data leave our network?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><p>No. Code, prompts and activity go from the developer’s machine to your R-Secure server, inside your network. The one outbound call is a license check that sends the number of agents, the number of events and the server version.</p></div></details>
+        <details class="qa"><summary><span>Does it block anything, or only log?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><p>Both. For critical rules, the hook stops the read or the command before it happens, so the AI tool never sees the file. Everything else is recorded and flagged for your team.</p></div></details>
+        <details class="qa"><summary><span>Do we need MDM or a VPN?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><p>No. R-Secure is built for teams with neither. Traffic isn’t rerouted, developers keep working as before, and if your server is down their AI tools keep working.</p></div></details>
       </div>
+      <div class="links-row"><a class="more" href="faq.html">All questions <span aria-hidden="true">→</span></a><a class="more" href="compare-sentience.html">R-Secure vs. Sentience <span aria-hidden="true">→</span></a><!-- Hidden for now: <a class="more" href="compare-nexovern.html">R-Secure vs. Nexovern <span aria-hidden="true">→</span></a> --></div>
     </div>
   </section>
 
@@ -845,25 +681,12 @@ footer{border-top:1px solid var(--line);padding-block:64px calc(40px + env(safe-
         <button class="btn btn-primary" type="submit">Book a demo <span class="chip"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
       </form>
       <div class="form-note" id="note" aria-live="polite">We reply from a real inbox.</div>
+      <p class="tagline">Build fearlessly. We secure the rest.</p>
     </div>
   </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <div class="fgrid">
-      <div>
-        <a class="brand" href="#top"><img src="assets/img/raksyon-logo.png" alt="RAKSYON" width="177" height="22"></a>
-        <p>R-Secure: self-hosted visibility into what AI coding tools touch, kept inside your network.</p>
-        <div class="fvalues"><span>Vigilance</span><span>Precision</span><span>Resilience</span></div>
-      </div>
-      <div><h4>Product</h4><ul><li><a href="#product">What it does</a></li><li><a href="#edge">Where data stays</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#faq">FAQ</a></li></ul></div>
-      <div><h4>Company</h4><ul><li><a href="about.html">About</a></li><li><a href="careers.html">Careers</a></li><li><a href="contact.html">Contact</a></li></ul></div>
-      <div><h4>Security</h4><ul><li><a href="privacy.html">Privacy &amp; data handling</a></li><li><a href="privacy.html#disclosure">Report a vulnerability</a></li><li><a href=".well-known/security.txt">security.txt</a></li></ul></div>
-    </div>
-    <div class="fbase"><span>© 2026 RAKSYON</span><span>security@raksyon.tech</span></div>
-  </div>
-</footer>
+<footer><div class="wrap"><div class="fgrid"><div><a class="brand" href="index.html" aria-label="RAKSYON home"><img src="assets/raksyon-logo-web.png" alt="RAKSYON" width="732" height="88"></a><p>R-Secure: self-hosted security for AI coding tools. Let agents build. Secrets stay inside.</p><div class="fvalues"><span>Vigilance</span><span>Precision</span><span>Resilience</span></div></div><div><h4>Product</h4><ul><li><a href="r-secure.html">R-Secure</a></li><li><a href="use-cases.html">Use cases</a></li><li><a href="pricing.html">Pricing</a></li><!-- Hidden for now: <li><a href="app.html">Example console</a></li> --></ul></div><div><h4>Resources</h4><ul><li><a href="faq.html">FAQ</a></li><!-- Hidden for now: <li><a href="compare.html">Compare</a></li><li><a href="compare-nexovern.html">R-Secure vs. Nexovern</a></li> --><li><a href="assets/raksyon-r-secure-overview.pdf">Product overview (PDF)</a></li></ul></div><div><h4>Company</h4><ul><li><a href="about.html">About</a></li><li><a href="careers.html">Careers</a></li><li><a href="contact.html">Contact</a></li></ul></div><div><h4>Security</h4><ul><li><a href="privacy.html">Privacy &amp; data handling</a></li><li><a href="privacy.html#disclosure">Report a vulnerability</a></li><li><a href=".well-known/security.txt">security.txt</a></li></ul></div></div><div class="fbase"><span>© 2026 RAKSYON</span><a href="mailto:security@raksyon.tech">security@raksyon.tech</a></div></div></footer>
 
 <script>
 (function(){
@@ -952,4 +775,6 @@ footer{border-top:1px solid var(--line);padding-block:64px calc(40px + env(safe-
   });
 })();
 </script>
+<script src="tester.js" defer></script>
+</body>
 </html>
