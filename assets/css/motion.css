@@ -1,0 +1,78 @@
+/* Hero panels and scroll motion for Pricing, Docs and Compare. Loads after cinema.css; assets/js/motion.js drives it.
+   Scale: 500 ms at most per element, --stagger between siblings (five steps at most), transform and opacity only.
+   Everything that moves sits inside the no-preference query, so reduced motion gets the finished state. */
+
+/* ── hero: copy left, one small panel right. Panels repeat what the page says, so they are aria-hidden ── */
+.mv{display:none}
+@media (min-width:1024px){
+  .mh{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:56px;align-items:center}
+  .mv{display:block;padding:20px 22px;border:1px solid var(--border);border-radius:14px;background:rgba(var(--surface-rgb),.88);font-size:var(--fs-2);color:var(--text)}
+}
+.mv-top,.mv-foot{display:flex;justify-content:space-between;gap:12px;font:500 var(--fs-1)/1.4 var(--mono);color:var(--muted)}
+.mv-foot{margin-top:16px;padding-top:14px;border-top:1px solid var(--border)}
+.mv svg{display:block;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+.mv-seats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+.mv-seats i{position:relative;display:grid;place-items:center;height:64px;border:1px solid var(--border);border-radius:10px;color:var(--subtle)}
+.mv-seats i::before{content:"";position:absolute;inset:-1px;border:1px solid var(--ok);border-radius:10px;background:rgba(var(--ok-rgb),.12)}
+.mv-seats svg{position:relative;color:var(--text)}
+
+.mv-steps{display:grid;gap:22px;margin-top:18px}
+.mv-steps>div{position:relative;display:grid;grid-template-columns:34px 1fr;gap:14px;align-items:center;font-weight:600}
+.mv-steps>div+div::before{content:"";position:absolute;left:17px;top:-22px;width:1px;height:22px;background:var(--ok);transform-origin:top}
+.mv-steps i{display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--ok);border-radius:50%;background:rgba(var(--ok-rgb),.12);color:var(--ok)}
+
+.mv-cmp{display:grid;grid-template-columns:minmax(0,1fr) repeat(4,46px);align-items:center;row-gap:0}
+.mv-cmp>*{padding:11px 0}
+.mv-cmp .h{font:500 var(--fs-1)/1.25 var(--mono);color:var(--muted);text-align:center}
+.mv-cmp .m{display:grid;place-items:center;align-self:stretch;border-top:1px solid var(--border)}
+.mv-cmp .l{border-top:1px solid var(--border)}
+.mv-cmp .us{background:rgba(var(--ok-rgb),.1);color:var(--text)}
+.mv-cmp .key{grid-column:1/-1;display:flex;justify-content:space-between;padding:14px 0 0;border-top:1px solid var(--border);font-size:var(--fs-1);color:var(--muted)}
+.mv-cmp .key span{display:flex;align-items:center;gap:7px}
+.mv-cmp i{width:12px;height:12px;border-radius:50%}
+.mv-cmp .yes{background:var(--ok)}
+.mv-cmp .part{background:linear-gradient(90deg,var(--hold) 50%,transparent 50%);box-shadow:inset 0 0 0 1.5px var(--hold)}
+.mv-cmp .no{box-shadow:inset 0 0 0 1.5px var(--deny)}
+.mv-cmp .na{height:2px;border-radius:0;background:var(--subtle)}
+
+@media screen and (prefers-reduced-motion:no-preference){
+  /* headline: each line rises from behind its own edge; the padding keeps descenders whole */
+  .js .page-hero .display{animation:none}
+  .display .line{overflow:clip;padding-bottom:.16em;margin-bottom:-.16em}
+  .display .line>span{animation:moLine var(--t-long) var(--ease) var(--stagger) both}
+  .display .line+.line>span{animation-delay:calc(var(--stagger)*2)}
+
+  /* panel arrives after the copy, then plays once */
+  .mv{animation:moUp var(--t-long) var(--ease) calc(var(--stagger)*3) both}
+  .mv-seats i::before{animation:moPop var(--t-med) var(--ease) calc(650ms + var(--i)*110ms) both}
+  .mv-steps i{animation:moPop var(--t-med) var(--ease) calc(650ms + var(--i)*420ms) both}
+  .mv-steps>div+div::before{animation:moDown var(--t-med) var(--ease) calc(420ms + var(--i)*420ms) both}
+  .mv-cmp i{animation:moPop var(--t-med) var(--ease) calc(650ms + var(--i)*90ms) both}
+
+  /* scroll: motion.js adds .mo (waiting), .mo-on (on screen), then removes both so hover styles are untouched */
+  .mo{opacity:0}
+  .mo.mo-on{opacity:1;animation:moUp var(--t-long) var(--ease) var(--d,0ms) both}
+  .mo .ic{opacity:0}
+  .mo.mo-on .ic{opacity:1;animation:moPop var(--t-med) var(--ease) calc(var(--d,0ms) + 180ms) both}
+  .mo.mo-on td:nth-of-type(n+2) .ic{animation-delay:calc(var(--d,0ms) + 300ms)}
+  .setup li{position:relative}
+  .setup .mo-on::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--ok);transform-origin:left;animation:moAcross var(--t-long) var(--ease) calc(var(--d,0ms) + 200ms) both}
+  .doc .steps.mo-on li::after{transform-origin:left;animation:moAcross var(--t-long) var(--ease) 300ms both}
+
+  @supports (animation-timeline:view()){
+    /* the copy eases back as the hero leaves */
+    .page-hero>.mh{animation:moLeave linear both;animation-timeline:view();animation-range:exit 0% exit 100%}
+    /* docs: the contents rail fills as you read */
+    .docs{timeline-scope:--doc}
+    .doc{view-timeline:--doc}
+    .toc ol{position:relative}
+    .toc ol::before{content:"";position:absolute;left:-1px;top:0;bottom:0;width:1px;background:var(--focus);transform-origin:top;animation:moDown linear both;animation-timeline:--doc;animation-range:contain}
+  }
+}
+@keyframes moLine{from{transform:translateY(112%)}to{transform:none}}
+@keyframes moUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes moPop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@keyframes moDown{from{transform:scaleY(0)}to{transform:none}}
+@keyframes moAcross{from{transform:scaleX(0)}to{transform:none}}
+@keyframes moLeave{to{opacity:.25;transform:translateY(40px)}}

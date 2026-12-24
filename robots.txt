@@ -1,6 +1,6 @@
+# All search engines and AI assistants may crawl the whole site.
+# Pages that should stay out of results carry a noindex tag; crawlers must be able to open them to see it.
 User-agent: *
 Allow: /
-Disallow: /app.html
-Disallow: /trust.html
 
 Sitemap: https://raksyon.tech/sitemap.xml

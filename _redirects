@@ -1,0 +1,22 @@
+# Permanent redirects for Cloudflare Pages (or Netlify). GitHub Pages ignores this file;
+# privacy.html and trust.html also carry an in-page redirect so they work on GitHub Pages today.
+/privacy.html   /security.html   301
+/privacy        /security        301
+/trust.html     /security.html   301
+/trust          /security        301
+# The trial page was removed; demos are the one way to start (trial.html also redirects in-page)
+/trial.html     /demo.html       301
+/trial          /demo            301
+# Use cases became Solutions (use-cases.html also redirects in-page, so it works on GitHub Pages today)
+/use-cases.html   /solutions.html   301
+/use-cases        /solutions        301
+# The blueprint's nested paths, pointed at the flat pages (GitHub Pages serves /solutions for solutions.html)
+/solutions/security-teams        /solutions-security-teams    301
+/solutions/engineering-leaders   /solutions-engineering       301
+/solutions/engineering           /solutions-engineering       301
+/solutions/audit-evidence        /solutions-audit-evidence    301
+/compare/sentience               /compare-sentience           301
+/compare/nexovern                /compare-nexovern            301
+/compare/alternatives            /compare-alternatives        301
+/resources/glossary              /glossary                    301
+/legal/privacy                   /privacy-policy              301
