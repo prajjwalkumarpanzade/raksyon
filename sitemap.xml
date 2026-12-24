@@ -1,15 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://raksyon.tech/</loc><lastmod>2026-11-28</lastmod><priority>1.0</priority></url>
-  <url><loc>https://raksyon.tech/r-secure.html</loc><lastmod>2026-11-28</lastmod><priority>0.9</priority></url>
-  <url><loc>https://raksyon.tech/faq.html</loc><lastmod>2026-11-28</lastmod><priority>0.8</priority></url>
-  <url><loc>https://raksyon.tech/pricing.html</loc><lastmod>2026-11-28</lastmod><priority>0.8</priority></url>
-  <url><loc>https://raksyon.tech/compare-sentience.html</loc><lastmod>2026-11-28</lastmod><priority>0.7</priority></url>
-  <!-- Hidden for now: <url><loc>https://raksyon.tech/compare-nexovern.html</loc><lastmod>2026-11-28</lastmod><priority>0.7</priority></url> -->
-  <!-- Hidden for now: <url><loc>https://raksyon.tech/compare.html</loc><lastmod>2026-11-28</lastmod><priority>0.7</priority></url> -->
-  <url><loc>https://raksyon.tech/privacy.html</loc><lastmod>2026-11-28</lastmod><priority>0.7</priority></url>
-  <url><loc>https://raksyon.tech/use-cases.html</loc><lastmod>2026-11-28</lastmod><priority>0.7</priority></url>
-  <url><loc>https://raksyon.tech/about.html</loc><lastmod>2026-11-28</lastmod><priority>0.5</priority></url>
-  <url><loc>https://raksyon.tech/contact.html</loc><lastmod>2026-11-30</lastmod><priority>0.5</priority></url>
-  <url><loc>https://raksyon.tech/careers.html</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://raksyon.tech/</loc><lastmod>2026-12-24</lastmod><priority>1.0</priority></url>
+  <url><loc>https://raksyon.tech/r-secure.html</loc><lastmod>2026-12-24</lastmod><priority>0.9</priority></url>
+  <url><loc>https://raksyon.tech/solutions.html</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://raksyon.tech/solutions-security-teams.html</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://raksyon.tech/solutions-engineering.html</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://raksyon.tech/solutions-audit-evidence.html</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://raksyon.tech/pricing.html</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://raksyon.tech/demo.html</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://raksyon.tech/docs.html</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
+  <url><loc>https://raksyon.tech/security.html</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
+  <url><loc>https://raksyon.tech/changelog.html</loc><lastmod>2026-12-24</lastmod><priority>0.6</priority></url>
+  <url><loc>https://raksyon.tech/compare.html</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
+  <url><loc>https://raksyon.tech/compare-sentience.html</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
+  <url><loc>https://raksyon.tech/compare-nexovern.html</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
+  <url><loc>https://raksyon.tech/compare-alternatives.html</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
+  <url><loc>https://raksyon.tech/faq.html</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
+  <url><loc>https://raksyon.tech/resources.html</loc><lastmod>2026-12-24</lastmod><priority>0.6</priority></url>
+  <url><loc>https://raksyon.tech/glossary.html</loc><lastmod>2026-12-24</lastmod><priority>0.6</priority></url>
+  <url><loc>https://raksyon.tech/about.html</loc><lastmod>2026-12-24</lastmod><priority>0.5</priority></url>
+  <url><loc>https://raksyon.tech/careers.html</loc><lastmod>2026-12-24</lastmod><priority>0.4</priority></url>
+  <url><loc>https://raksyon.tech/contact.html</loc><lastmod>2026-12-24</lastmod><priority>0.5</priority></url>
+  <url><loc>https://raksyon.tech/privacy-policy.html</loc><lastmod>2026-12-24</lastmod><priority>0.3</priority></url>
 </urlset>

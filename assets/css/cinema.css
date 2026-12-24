@@ -1,0 +1,122 @@
+/* RAKSYON cinema layer: photography, light and hover response, shared by every page.
+   Load it last in <head>. Photos live in assets/photo (credits.html lists the sources).
+
+   .cine      a photographic scene (heroes, closing bands, the numbers strip). It keeps the dark
+              tokens in both themes, so photos hold their depth and text contrast never depends on the theme.
+   .cine-bg   the photo itself, first child of a .cine block. --pos sets the crop, --pos-m the phone crop.
+   .ph        photo header inside a card.      .shot   wide editorial photo between sections.
+   .lit       added by site.js: a card that catches light where the pointer is. */
+
+.cine{
+  --ground:#080D16; --band-bg:#0B121E; --surface:#0F1827; --raised:#162236;
+  --line:#18243A; --border:#263751; --border-strong:#42567A;
+  --text:#EEF2F8; --muted:#B4C0D1; --subtle:#9AA8BC; --nav:#C4CEDB;
+  --brand:#F4868A; --focus:#79AFEB; --ok:#4EC491; --warn:#EAB358; --deny:#EE585A;
+  --fg-rgb:231,236,243; --slate-rgb:133,147,168; --bg-rgb:8,13,22; --surface-rgb:15,24,39; --muted-rgb:163,176,194;
+  --ok-rgb:78,196,145; --warn-rgb:234,179,88; --deny-rgb:238,88,90; --focus-rgb:121,175,235; --brand-rgb:229,72,77;
+  --cta-bg:var(--ground); --shadow-rgb:3,7,14; --shadow-k:1;
+  /* aliases resolve where they are declared, so they are repeated here */
+  --bg:var(--ground); --panel:var(--surface); --screen:var(--band-bg);
+  --ink:var(--text); --ink-2:var(--muted); --ink-3:var(--subtle); --ink-4:#8F9DB2;
+  --line-2:var(--border); --steel:var(--subtle); --steel-2:var(--subtle);
+  --steel-line:var(--border); --steel-dim:rgba(133,147,168,.07);
+  --hold:var(--warn); --allow:var(--ok); --live:var(--ok); --signal:var(--focus);
+  position:relative; isolation:isolate;
+  overflow:hidden; overflow:clip; /* clip, not hidden: hidden makes a scroll box of its own and stops the scroll-linked motion */
+  background:var(--ground); color:var(--text); color-scheme:dark;
+}
+
+/* ── the photo and its light ── */
+.cine-bg{position:absolute;inset:0;z-index:-2;overflow:hidden;overflow:clip;pointer-events:none}
+.cine-bg img{position:absolute;inset:-6% 0;width:100%;height:112%;max-width:none;object-fit:cover;object-position:var(--pos,60% 50%)}
+.cine-bg::after{content:"";position:absolute;inset:0;background:
+  radial-gradient(60% 90% at 88% 0,rgba(90,150,235,.16),transparent 70%),
+  linear-gradient(180deg,rgba(var(--bg-rgb),.45),transparent 28%,transparent 58%,rgba(var(--bg-rgb),.96)),
+  linear-gradient(90deg,rgba(var(--bg-rgb),.95) 0,rgba(var(--bg-rgb),.86) 34%,rgba(var(--bg-rgb),.5) 64%,rgba(var(--bg-rgb),.22))}
+/* one slow camera settle as the page opens, then a gentle parallax on scroll where the browser can do it off the main thread */
+@media (prefers-reduced-motion:no-preference){
+  .hero>.cine-bg,.page-hero>.cine-bg{animation:settle 2.4s cubic-bezier(.16,.7,.2,1) both}
+  @supports (animation-timeline:view()){
+    .cine-bg img{animation:drift linear both;animation-timeline:view()}
+  }
+}
+@keyframes settle{from{transform:scale(1.07);opacity:.35}to{transform:none;opacity:1}}
+@keyframes drift{from{transform:translateY(-4%)}to{transform:translateY(4%)}}
+
+/* ── heroes ── */
+.hero.cine .eyebrow.red,.cine .hero-label{color:var(--brand)}
+.page-hero.about-hero .bg::after{content:none}
+.page-hero.about-hero .bg canvas{opacity:.35}
+@media (min-width:1024px){
+  .page-hero.cine{display:flex;flex-direction:column;justify-content:center;min-height:400px}
+}
+
+/* scenes with a panel on the right: the photo has to read between and around the text and the panel */
+.hero.cine>.cine-bg::after,.pr-hero.cine>.cine-bg::after{background:
+  radial-gradient(60% 90% at 88% 0,rgba(90,150,235,.2),transparent 70%),
+  linear-gradient(180deg,rgba(var(--bg-rgb),.3),transparent 28%,transparent 62%,rgba(var(--bg-rgb),.96)),
+  linear-gradient(90deg,rgba(var(--bg-rgb),.9) 0,rgba(var(--bg-rgb),.86) 34%,rgba(var(--bg-rgb),.26) 60%,rgba(var(--bg-rgb),.1))}
+.page-hero.cine>.hud-read{width:100%}
+
+/* ── closing bands: the photo opens up, the text sits in a pool of shadow ── */
+.band.cine .cine-bg::after,.cta.cine .cine-bg::after{background:
+  radial-gradient(58% 62% at 50% 56%,rgba(var(--bg-rgb),.86),rgba(var(--bg-rgb),.55) 62%,rgba(var(--bg-rgb),.3)),
+  linear-gradient(180deg,rgba(var(--bg-rgb),.9),transparent 34%,transparent 66%,rgba(var(--bg-rgb),.92))}
+.band.cine .tagline,.cta.cine .tagline,.band.cine .inner>.label,.cta.cine .inner>.label{color:var(--muted)}
+
+/* ── numbers strip ── */
+.proofband.cine .cine-bg::after{background:linear-gradient(90deg,rgba(var(--bg-rgb),.9),rgba(var(--bg-rgb),.72))}
+.proofband.cine b{font-size:var(--fs-4)}
+.proofband.cine .wrap>div{padding-left:20px;border-left:2px solid var(--brand)}
+
+/* ── photo header in cards ── */
+.kc>.ph{position:relative;display:block;height:176px;margin:-28px -28px 24px;overflow:hidden;border-radius:9px 9px 0 0;background:#0F1827}
+.ph img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:var(--pos,50% 50%);transition:transform .7s var(--ease)}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,13,22,.05) 40%,rgba(8,13,22,.55));transition:opacity .4s var(--ease)}
+a:hover>.ph img,a:focus-visible>.ph img{transform:scale(1.06)}
+a:hover>.ph::after,a:focus-visible>.ph::after{opacity:.35}
+
+/* ── editorial photo between sections: uncovered from the left as it arrives ── */
+.shot{position:relative;margin:0;aspect-ratio:21/9;border-radius:12px;overflow:hidden;background:var(--surface)}
+.shot img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:var(--pos,50% 50%)}
+.shot::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);background:linear-gradient(180deg,transparent 55%,rgba(8,13,22,.4))}
+.js .shot.rv{transform:none}
+.js .shot.rv img{clip-path:inset(0 100% 0 0);transform:scale(1.08);transition:clip-path .9s cubic-bezier(.6,0,.2,1),transform 1.4s var(--ease)}
+.js .shot.rv.in img{clip-path:inset(0);transform:none}
+
+/* air between a photo and whatever follows it */
+.page-hero.cine+main>.sec.flush:first-child,.page-hero.cine+main.sec.flush{padding-top:38px}
+.wrap:has(>.shot)+:is(.sec.flush,.band){margin-top:53px}
+
+/* ── cards that catch the light ── */
+.lit{transition:border-color .25s var(--ease),box-shadow .3s var(--ease),transform .3s var(--ease),background-color .25s var(--ease),opacity var(--t-med) var(--ease)}
+@media (hover:hover) and (pointer:fine){
+  .lit.lit:hover{border-color:rgba(var(--focus-rgb),.5);background-image:radial-gradient(340px circle at var(--mx,50%) var(--my,0%),rgba(var(--focus-rgb),.11),transparent 70%);box-shadow:0 18px 40px -18px rgba(var(--shadow-rgb),calc(.9*var(--shadow-k)))}
+  .js a.lit:hover,.js a.lit.in:hover{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-3px)}
+}
+
+/* ── buttons: one pass of light across the primary action ── */
+.btn{position:relative}
+.btn-primary{overflow:hidden}
+.btn-primary::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.26) 50%,transparent 65%);transform:translateX(-110%);pointer-events:none}
+.btn-primary:hover::after,.btn-primary:focus-visible::after{transform:translateX(110%);transition:transform .7s var(--ease)}
+.btn-ghost:hover{border-color:rgba(var(--focus-rgb),.6)}
+.cine .btn-ghost{background:rgba(var(--bg-rgb),.5)}
+.cine .btn-ghost:hover{background:var(--raised)}
+
+/* ── light theme: soft depth instead of outlines alone ── */
+[data-theme="light"] .lit,[data-theme="light"] .shot{box-shadow:0 1px 2px rgba(15,23,34,.05),0 10px 28px -18px rgba(15,23,34,.22)}
+@media (hover:hover) and (pointer:fine){[data-theme="light"] .lit.lit:hover{box-shadow:0 2px 4px rgba(15,23,34,.05),0 22px 44px -20px rgba(15,23,34,.35)}}
+
+@media (max-width:1023px){
+  .cine-bg img{object-position:var(--pos-m,var(--pos,60% 50%))}
+  .hero.cine>.cine-bg::after,.page-hero.cine>.cine-bg::after,.pr-hero.cine>.cine-bg::after{background:linear-gradient(180deg,rgba(var(--bg-rgb),.83),rgba(var(--bg-rgb),.84) 45%,rgba(var(--bg-rgb),.95))}
+  .band.cine .cine-bg::after,.cta.cine .cine-bg::after{background:linear-gradient(180deg,rgba(var(--bg-rgb),.92),rgba(var(--bg-rgb),.76) 30%,rgba(var(--bg-rgb),.8) 70%,rgba(var(--bg-rgb),.94))}
+  .shot{aspect-ratio:16/10}
+}
+@media (prefers-reduced-motion:reduce){
+  .js .shot.rv img{clip-path:none;transform:none;transition:none}
+  .ph img,.btn-primary::after,.lit{transition:none!important}
+  a:hover>.ph img{transform:none}
+  .js a.lit:hover,.js a.lit.in:hover{transform:none}
+}

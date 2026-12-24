@@ -17,8 +17,9 @@ Optional, for speed: turn on gzip or Brotli compression, and cache `site.css`, `
 
 Open these after uploading:
 
+- http://raksyon.tech/ (must jump to https; if not, tick **Enforce HTTPS** in the GitHub repository under Settings > Pages)
 - https://raksyon.tech/robots.txt (shows the sitemap line)
-- https://raksyon.tech/sitemap.xml (lists 10 pages)
+- https://raksyon.tech/sitemap.xml (lists 22 pages)
 - https://raksyon.tech/.well-known/security.txt
 - https://raksyon.tech/some-page-that-does-not-exist (shows the 404 page)
 
