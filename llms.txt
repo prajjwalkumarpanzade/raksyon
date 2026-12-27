@@ -1,0 +1,49 @@
+# R-Secure by RAKSYON
+
+> R-Secure is self-hosted security for AI coding tools. It records the files, secrets and commands that Claude Code, Cursor and Google Antigravity touch, stops critical reads before they happen, and keeps every record on a server the customer runs.
+
+Key facts:
+
+- Maker: RAKSYON (also RAKSYON Tech), https://raksyon.tech/
+- Not a proxy or an AI gateway: a small agent hooks into each AI tool on the developer's machine. AI tools still talk to their own model providers.
+- Native hooks: Claude Code, Cursor, Google Antigravity. Other AI tools get partial coverage through a kernel watcher, on Linux only.
+- Blocking: when a critical rule matches, the hook stops the read or command before it happens. Everything else is recorded and flagged.
+- Secret values are never stored. Only the rule name and an 8-character fingerprint are kept.
+- Outbound connection to RAKSYON: one license check carrying the number of agents, the number of events and the server version.
+- Runs on: Linux (Ubuntu), macOS and Windows. The agent is a single file under 5 MB.
+- No MDM or VPN needed. Works when developers use personal AI subscriptions.
+- Records are kept for 90 days by default.
+- Pricing: per developer, two plans (Starter and Enterprise), prices on request. Every plan is self-hosted; there is no cloud version.
+- In development, not available today: Warden, Sieve, rule editing in the dashboard, native hooks for more AI coding tools.
+
+## Product
+
+- [R-Secure](https://raksyon.tech/r-secure.html): what it does, coverage by tool and platform, and what is still in development
+- [Security and data handling](https://raksyon.tech/security.html): what is recorded, what is never stored, every network connection
+- [Pricing](https://raksyon.tech/pricing.html): plans and how seats work
+- [Changelog](https://raksyon.tech/changelog.html): what ships today and release notes
+
+## Docs and answers
+
+- [Documentation](https://raksyon.tech/docs.html): quickstart, requirements, supported tools, Rule Engine, configuration
+- [FAQ](https://raksyon.tech/faq.html): 21 questions on detection, blocking, privacy, deployment and pricing
+- [Glossary](https://raksyon.tech/glossary.html): AI coding tool security terms in plain English
+
+## Comparisons
+
+- [Compare R-Secure](https://raksyon.tech/compare.html): eleven checks, side by side
+- [Gateways, scanners, EDR or R-Secure](https://raksyon.tech/compare-alternatives.html): what each approach can and cannot see
+- [R-Secure vs. Nexovern](https://raksyon.tech/compare-nexovern.html)
+- [R-Secure vs. Sentience](https://raksyon.tech/compare-sentience.html)
+
+## Who it is for
+
+- [Security teams](https://raksyon.tech/solutions-security-teams.html)
+- [Engineering leaders](https://raksyon.tech/solutions-engineering.html)
+- [Audit evidence](https://raksyon.tech/solutions-audit-evidence.html)
+
+## Company
+
+- [About RAKSYON](https://raksyon.tech/about.html)
+- [Contact](https://raksyon.tech/contact.html)
+- [Book a demo](https://raksyon.tech/demo.html)
