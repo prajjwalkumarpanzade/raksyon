@@ -1,19 +1,29 @@
 # Putting the new raksyon.tech live
 
-This folder is the whole website: plain HTML, CSS, JavaScript and images. It needs no server code, database or build step, so any static host can serve it (your current host, Cloudflare Pages, Netlify, Vercel, GitHub Pages, S3 + CloudFront, or nginx/Apache).
+Edit the files in this folder, then build the live version into `dist/`: plain HTML, CSS, JavaScript and images. It needs no server code or database, so any static host can serve it (your current host, Cloudflare Pages, Netlify, Vercel, GitHub Pages, S3 + CloudFront, or nginx/Apache).
 
-## 1. Upload
+## 1. Build
+
+Needs Node.js 18 or newer.
+
+```
+npm install      (first time only)
+npm run build
+```
+
+This minifies every page, leaves out internal files, and adds a version to each CSS and JS link so visitors get changes without a hard refresh. It stops with a list of problems if a page fails an SEO or AI-search check (titles, descriptions, canonical addresses, sitemap, structured data, links, crawler access). `dist/` is rebuilt from scratch each time and isn't stored in Git.
+
+## 2. Upload
 
 1. Back up the current site.
-2. Upload everything in this folder to the web root that serves https://raksyon.tech/, replacing the old files.
+2. Upload everything inside `dist/` to the web root that serves https://raksyon.tech/, replacing the old files.
    - Include the hidden `.well-known` folder (it holds `security.txt`). Some FTP tools hide dot-folders by default.
-   - Don't upload `DEPLOY.md`. It's harmless if you do.
 3. In your host's settings, set `404.html` as the "not found" page. On Apache, add `ErrorDocument 404 /404.html` to `.htaccess`; on nginx, `error_page 404 /404.html;`.
 4. Make sure HTTPS is on and `http://` and `www.` both redirect to `https://raksyon.tech/`.
 
 Optional, for speed: turn on gzip or Brotli compression, and cache `site.css`, `site.js`, `tester.js` and `assets/` for a week.
 
-## 2. Check it
+## 3. Check it
 
 Open these after uploading:
 
@@ -25,7 +35,7 @@ Open these after uploading:
 
 Old links keep working: `#product`, `#edge`, `#pricing` and `#demo` still exist on the homepage, and `trust.html` still forwards to the privacy page.
 
-## 3. Get indexed by Google
+## 4. Get indexed by Google
 
 1. Go to https://search.google.com/search-console and add a **Domain** property for `raksyon.tech`. Verify it with the DNS TXT record Google gives you (at your domain registrar).
 2. Open **Sitemaps** and submit `sitemap.xml`.
@@ -37,11 +47,11 @@ Old links keep working: `#product`, `#edge`, `#pricing` and `#demo` still exist 
    - https://raksyon.tech/compare-sentience.html
 4. Check the structured data at https://search.google.com/test/rich-results with the homepage and the FAQ page.
 
-## 4. Get indexed by Bing (and the AI search tools that use it)
+## 5. Get indexed by Bing (and the AI search tools that use it)
 
 Go to https://www.bing.com/webmasters, choose **Import from Google Search Console**, and select raksyon.tech. Bing will pick up the sitemap too.
 
-## 5. Check how links look when shared
+## 6. Check how links look when shared
 
 Paste https://raksyon.tech/ into a LinkedIn post draft or https://www.opengraph.xyz/ to see the share card (title, description and the R-Secure image).
 

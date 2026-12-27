@@ -164,7 +164,7 @@
 @keyframes cpOut{0%,23%{opacity:0}26%{opacity:1}44%{opacity:1}50%,100%{opacity:0}}
 
 /* ── session timeline (the first raksyon.tech's barcode): 212 actions, three touched a secret ── */
-.sess{margin-top:56px}
+.sess{margin-top:14px}
 .sess-hd{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 32px;flex-wrap:wrap}
 .sess-hd p{margin:0;max-width:46ch;font-size:var(--fs-3);color:var(--muted)}
 .sess-hd p b{font-weight:600;color:var(--text)}
