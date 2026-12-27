@@ -15,6 +15,8 @@ This minifies every page, leaves out internal files, and adds a version to each 
 
 ## 2. Upload
 
+**On GitHub Pages this is automatic.** Set Settings > Pages > Source to **GitHub Actions** once. After that, every merge to `main` builds and publishes the site (`.github/workflows/pages.yml`); progress shows in the repository's Actions tab. If a check fails, the live site stays as it was. The steps below are only for other hosts.
+
 1. Back up the current site.
 2. Upload everything inside `dist/` to the web root that serves https://raksyon.tech/, replacing the old files.
    - Include the hidden `.well-known` folder (it holds `security.txt`). Some FTP tools hide dot-folders by default.
